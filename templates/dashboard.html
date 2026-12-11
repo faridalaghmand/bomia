@@ -1,0 +1,24 @@
+{% extends 'admin_base.html' %}
+{% block title %}داشبورد مدیریت | Bomia{% endblock %}
+{% block workspace %}
+      <div class="audience-stats dashboard-audience"><a class="audience-stat" href="{{ url_for('users') }}"><span>کاربران ربات</span><strong>{{ audience_stats.total }}</strong><small>مشاهده و ارسال پیام</small></a><a class="audience-stat stat-today" href="{{ url_for('users',today=1) }}"><span>کاربران جدید امروز</span><strong>{{ audience_stats.today }}</strong><small>به وقت تهران</small></a><a class="audience-stat" href="{{ url_for('users', _anchor='send-message') }}"><span>مخاطبان قابل ارسال</span><strong>{{ audience_stats.reachable }}</strong><small>ارسال پیام همگانی</small></a></div>
+      {% if demo_counts is not none %}
+      <section class="settings-panel demo-funnel" aria-labelledby="demo-funnel-title">
+        <div class="section-heading"><h2 id="demo-funnel-title">مسیر اولین عکس</h2></div>
+        <p class="demo-funnel-help">از نمونهٔ پرتره تا تحویل نتیجه. هر کاربر در هر مرحله یک‌بار شمرده می‌شود.</p>
+        <div class="audience-stats demo-funnel-grid">
+          {% for label in ('نمونه ارسال شد', 'دکمهٔ امتحان زده شد', 'عکس پذیرفته شد', 'نتیجه تحویل شد') %}
+          <div class="audience-stat"><span>{{ label }}</span><strong>{{ demo_counts[loop.index0] }}</strong></div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      <section class="welcome-banner"><div><span class="banner-eyebrow">همه‌چیز از این‌جا شروع می‌شود</span><h2>سلام، خوش آمدید<span>!</span></h2><p>فضای مدیریت شما آماده است. قدم بعدی، جان دادن به بومیا است.</p><a class="button button-primary" href="{{ url_for('bot_settings') }}">مدیریت ربات {{ icon('arrow') }}</a></div><div class="banner-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-tile tile-picture">{{ icon('picture') }}</span><span class="art-tile tile-phone">{{ icon('phone') }}</span><span class="art-tile tile-telegram">{{ icon('telegram') }}</span><span class="art-spark">✦</span></div></section>
+      <div class="section-heading"><h2>یک نگاه به فضای کار</h2><span>شروع یک مسیر تازه</span></div>
+      <section class="overview-grid" aria-label="وضعیت بخش‌ها">
+        <article class="overview-card"><div class="overview-top"><span class="soft-icon">{{ icon('telegram') }}</span><span class="badge {{ 'badge-green' if bot.state == 'running' else 'badge-neutral' }}">{{ bot.label }}</span></div><h3>ربات تلگرام</h3><p>رابط استاندارد ربات و گفت‌وگو با کاربران.</p><a class="overview-footer card-link" href="{{ url_for('bot_settings') }}">تنظیمات و کنترل ربات {{ icon('arrow') }}</a></article>
+        <article class="overview-card"><div class="overview-top"><span class="soft-icon">{{ icon('phone') }}</span><span class="badge badge-purple">پیش‌نمایش</span></div><h3>مینی‌اپ</h3><p>فضای تعاملی بومیا، داخل تلگرام.</p><a class="overview-footer card-link" href="{{ url_for('mini_app') }}" target="_blank" rel="noopener">مشاهده صفحه اولیه {{ icon('arrow') }}</a></article>
+        <article class="overview-card"><div class="overview-top"><span class="soft-icon">{{ icon('shield') }}</span><span class="badge badge-green"><i class="status-dot"></i> فعال</span></div><h3>پنل مدیریت</h3><p>دسترسی اختصاصی برای مدیریت بومیا.</p><div class="overview-footer">با حساب مدیر وارد شده‌اید {{ icon('check') }}</div></article>
+      </section>
+      <section class="next-step"><span class="soft-icon">{{ icon('spark') }}</span><div><h3>فضا برای ایده‌های بعدی شما آماده است.</h3><p>منوها و قابلیت‌های مدیریت در مرحله بعد، همین‌جا قرار می‌گیرند.</p></div><span class="next-step-tag">قدم اول، انجام شد {{ icon('check') }}</span></section>
+{% endblock %}

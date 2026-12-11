@@ -1,0 +1,8 @@
+{% macro card(post, eager=false, heading='h2') %}
+<article class="journal-card">{% set preview_size=blog_image_size(post,'preview') %}
+  <a class="journal-card-image" href="{{ url_for('blog.article',slug=post.slug) }}"><img src="{{ blog_preview(post) }}" alt="{{ blog_preview_alt(post)|fa_digits }}" width="{{ preview_size[0] }}" height="{{ preview_size[1] }}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"><span aria-hidden="true">↖</span></a>
+  <div class="journal-card-meta"><span>{{ post.category_title or 'دنیای تصویر' }}</span><span>{{ blog_reading(post.body)|fa_digits }} دقیقه مطالعه</span></div>
+  <{{ heading }}><a href="{{ url_for('blog.article',slug=post.slug) }}">{{ post.title|fa_digits }}</a></{{ heading }}><p>{{ post.excerpt|fa_digits }}</p>
+  <div class="journal-card-bottom"><time datetime="{{ post.published_at }}">{{ post.published_at|blog_date }}</time><a href="{{ url_for('blog.article',slug=post.slug) }}">بخوانید <span aria-hidden="true">←</span></a></div>
+</article>
+{% endmacro %}

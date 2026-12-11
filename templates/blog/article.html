@@ -1,0 +1,41 @@
+{% extends 'website/base.html' %}
+{% from 'blog/components.html' import card with context %}
+{% block title %}{{ (post.seo_title or post.title)|blog_title }} | مجله بومیا{% endblock %}
+{% block description %}{{ (post.seo_description or post.excerpt)|fa_digits }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static',filename='css/blog.css',v='card-alignment-1') }}"><link rel="stylesheet" href="{{ url_for('static',filename='css/magazine.css',v='1') }}"><meta property="article:published_time" content="{{ post.published_at or post.created_at }}"><meta property="article:modified_time" content="{{ post.updated_at }}"><meta property="article:author" content="{{ post.author }}"><script type="application/ld+json" nonce="{{ structured_nonce }}">{{ structured|tojson }}</script><script src="{{ url_for('static',filename='js/blog.js',v='article-image-viewer-1') }}" defer></script>{% endblock %}
+{% block content %}
+<article class="journal-article site-container">
+{% if preview %}<div class="journal-preview-notice">پیش‌نمایش مدیر — این نسخه در موتورهای جست‌وجو ثبت نمی‌شود. <a href="{{ url_for('blog.edit',post_id=post.id) }}">بازگشت به ویرایش ←</a></div>{% endif %}
+<nav class="journal-breadcrumb" aria-label="مسیر صفحه"><a href="{{ url_for('index') }}">بومیا</a><span>/</span><a href="{{ url_for('blog.index') }}">مجله</a>{% if post.category_slug %}<span>/</span><a href="{{ url_for('blog.category',slug=post.category_slug) }}">{{ post.category_title }}</a>{% endif %}</nav>
+<header class="article-header"><span class="journal-kicker">{{ post.category_title or 'دنیای تصویر' }} <span>✳</span> {{ blog_reading(post.body)|fa_digits }} دقیقه مطالعه</span><h1>{{ post.title|fa_digits }}</h1><p>{{ post.excerpt|fa_digits }}</p><div class="article-byline"><span class="author-symbol">ب</span><span><strong>{{ post.author|fa_digits }}</strong><time datetime="{{ post.published_at or post.created_at }}">انتشار {{ (post.published_at or post.created_at)|blog_date }}{% if post.updated_at[:10] != (post.published_at or post.created_at)[:10] %} · به‌روزرسانی {{ post.updated_at|blog_date }}{% endif %}</time></span><button type="button" data-copy-article>کپی پیوند ↗</button><span data-copy-status role="status"></span></div></header>
+{% set cover_size = blog_image_size(post) %}
+{% set cover_source = blog_cover(post) %}
+{% set narrow_cover = cover_size[0] * 2 < cover_size[1] * 3 %}
+<figure class="article-cover">
+  <div class="article-cover-frame{% if narrow_cover %} article-cover-frame-contained{% endif %}">
+    {% if narrow_cover %}<img class="article-cover-backdrop" src="{{ cover_source }}" alt="" aria-hidden="true" decoding="async">{% endif %}
+    <img class="article-cover-image" src="{{ cover_source }}" alt="{{ post.cover_alt or post.title }}" width="{{ cover_size[0] }}" height="{{ cover_size[1] }}" fetchpriority="high">
+  </div>
+  <figcaption>{{ post.cover_alt or 'تصویر الهام‌بخش از ویترین بومیا'|fa_digits }}</figcaption>
+</figure>
+<div class="article-reading-layout">
+  <aside class="article-toc" aria-label="فهرست مقاله"><span class="journal-kicker">در این نوشته</span><nav>{% for heading in toc %}<a href="#{{ heading.id }}">{{ heading.title|fa_digits }}</a>{% endfor %}</nav><div class="article-sidebar-note"><span>✳</span><p>الهام گرفتید؟<br>حال‌وهوای دلخواهتان را در ویترین پیدا کنید.</p><a href="{{ url_for('website.gallery') }}">بریم سراغ ایده‌ها ←</a></div></aside>
+  <div>
+    <div class="journal-prose">{{ body }}</div>
+    <div class="article-end">
+      <span aria-hidden="true">✦</span>
+      {% if post.slug == 'کادر-تصویر-عمودی' %}
+      <p>سبک «پرترهٔ حرفه‌ای» را روی عکس خودتان امتحان کنید و یک پرترهٔ عمودی ۴ به ۵ بسازید.</p>
+      <a class="site-button" href="{{ url_for('website.start', example='عکس-پروفایل-کاری') }}">امتحان پرترهٔ ۴ به ۵ در بومیا {{ icon('arrow') }}</a>
+      {% else %}
+      <p>قاب بعدی، می‌تواند از همین ایده شروع شود.</p>
+      <a href="{{ url_for('website.start') }}">آشنایی با بومیا ←</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</article>
+{% include 'blog/image_viewer.html' %}
+{% if related %}<section class="site-container article-related" aria-labelledby="article-related-title"><div class="journal-section-head"><h2 id="article-related-title">مقاله‌های مرتبط</h2><a href="{{ url_for('blog.index') }}">همه نوشته‌ها ←</a></div><div class="journal-grid">{% for item in related %}{{ card(item) }}{% endfor %}</div></section>{% endif %}
+{% endblock %}

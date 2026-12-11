@@ -1,0 +1,20 @@
+<form action="{{ url_for('save_category_menu_image') }}" method="post" enctype="multipart/form-data" class="menu-image-editor" data-menu-image-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="category_id" value="{{ selected_choice.id if selected_choice else '' }}">
+  <h3>تصویر بالای دکمه‌های این منو</h3>
+  <p data-menu-image-path>{{ selected_choice.path_label if selected_choice else 'ابتدا دسته اصلی و زیردسته را انتخاب کنید.' }}</p>
+  <p class="field-help">مثلاً برای کلاژ سبک‌های تولد، مسیر «دسته اصلی ← تولد» را انتخاب کنید. این تصویر برای همین منو ذخیره می‌شود؛ نیازی به ساخت گزینه جدید نیست.</p>
+  <label for="menu-image-upload">انتخاب تصویر یا کلاژ</label>
+  <input id="menu-image-upload" type="file" name="image" accept="image/jpeg,image/png,image/webp" {% if not selected_choice %}disabled{% endif %}>
+  <div class="menu-image-paste" data-menu-image-paste tabindex="0" role="group" aria-label="چسباندن تصویر از کلیپ‌بورد">
+    یا تصویر را کپی کنید و اینجا <kbd>Ctrl</kbd> + <kbd>V</kbd> بزنید.
+  </div>
+  <small class="field-help">JPG، PNG یا WebP تا ۵ مگابایت</small>
+  <small class="menu-image-filename" data-menu-image-filename></small>
+  <div class="menu-image-actions">
+    <button type="submit" name="action" value="save" class="button button-primary" data-menu-image-save {% if not selected_choice %}disabled{% endif %}>ذخیره تصویر همین منو</button>
+    <button type="submit" name="action" value="remove" class="button button-outline" data-menu-image-remove {% if not selected_choice or not (selected_choice.image_file or selected_choice.image_url) %}hidden{% endif %}>حذف تصویر منو</button>
+  </div>
+  <p class="menu-image-status" data-menu-image-status role="status" aria-live="polite"></p>
+  <noscript><p class="field-help">برای دنبال کردن انتخاب منو و پیش‌نمایش تصویر، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+</form>

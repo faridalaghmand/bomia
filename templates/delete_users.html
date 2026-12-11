@@ -1,0 +1,18 @@
+{% extends 'admin_base.html' %}
+{% block title %}{{ 'حذف همه کاربران' if delete_all else 'حذف کاربر' }} | Bomia{% endblock %}
+{% block heading %}{{ 'حذف همه کاربران' if delete_all else 'حذف کاربر' }}{% endblock %}
+{% block workspace %}
+{% for category,message in get_flashed_messages(with_categories=true) %}<div class="notice notice-{{ category }}" role="alert">{{ message }}</div>{% endfor %}
+<section class="settings-panel delete-users-confirm">
+  <span class="soft-icon">{{ icon('user') }}</span><h2>{{ 'همه کاربران این ربات حذف شوند؟' if delete_all else 'این کاربر از فهرست حذف شود؟' }}</h2>
+  <p>ربات: <strong>{{ bot.name or 'بومیا' }}</strong></p>
+  {% if delete_all %}<div class="delete-user-summary"><strong>{{ plan.count }}</strong><span>کاربر در فهرست این ربات</span></div><p>این گزینه همه کاربران این ربات را حذف می‌کند، حتی کسانی که در صفحه یا جست‌وجوی فعلی دیده نمی‌شوند.</p>
+  {% elif plan.user %}<div class="delete-user-summary"><strong>{{ (plan.user.first_name ~ ' ' ~ plan.user.last_name).strip() or 'بدون نام' }}</strong><span dir="ltr">{{ plan.user.chat_id }}</span><small>{{ '@' ~ plan.user.username if plan.user.username else 'بدون نام کاربری' }}</small></div>{% else %}<p>این کاربر دیگر در فهرست نیست.</p>{% endif %}
+  <ul><li>کاربر از فهرست و ارسال‌های همگانی آینده حذف می‌شود.</li><li>تاریخچه پیام‌ها و نتیجه ارسال‌های قبلی باقی می‌ماند.</li><li>با ارسال دوباره /start، کاربر می‌تواند مجدداً در فهرست ثبت شود.</li>{% if plan.pending %}<li>{{ plan.pending }} پیام در صف برای این مخاطبان لغو می‌شود.</li>{% endif %}{% if plan.sending %}<li>{{ plan.sending }} پیام هم‌اکنون در حال ارسال است و ممکن است تکمیل شود.</li>{% endif %}</ul>
+  <form method="post" action="{{ url_for('delete_all_users') if delete_all else url_for('delete_user',chat_id=chat_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="bot_id" value="{{ bot.bot_id or '' }}"><input type="hidden" name="fingerprint" value="{{ plan.fingerprint }}">
+    {% if delete_all %}<label class="checkbox-label delete-all-check"><input type="checkbox" name="confirm_all" value="yes" required> حذف همه {{ plan.count }} کاربر این ربات را تأیید می‌کنم.</label>{% endif %}
+    <div class="delete-confirm-actions"><button type="submit" class="button button-danger" {% if not plan.count %}disabled{% endif %}>{{ 'حذف همه کاربران' if delete_all else 'حذف از فهرست' }}</button><a class="button button-outline" href="{{ url_for('users') }}">انصراف و بازگشت</a></div>
+  </form>
+</section>
+{% endblock %}

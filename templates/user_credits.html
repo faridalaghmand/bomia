@@ -1,0 +1,59 @@
+{% extends 'admin_base.html' %}
+{% block title %}اعتبار کاربر | Bomia{% endblock %}
+{% block heading %}اعتبار کاربر{% endblock %}
+{% block workspace %}
+<section class="bot-banner">
+  <div>
+    <a class="text-link" href="{{ url_for('users') }}">بازگشت به کاربران ←</a>
+    {% if website %}
+      <h2>حساب وب‌سایت</h2>
+      <p>{% if user.phone %}<bdi>{{ user.phone|fa_digits }}</bdi> · {% endif %}شناسه حساب <bdi>{{ user.id|fa_digits }}</bdi></p>
+    {% else %}
+      <h2>{{ (user.first_name ~ ' ' ~ user.last_name).strip() or 'بدون نام' }}</h2>
+      <p>شناسه تلگرام <bdi>{{ user.chat_id }}</bdi>{% if user.username %} · <bdi>@{{ user.username }}</bdi>{% endif %}</p>
+    {% endif %}
+  </div>
+  <span class="soft-icon">{{ icon('user') }}</span>
+</section>
+{% for category, message in get_flashed_messages(with_categories=true) %}
+  <p class="notice notice-{{ category }}" role="status">{{ message }}</p>
+{% endfor %}
+{% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+{% if user.credit_requested %}
+  <p class="notice" role="status">کاربر در تلگرام درخواست افزایش اعتبار داده است. افزودن اعتبار، این درخواست را تکمیل می‌کند.</p>
+{% endif %}
+<div class="audience-message-grid">
+  <section class="settings-panel">
+    <div class="panel-heading">
+      <span class="soft-icon">{{ icon('plus') }}</span>
+      <div><h2>افزودن اعتبار دستی</h2><p>موجودی فعلی {{ user.credit_balance|fa_digits }} اعتبار · هزینه هر تصویر موفق {{ image_cost|fa_digits }} اعتبار</p></div>
+    </div>
+    <form class="compose-form" method="post" action="{{ action }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="bot_id" value="{{ bot_id }}">
+      {% if website %}<input type="hidden" name="wallet_chat_id" value="{{ wallet_chat_id }}">{% endif %}
+      <input type="hidden" name="reference" value="{{ reference }}">
+      <label for="credit-amount">اعتبار برای افزودن</label>
+      <input id="credit-amount" name="amount" type="number" min="1" max="{{ max_grant }}" step="1" inputmode="numeric" required>
+      <label for="credit-note">یادداشت (اختیاری)</label>
+      <input id="credit-note" name="note" maxlength="200" placeholder="مثلاً شارژ دستی">
+      <button type="submit" class="button button-primary">{{ icon('check') }} افزودن اعتبار</button>
+    </form>
+  </section>
+  <section class="settings-panel message-history">
+    <div class="panel-heading"><span class="soft-icon">{{ icon('grid') }}</span><div><h2>گردش اعتبار</h2><p>۲۵ تغییر اخیر موجودی</p></div></div>
+    {% for entry in entries %}
+    <div class="history-item">
+      <div>
+        <strong>{% if entry.starting_grant %}اعتبار شروع{% elif entry.generation_refund %}بازگشت اعتبار ساخت{% elif entry.kind == 'grant' %}افزودن دستی{% else %}هزینه ساخت تصویر{% endif %}</strong>
+        <bdi class="badge {{ 'badge-green' if entry.change > 0 else 'badge-neutral' }}">{{ ('+' if entry.change > 0 else '−') ~ (entry.change|abs|fa_digits) }}</bdi>
+      </div>
+      {% if entry.note %}<p>{{ entry.note }}</p>{% endif %}
+      <small>{{ entry.created_at|local_date|fa_digits }}</small>
+    </div>
+    {% else %}
+    <div class="empty-history">هنوز تغییری در موجودی ثبت نشده است.</div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

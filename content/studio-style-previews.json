@@ -1,0 +1,912 @@
+[
+  {
+    "title": "پرتره حرفه‌ای",
+    "caption": "پرتره حرفه‌ای با نور پنجره",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/studio-professional-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/studio-professional-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرتره حرفه‌ای با نور پنجره",
+    "shape": "portrait"
+  },
+  {
+    "title": "عکاسی فشن",
+    "caption": "فشن با نور و سایهٔ گرافیکی",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/studio-fashion-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/studio-fashion-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "فشن با نور و سایهٔ گرافیکی",
+    "shape": "portrait"
+  },
+  {
+    "title": "عکاسی تبلیغاتی",
+    "caption": "عکس تبلیغاتی با فضای باز در قاب",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/studio-advertising-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/studio-advertising-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "عکس تبلیغاتی با فضای باز در قاب",
+    "shape": "wide"
+  },
+  {
+    "title": "عکاسی محصول",
+    "caption": "عکاسی استودیویی ماگ سرامیکی",
+    "before": "images/comparisons/product-ceramic-before.webp",
+    "after": "images/comparisons/product-ceramic-listing-v2-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/studio-product-ceramic-thumb.webp",
+    "source_alt": "ماگ عاجی شیاردار روی میز چوبی",
+    "result_alt": "ماگ عاجی شیاردار با دسته و بافت لعاب در نور استودیویی",
+    "shape": "square"
+  },
+  {
+    "title": "عکاسی مدلینگ",
+    "caption": "پرتره مدلینگ در آتلیه",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/studio-modeling-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/studio-modeling-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "پرتره مدلینگ در آتلیه",
+    "shape": "portrait"
+  },
+  {
+    "title": "پرتره مجله‌ای",
+    "caption": "پرتره با حال‌وهوای مجله",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/studio-editorial-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/studio-editorial-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "پرتره با حال‌وهوای مجله",
+    "shape": "portrait"
+  },
+  {
+    "title": "دنیای پری‌ها",
+    "caption": "قصهٔ کودکانه میان چراغ‌های جنگل",
+    "before": "images/website/child-studio.jpg",
+    "after": "images/style-thumbnails/catalog/children-fairies-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/children-fairies-thumb.webp",
+    "source_alt": "کودک کنار قایق چوبی در آتلیه",
+    "result_alt": "قصهٔ کودکانه میان چراغ‌های جنگل",
+    "shape": "wide"
+  },
+  {
+    "title": "قهرمانان کوچک",
+    "caption": "قهرمان کوچک با شنل رنگی",
+    "before": "images/website/child-studio.jpg",
+    "after": "images/style-thumbnails/catalog/children-heroes-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/children-heroes-thumb.webp",
+    "source_alt": "کودک کنار قایق چوبی در آتلیه",
+    "result_alt": "قهرمان کوچک با شنل رنگی",
+    "shape": "portrait"
+  },
+  {
+    "title": "قصه‌های حیوانات",
+    "caption": "صفحه‌ای از قصهٔ حیوانات",
+    "before": "images/website/child-studio.jpg",
+    "after": "images/style-thumbnails/catalog/children-animal-stories-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/children-animal-stories-thumb.webp",
+    "source_alt": "کودک کنار قایق چوبی در آتلیه",
+    "result_alt": "صفحه‌ای از قصهٔ حیوانات",
+    "shape": "wide"
+  },
+  {
+    "title": "شاهزاده و پرنسس",
+    "caption": "پرترهٔ شاهانهٔ کودکانه",
+    "before": "images/website/child-studio.jpg",
+    "after": "images/style-thumbnails/catalog/children-royal-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/children-royal-thumb.webp",
+    "source_alt": "کودک کنار قایق چوبی در آتلیه",
+    "result_alt": "پرترهٔ شاهانهٔ کودکانه",
+    "shape": "portrait"
+  },
+  {
+    "title": "دنیای اسباب‌بازی‌ها",
+    "caption": "دنیای رنگی اسباب‌بازی‌ها",
+    "before": "images/website/child-studio.jpg",
+    "after": "images/style-thumbnails/catalog/children-toys-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/children-toys-thumb.webp",
+    "source_alt": "کودک کنار قایق چوبی در آتلیه",
+    "result_alt": "دنیای رنگی اسباب‌بازی‌ها",
+    "shape": "wide"
+  },
+  {
+    "title": "ماجراجویی کودکانه",
+    "caption": "ماجراجویی در مسیر جنگلی",
+    "before": "images/website/child-studio.jpg",
+    "after": "images/style-thumbnails/catalog/children-adventure-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/children-adventure-thumb.webp",
+    "source_alt": "کودک کنار قایق چوبی در آتلیه",
+    "result_alt": "ماجراجویی در مسیر جنگلی",
+    "shape": "wide"
+  },
+  {
+    "title": "سبک نوستالژیک دهه ۶۰",
+    "caption": "حال‌وهوای دههٔ ۱۳۶۰ ایران",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/history-eighties-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/history-eighties-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "حال‌وهوای دههٔ ۱۳۶۰ ایران",
+    "shape": "portrait"
+  },
+  {
+    "title": "عکس‌های قدیمی و کلاسیک",
+    "caption": "چاپ کلاسیک سیاه‌وسفید",
+    "before": "images/comparisons/restoration-sepia-before.webp",
+    "after": "images/style-thumbnails/catalog/history-classic-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/history-classic-thumb.webp",
+    "source_alt": "عکس قدیمی دو نفر با رنگ سپیا",
+    "result_alt": "چاپ کلاسیک سیاه‌وسفید",
+    "shape": "portrait"
+  },
+  {
+    "title": "دوران ویکتوریایی",
+    "caption": "پرترهٔ استودیویی دورهٔ ویکتوریایی",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/history-victorian-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/history-victorian-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "پرترهٔ استودیویی دورهٔ ویکتوریایی",
+    "shape": "portrait"
+  },
+  {
+    "title": "سبک رترو",
+    "caption": "پرترهٔ رترو با رنگ‌های خردلی",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/history-retro-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/history-retro-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرترهٔ رترو با رنگ‌های خردلی",
+    "shape": "portrait"
+  },
+  {
+    "title": "خاطرات کودکی",
+    "caption": "حال‌وهوای آلبوم کودکی",
+    "before": "images/website/child-studio.jpg",
+    "after": "images/style-thumbnails/catalog/history-childhood-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/history-childhood-thumb.webp",
+    "source_alt": "کودک کنار قایق چوبی در آتلیه",
+    "result_alt": "حال‌وهوای آلبوم کودکی",
+    "shape": "square"
+  },
+  {
+    "title": "ایران قدیم",
+    "caption": "قاب ایران قدیم در حیاط آجری",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/history-iran-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/history-iran-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "قاب ایران قدیم در حیاط آجری",
+    "shape": "wide"
+  },
+  {
+    "title": "دنیای جادویی",
+    "caption": "دنیای جادویی با پل سنگی",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/dream-magic-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/dream-magic-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "دنیای جادویی با پل سنگی",
+    "shape": "wide"
+  },
+  {
+    "title": "کهکشان و فضا",
+    "caption": "ایستگاه فضایی رو به کهکشان",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/dream-space-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/dream-space-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "ایستگاه فضایی رو به کهکشان",
+    "shape": "wide"
+  },
+  {
+    "title": "پریان و موجودات افسانه‌ای",
+    "caption": "پرترهٔ افسانه‌ای در نور جنگل",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/dream-fairy-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/dream-fairy-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرترهٔ افسانه‌ای در نور جنگل",
+    "shape": "portrait"
+  },
+  {
+    "title": "دنیای زیر آب",
+    "caption": "دنیای زیر آب با مرجان‌های روشن",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/dream-underwater-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/dream-underwater-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "دنیای زیر آب با مرجان‌های روشن",
+    "shape": "wide"
+  },
+  {
+    "title": "سرزمین‌های خیالی",
+    "caption": "سرزمین خیالی میان سکوهای شناور",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/dream-worlds-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/dream-worlds-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "سرزمین خیالی میان سکوهای شناور",
+    "shape": "wide"
+  },
+  {
+    "title": "رویاهای سورئال",
+    "caption": "رویای سورئال با درهای شناور",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/dream-surreal-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/dream-surreal-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "رویای سورئال با درهای شناور",
+    "shape": "wide"
+  },
+  {
+    "title": "پرتره خانوادگی",
+    "caption": "پرتره خانوادگی با نور پنجره",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/family-portrait-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/family-portrait-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل در فضای خانه",
+    "result_alt": "پرتره خانوادگی با نور پنجره",
+    "shape": "wide"
+  },
+  {
+    "title": "مادر و فرزند",
+    "caption": "لحظهٔ خانوادگی کنار پنجره",
+    "before": "images/comparisons/mother-child-before.webp",
+    "after": "images/style-thumbnails/catalog/family-mother-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/family-mother-thumb.webp",
+    "source_alt": "مادر و دختر کنار هم روی مبل سبز",
+    "result_alt": "لحظهٔ خانوادگی کنار پنجره",
+    "shape": "portrait"
+  },
+  {
+    "title": "پدر و فرزند",
+    "caption": "پرترهٔ صمیمی خانوادگی",
+    "before": "images/comparisons/father-child-before.webp",
+    "after": "images/style-thumbnails/catalog/family-father-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/family-father-thumb.webp",
+    "source_alt": "پدر عینکی و پسر در خانه",
+    "result_alt": "پرترهٔ صمیمی خانوادگی",
+    "shape": "portrait"
+  },
+  {
+    "title": "عکس سه‌نسلی",
+    "caption": "قاب سه‌نسلی با چیدمان آتلیه‌ای",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/family-generations-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/family-generations-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل در فضای خانه",
+    "result_alt": "قاب سه‌نسلی با چیدمان آتلیه‌ای",
+    "shape": "wide"
+  },
+  {
+    "title": "دورهمی خانوادگی",
+    "caption": "دورهمی خانوادگی با نور عصر",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/family-gathering-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/family-gathering-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل در فضای خانه",
+    "result_alt": "دورهمی خانوادگی با نور عصر",
+    "shape": "wide"
+  },
+  {
+    "title": "خاطرات خانوادگی",
+    "caption": "خاطرهٔ خانوادگی با پرداخت مستند",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/family-memories-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/family-memories-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل در فضای خانه",
+    "result_alt": "خاطرهٔ خانوادگی با پرداخت مستند",
+    "shape": "square"
+  },
+  {
+    "title": "عشق و عاشقی",
+    "caption": "قاب دونفره کنار پنجرهٔ بارانی",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/couple-romance-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/couple-romance-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "قاب دونفره کنار پنجرهٔ بارانی",
+    "shape": "wide"
+  },
+  {
+    "title": "عکس نامزدی",
+    "caption": "پرتره نامزدی در نور غروب",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/couple-engagement-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/couple-engagement-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "پرتره نامزدی در نور غروب",
+    "shape": "portrait"
+  },
+  {
+    "title": "عروس و داماد",
+    "caption": "پرتره عروسی با نور پنجره",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/couple-wedding-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/couple-wedding-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "پرتره عروسی با نور پنجره",
+    "shape": "portrait"
+  },
+  {
+    "title": "سالگرد ازدواج",
+    "caption": "سالگرد با نور شمع",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/couple-anniversary-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/couple-anniversary-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "سالگرد با نور شمع",
+    "shape": "wide"
+  },
+  {
+    "title": "دوستی صمیمی",
+    "caption": "قاب دوستی صمیمی",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/couple-friends-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/couple-friends-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "قاب دوستی صمیمی",
+    "shape": "portrait"
+  },
+  {
+    "title": "زوج در سفر",
+    "caption": "سفر دونفره در مسیر ساحلی",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/couple-travel-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/couple-travel-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "سفر دونفره در مسیر ساحلی",
+    "shape": "wide"
+  },
+  {
+    "title": "استایل کلاسیک",
+    "caption": "استایل کلاسیک با بافت پشمی",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/fashion-classic-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/fashion-classic-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "استایل کلاسیک با بافت پشمی",
+    "shape": "portrait"
+  },
+  {
+    "title": "استایل مدرن",
+    "caption": "استایل مدرن با خطوط مینیمال",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/fashion-modern-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/fashion-modern-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "استایل مدرن با خطوط مینیمال",
+    "shape": "portrait"
+  },
+  {
+    "title": "استایل خیابانی",
+    "caption": "استایل خیابانی در یک قاب شهری",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/fashion-street-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/fashion-street-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "استایل خیابانی در یک قاب شهری",
+    "shape": "wide"
+  },
+  {
+    "title": "لباس سنتی و محلی",
+    "caption": "پرتره با پوشش محلی ایران",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/fashion-traditional-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/fashion-traditional-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرتره با پوشش محلی ایران",
+    "shape": "portrait"
+  },
+  {
+    "title": "استایل لاکچری",
+    "caption": "استایل لوکس با نور کنترل‌شده",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/fashion-luxury-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/fashion-luxury-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "استایل لوکس با نور کنترل‌شده",
+    "shape": "portrait"
+  },
+  {
+    "title": "استایل فانتزی",
+    "caption": "استایل فانتزی با لباس لایه‌دار",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/fashion-fantasy-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/fashion-fantasy-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "استایل فانتزی با لباس لایه‌دار",
+    "shape": "portrait"
+  },
+  {
+    "title": "سبک انیمه",
+    "caption": "پرتره انیمه با رنگ‌های زنده",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/cartoon-anime-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/cartoon-anime-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرتره انیمه با رنگ‌های زنده",
+    "shape": "portrait"
+  },
+  {
+    "title": "سبک دیزنی",
+    "caption": "چهرهٔ کارتونی قصه‌گو",
+    "before": "images/website/children.jpg",
+    "after": "images/style-thumbnails/catalog/cartoon-fairytale-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/cartoon-fairytale-thumb.webp",
+    "source_alt": "کودک با لباس یاسی میان گل‌های باغ",
+    "result_alt": "چهرهٔ کارتونی قصه‌گو",
+    "shape": "portrait"
+  },
+  {
+    "title": "کارتونی سه‌بعدی",
+    "caption": "پرتره کارتونی سه‌بعدی با بافت مات",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/cartoon-3d-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/cartoon-3d-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "پرتره کارتونی سه‌بعدی با بافت مات",
+    "shape": "portrait"
+  },
+  {
+    "title": "سبک پیکسار",
+    "caption": "چهرهٔ سه‌بعدی با نور سینمایی",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/cartoon-cinematic-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/cartoon-cinematic-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "چهرهٔ سه‌بعدی با نور سینمایی",
+    "shape": "portrait"
+  },
+  {
+    "title": "کاریکاتور",
+    "caption": "کاریکاتور با خطوط جوهری",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/cartoon-caricature-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/cartoon-caricature-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "کاریکاتور با خطوط جوهری",
+    "shape": "portrait"
+  },
+  {
+    "title": "آواتار فانتزی",
+    "caption": "آواتار فانتزی مربعی",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/cartoon-avatar-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/cartoon-avatar-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "آواتار فانتزی مربعی",
+    "shape": "square"
+  },
+  {
+    "title": "عروسک استاپ‌موشن گوتیک",
+    "caption": "عروسک دست‌ساز در یک قاب استاپ‌موشن",
+    "before": "images/comparisons/birthday-lilac-before.webp",
+    "after": "images/style-thumbnails/catalog/cartoon-gothic-stop-motion-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/cartoon-gothic-stop-motion-thumb.webp",
+    "source_alt": "زن با لباس آجری روی صندلی طرح‌دار",
+    "result_alt": "همان زن به شکل عروسک دست‌ساز با لباس آجری دوخته‌شده در دکور مینیاتوری",
+    "shape": "portrait"
+  },
+  {
+    "title": "عکس دوستان صمیمی",
+    "caption": "پرتره دوستان پشمالو",
+    "before": "images/comparisons/furry-friend-before.webp",
+    "after": "images/style-thumbnails/catalog/friends-portrait-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/friends-portrait-thumb.webp",
+    "source_alt": "مرد با سگ قهوه‌ای در فضای خانه",
+    "result_alt": "پرتره دوستان پشمالو",
+    "shape": "portrait"
+  },
+  {
+    "title": "جشن تولد دوستانه",
+    "caption": "تولد دوستانه کنار حیوان خانگی",
+    "before": "images/comparisons/furry-friend-before.webp",
+    "after": "images/style-thumbnails/catalog/friends-birthday-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/friends-birthday-thumb.webp",
+    "source_alt": "مرد با سگ قهوه‌ای در فضای خانه",
+    "result_alt": "تولد دوستانه کنار حیوان خانگی",
+    "shape": "portrait"
+  },
+  {
+    "title": "خاطرات مدرسه و دانشگاه",
+    "caption": "یادگاری مدرسه در یک قاب دوستانه",
+    "before": "images/comparisons/furry-friend-before.webp",
+    "after": "images/style-thumbnails/catalog/friends-school-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/friends-school-thumb.webp",
+    "source_alt": "مرد با سگ قهوه‌ای در فضای خانه",
+    "result_alt": "یادگاری مدرسه در یک قاب دوستانه",
+    "shape": "wide"
+  },
+  {
+    "title": "سفر دوستانه",
+    "caption": "هم‌سفر در یک قاب",
+    "before": "images/comparisons/furry-friend-before.webp",
+    "after": "images/style-thumbnails/catalog/friends-trip-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/friends-trip-thumb.webp",
+    "source_alt": "مرد با سگ قهوه‌ای در فضای خانه",
+    "result_alt": "هم‌سفر در یک قاب",
+    "shape": "wide"
+  },
+  {
+    "title": "گروه دوستان",
+    "caption": "قاب گروهی دوستان پشمالو",
+    "before": "images/comparisons/pet-group-before.webp",
+    "after": "images/style-thumbnails/catalog/friends-group-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/friends-group-thumb.webp",
+    "source_alt": "یک سگ و دو گربه روی مبل",
+    "result_alt": "قاب گروهی دوستان پشمالو",
+    "shape": "wide"
+  },
+  {
+    "title": "لحظات خنده و شادی",
+    "caption": "لحظهٔ بازی و شادی",
+    "before": "images/comparisons/furry-friend-before.webp",
+    "after": "images/style-thumbnails/catalog/friends-laughing-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/friends-laughing-thumb.webp",
+    "source_alt": "مرد با سگ قهوه‌ای در فضای خانه",
+    "result_alt": "لحظهٔ بازی و شادی",
+    "shape": "portrait"
+  },
+  {
+    "title": "پرتره در طبیعت",
+    "caption": "پرتره در طبیعت با عمق منظره",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/travel-nature-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/travel-nature-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرتره در طبیعت با عمق منظره",
+    "shape": "wide"
+  },
+  {
+    "title": "کنار دریا",
+    "caption": "کنار دریا با خط ساحلی باز",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/travel-seaside-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/travel-seaside-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "کنار دریا با خط ساحلی باز",
+    "shape": "wide"
+  },
+  {
+    "title": "خیابان‌های اروپایی",
+    "caption": "کوچهٔ اروپایی در نور صبح",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/travel-europe-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/travel-europe-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "کوچهٔ اروپایی در نور صبح",
+    "shape": "wide"
+  },
+  {
+    "title": "کوهستان و جنگل",
+    "caption": "پرتره در کوهستان و جنگل",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/travel-mountains-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/travel-mountains-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "پرتره در کوهستان و جنگل",
+    "shape": "wide"
+  },
+  {
+    "title": "کافه و رستوران",
+    "caption": "پرترهٔ کافه با نور پنجره",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/travel-cafe-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/travel-cafe-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرترهٔ کافه با نور پنجره",
+    "shape": "portrait"
+  },
+  {
+    "title": "مکان‌های تاریخی",
+    "caption": "پرتره در میان معماری تاریخی",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/travel-historic-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/travel-historic-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "پرتره در میان معماری تاریخی",
+    "shape": "wide"
+  },
+  {
+    "title": "جشن تولد",
+    "caption": "جشن تولد با کیک و نور نرم",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/celebration-birthday-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/celebration-birthday-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "جشن تولد با کیک و نور نرم",
+    "shape": "portrait"
+  },
+  {
+    "title": "جشن فارغ‌التحصیلی",
+    "caption": "پرتره فارغ‌التحصیلی",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/celebration-graduation-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/celebration-graduation-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "پرتره فارغ‌التحصیلی",
+    "shape": "portrait"
+  },
+  {
+    "title": "جشن عروسی",
+    "caption": "قاب مراسم عروسی با فضای باز",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/celebration-wedding-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/celebration-wedding-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "قاب مراسم عروسی با فضای باز",
+    "shape": "wide"
+  },
+  {
+    "title": "جشن سالگرد",
+    "caption": "جشن سالگرد در فضای شام",
+    "before": "images/website/couples-modern.jpg",
+    "after": "images/style-thumbnails/catalog/celebration-anniversary-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/celebration-anniversary-thumb.webp",
+    "source_alt": "دو بزرگسال در حال قدم زدن در خیابان",
+    "result_alt": "جشن سالگرد در فضای شام",
+    "shape": "wide"
+  },
+  {
+    "title": "جشن شب یلدا",
+    "caption": "یلدا کنار سفرهٔ انار",
+    "before": "images/comparisons/yalda-lamplight-before.webp",
+    "after": "images/style-thumbnails/catalog/celebration-yalda-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/celebration-yalda-thumb.webp",
+    "source_alt": "مرد با پیراهن سرمه‌ای در نور خانه",
+    "result_alt": "مرد نشسته کنار سفرهٔ یلدا با انار و هندوانه",
+    "shape": "portrait"
+  },
+  {
+    "title": "جشن نوروز",
+    "caption": "جشن نوروز کنار سفرهٔ هفت‌سین",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/celebration-nowruz-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/celebration-nowruz-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل در فضای خانه",
+    "result_alt": "جشن نوروز کنار سفرهٔ هفت‌سین",
+    "shape": "wide"
+  },
+  {
+    "title": "حذف پس‌زمینه",
+    "caption": "جداسازی محصول روی زمینهٔ سفید",
+    "before": "images/comparisons/product-perfume-before.webp",
+    "after": "images/style-thumbnails/catalog/product-cutout-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/product-cutout-thumb.webp",
+    "source_alt": "شیشهٔ عطر آبی در نور معمولی",
+    "result_alt": "جداسازی محصول روی زمینهٔ سفید",
+    "shape": "portrait"
+  },
+  {
+    "title": "تغییر پس‌زمینه",
+    "caption": "تغییر پس‌زمینه با حفظ محصول",
+    "before": "images/comparisons/product-ceramic-before.webp",
+    "after": "images/style-thumbnails/catalog/product-background-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/product-background-thumb.webp",
+    "source_alt": "لیوان سرامیکی روشن روی میز چوبی",
+    "result_alt": "تغییر پس‌زمینه با حفظ محصول",
+    "shape": "portrait"
+  },
+  {
+    "title": "افزایش کیفیت تصویر",
+    "caption": "بهبود وضوح و بافت عکس",
+    "before": "images/comparisons/restoration-sepia-before.webp",
+    "after": "images/style-thumbnails/catalog/product-sharpness-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/product-sharpness-thumb.webp",
+    "source_alt": "عکس قدیمی دو نفر با رنگ سپیا",
+    "result_alt": "بهبود وضوح و بافت عکس",
+    "shape": "portrait"
+  },
+  {
+    "title": "حذف اشیای اضافی",
+    "caption": "حذف شلوغی از پس‌زمینه",
+    "before": "images/comparisons/product-cable-before.webp",
+    "after": "images/style-thumbnails/catalog/product-remove-objects-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/product-remove-objects-thumb.webp",
+    "source_alt": "پارچ راه‌راه کنار سیم نارنجی روی میز",
+    "result_alt": "حذف شلوغی از پس‌زمینه",
+    "shape": "landscape"
+  },
+  {
+    "title": "تغییر رنگ و نور",
+    "caption": "اصلاح نور و رنگ با حفظ بافت",
+    "before": "images/comparisons/product-ceramic-before.webp",
+    "after": "images/style-thumbnails/catalog/product-lighting-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/product-lighting-thumb.webp",
+    "source_alt": "لیوان سرامیکی روشن روی میز چوبی",
+    "result_alt": "اصلاح نور و رنگ با حفظ بافت",
+    "shape": "portrait"
+  },
+  {
+    "title": "ترمیم عکس‌های قدیمی",
+    "caption": "ترمیم عکس قدیمی با حفظ جزئیات",
+    "before": "images/comparisons/restoration-sepia-before.webp",
+    "after": "images/style-thumbnails/catalog/product-restoration-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/product-restoration-thumb.webp",
+    "source_alt": "عکس قدیمی دو نفر با رنگ سپیا",
+    "result_alt": "ترمیم عکس قدیمی با حفظ جزئیات",
+    "shape": "portrait"
+  },
+  {
+    "title": "بهار و شکوفه‌ها",
+    "caption": "قاب بهاری میان شکوفه‌ها",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/season-spring-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/season-spring-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "قاب بهاری میان شکوفه‌ها",
+    "shape": "wide"
+  },
+  {
+    "title": "تابستان و ساحل",
+    "caption": "تابستان در ساحلی آفتابی",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/season-summer-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/season-summer-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "تابستان در ساحلی آفتابی",
+    "shape": "wide"
+  },
+  {
+    "title": "پاییز و برگ‌های رنگی",
+    "caption": "پرتره پاییزی زیر برگ‌های رنگی",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/season-autumn-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/season-autumn-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرتره پاییزی زیر برگ‌های رنگی",
+    "shape": "wide"
+  },
+  {
+    "title": "زمستان و برف",
+    "caption": "زمستان برفی در یک قاب باز",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/season-winter-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/season-winter-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "زمستان برفی در یک قاب باز",
+    "shape": "wide"
+  },
+  {
+    "title": "طبیعت چهارفصل",
+    "caption": "گذار فصل‌ها در یک منظرهٔ خیالی",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/season-four-seasons-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/season-four-seasons-thumb.webp",
+    "source_alt": "مرد با تی‌شرت سبز در برابر دیوار ساده",
+    "result_alt": "گذار فصل‌ها در یک منظرهٔ خیالی",
+    "shape": "wide"
+  },
+  {
+    "title": "گل‌ها و باغ‌های رنگارنگ",
+    "caption": "پرتره میان گل‌های باغ",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/season-garden-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/season-garden-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "پرتره میان گل‌های باغ",
+    "shape": "portrait"
+  },
+  {
+    "title": "کریسمس",
+    "caption": "کریسمس در خانه",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/occasion-christmas-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-christmas-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل خانواده روی مبل کنار پنجره",
+    "result_alt": "چهار نفر از سه نسل خانواده کنار درخت کریسمس با چراغ‌های گرم و بسته‌های هدیه",
+    "shape": "portrait"
+  },
+  {
+    "title": "یلدا",
+    "caption": "شب یلدا کنار سفرهٔ انار",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/occasion-yalda-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-yalda-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل خانواده روی مبل کنار پنجره",
+    "result_alt": "خانواده کنار سفرهٔ یلدا با انار، هندوانه و چراغ زرد",
+    "shape": "wide"
+  },
+  {
+    "title": "عید نوروز",
+    "caption": "نوروز کنار سفرهٔ هفت‌سین",
+    "before": "images/comparisons/mother-child-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-nowruz-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-nowruz-thumb.webp",
+    "source_alt": "مادر با پلیور روشن و دختر با لباس آبی روی مبل سبز",
+    "result_alt": "مادر و دختر در نور صبح کنار هفت‌سین با سبزه، سیب قرمز و سنبل",
+    "shape": "wide"
+  },
+  {
+    "title": "روز طبیعت",
+    "caption": "سیزده‌به‌در در باغ",
+    "before": "images/comparisons/father-child-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-nature-day-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-nature-day-thumb.webp",
+    "source_alt": "پدر عینکی با پلیور آجری و پسر با پلیور سبز روی مبل",
+    "result_alt": "پدر و پسر روی زیرانداز پیک‌نیک میان درختان در یک روز بهاری",
+    "shape": "wide"
+  },
+  {
+    "title": "محرم",
+    "caption": "پرترهٔ محرم در حیاط",
+    "before": "images/comparisons/birthday-amber-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-muharram-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-muharram-thumb.webp",
+    "source_alt": "مرد با موهای خاکستری، عینک و پیراهن قهوه‌ای در خانه",
+    "result_alt": "مرد عینکی با پیراهن مشکی در حیاطی آرام با پارچهٔ سیاه و فانوس",
+    "shape": "portrait"
+  },
+  {
+    "title": "روز حسابدار",
+    "caption": "پرترهٔ کاری روز حسابدار",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-accountant-day-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-accountant-day-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "زن با پیراهن راه‌راه پشت میز کار، در کنار ماشین‌حساب و پوشه",
+    "shape": "portrait"
+  },
+  {
+    "title": "روز کتاب و کتابخوانی",
+    "caption": "پرترهٔ روز کتاب کنار پنجره",
+    "before": "images/comparisons/portrait-profile-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-book-day-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-book-day-thumb.webp",
+    "source_alt": "زن با پیراهن راه‌راه در برابر دیوار ساده",
+    "result_alt": "زن با پیراهن راه‌راه در کنار قفسهٔ کتاب، با کتابی باز در دست",
+    "shape": "portrait"
+  },
+  {
+    "title": "روز مادر",
+    "caption": "پرترهٔ روز مادر در خانه",
+    "before": "images/comparisons/mother-child-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-mothers-day-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-mothers-day-thumb.webp",
+    "source_alt": "مادر با پلیور روشن و دختر با لباس آبی روی مبل سبز",
+    "result_alt": "مادر با دسته‌گل و دخترش در کنار او روی مبل",
+    "shape": "portrait"
+  },
+  {
+    "title": "روز پدر",
+    "caption": "پرترهٔ روز پدر کنار پنجره",
+    "before": "images/comparisons/father-child-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-fathers-day-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-fathers-day-thumb.webp",
+    "source_alt": "پدر عینکی با پلیور آجری و پسر با پلیور سبز روی مبل",
+    "result_alt": "پدر عینکی با هدیه‌ای کوچک و پسرش که کنارش نشسته",
+    "shape": "portrait"
+  },
+  {
+    "title": "چهارشنبه سوزی",
+    "caption": "چهارشنبه‌سوری در حیاط",
+    "before": "images/website/family-warm.jpg",
+    "after": "images/style-thumbnails/catalog/occasion-chaharshanbe-suri-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-chaharshanbe-suri-thumb.webp",
+    "source_alt": "چهار نفر از سه نسل خانواده روی مبل کنار پنجره",
+    "result_alt": "خانواده در حیاطی با نور آبی غروب و آتشی دورتر در پس‌زمینه",
+    "shape": "wide"
+  },
+  {
+    "title": "روز کوروش",
+    "caption": "پرترهٔ روز کوروش در پاسارگاد",
+    "before": "images/comparisons/portrait-editorial-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-cyrus-day-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-cyrus-day-thumb.webp",
+    "source_alt": "مرد با تی‌شرت زیتونی در برابر دیوار روشن",
+    "result_alt": "مرد با لباس زیتونی و آرامگاه پلکانی کوروش در چشم‌انداز پشت او",
+    "shape": "wide"
+  },
+  {
+    "title": "روز حافظ",
+    "caption": "پرترهٔ روز حافظ در باغ شیراز",
+    "before": "images/comparisons/birthday-amber-before.webp",
+    "after": "images/style-thumbnails/catalog/occasion-hafez-day-after.webp",
+    "thumbnail": "images/style-thumbnails/catalog/occasion-hafez-day-thumb.webp",
+    "source_alt": "مرد با موهای خاکستری، عینک و پیراهن قهوه‌ای در خانه",
+    "result_alt": "مرد عینکی با دفتر شعر در دست، کنار باغ و بنای حافظیه در نور غروب",
+    "shape": "portrait"
+  }
+]

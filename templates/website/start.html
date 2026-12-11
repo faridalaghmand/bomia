@@ -1,0 +1,171 @@
+{% extends 'website/base.html' %}
+{% block title %}{% if comparison %}{{ comparison.title }} | بومیا{% elif public_landing %}ساخت عکس با هوش مصنوعی با عکس خودم | بومیا{% else %}ساخت تصویر با بومیا{% endif %}{% endblock %}
+{% block description %}{% if public_landing %}ساخت عکس با هوش مصنوعی آنلاین از عکس خودتان. در استودیوی فارسی بومیا سبک پرتره، تولد یا عکس محصول را انتخاب کنید و نتیجه را بدون پرامپت بسازید و دانلود کنید.{% elif comparison %}{{ comparison.caption }}{% else %}در استودیوی بومیا سبک دلخواهتان را روی عکس خودتان امتحان کنید.{% endif %}{% endblock %}
+{% block extra_head %}
+  {% if studio_account %}{% include 'website/account_header_assets.html' %}{% endif %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/studio.css', v='featured-styles-2') }}">
+  {% if style_groups %}<script src="{{ url_for('static', filename='js/studio-picker.js', v='featured-styles-1') }}" defer></script>{% endif %}
+{% endblock %}
+{% block site_header %}
+  {% if studio_account %}{% include 'website/account_header.html' %}{% else %}{{ super() }}{% endif %}
+{% endblock %}
+{% block closing %}{% endblock %}
+{% block content %}
+<div class="site-container studio-page">
+  <section class="studio-hero" aria-labelledby="studio-title">
+    <div class="start-copy studio-panel">
+      <div class="studio-heading">
+        {% if comparison and not style_groups %}
+          <h1 id="studio-title">{{ comparison.title }}</h1>
+          <p class="lead">سبک «{{ comparison.style }}» را روی عکس خودت امتحان کن.</p>
+        {% elif public_landing %}
+          <h1 id="studio-title">ساخت عکس با<br><em>هوش مصنوعی</em></h1>
+          <p class="lead">در استودیوی آنلاین بومیا با عکس خودت پرترهٔ آتلیه‌ای، عکس تولد، تصویر هنری یا عکس محصول بساز. یک سبک آماده انتخاب کن و نتیجه را بدون نوشتن پرامپت بگیر.</p>
+        {% else %}
+          <h1 id="studio-title">با عکس خودت<br><em>تصویر تازه بساز</em></h1>
+          <p class="lead">{% if occasion %}از «{{ occasion.short }}» الهام بگیر. {% endif %}سبکت را انتخاب کن، عکست را بارگذاری کن و نتیجه را همین‌جا بگیر.</p>
+        {% endif %}
+      </div>
+      {% for message in get_flashed_messages(category_filter=['studio_error']) %}
+        <p class="studio-error" role="alert">{{ message }}</p>
+      {% endfor %}
+      {% if not studio_available %}
+        <p class="studio-notice">ساخت تصویر در وب فعلاً در دسترس نیست.</p>
+      {% elif not studio_account %}
+        <form class="studio-sign-in" action="{{ url_for('customers.request_sms', studio=1, example=comparison.url_slug if comparison else None, occasion=occasion.url_slug if occasion else None) }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="customer-phone">شماره موبایل</label>
+          <input id="customer-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel-national"
+                 placeholder="09123456789" maxlength="24" aria-describedby="studio-sign-in-note" required>
+          <button class="site-button studio-primary" type="submit">دریافت کد و شروع ساخت {{ icon('arrow') }}</button>
+          <small id="studio-sign-in-note">{{ icon('lock') }} کد ورود را به همین شماره پیامک می‌کنیم.</small>
+        </form>
+        <p class="studio-secondary"><a class="text-link" href="{{ url_for('customers.sign_in', studio=1, example=comparison.url_slug if comparison else None, occasion=occasion.url_slug if occasion else None) }}">روش‌های دیگر ورود {{ icon('arrow') }}</a></p>
+      {% elif not style_groups %}
+        <p class="studio-notice">فعلاً سبکی برای ساخت تصویر در دسترس نیست.</p>
+      {% else %}
+        <form class="studio-form" action="{{ url_for('studio.submit') }}" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="job_token" value="{{ job_token }}">
+          <div class="studio-style-fallback" data-style-fallback>
+            <label for="studio-style">سبک تصویر</label>
+            <select name="style" id="studio-style" required>
+              <option value="">یک سبک انتخاب کن</option>
+              {% for group_id, group in style_groups.items() %}
+                <optgroup label="{{ group.label }}">
+                  {% for style in group.styles %}
+                    <option value="{{ style.id }}"{% if selected_style and style.id == selected_style.id %} selected{% endif %}
+                            data-group="{{ group_id }}" data-style-title="{{ style.title }}" data-style-label="{{ style.label }}">{{ style.label }}</option>
+                  {% endfor %}
+                </optgroup>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="studio-style-field" data-style-field hidden>
+            <span id="studio-style-label">سبک تصویر</span>
+            <button class="studio-style-trigger" type="button" aria-haspopup="dialog" aria-controls="studio-style-picker"
+                    aria-labelledby="studio-style-label studio-style-value">
+              {{ icon('grid') }}
+              <span id="studio-style-value" data-style-value>{{ selected_style.label if selected_style else 'انتخاب سبک' }}</span>
+              <span class="studio-style-trigger-action" data-style-action>{{ 'تغییر' if selected_style else 'دیدن سبک‌ها' }}</span>
+              {{ icon('arrow') }}
+            </button>
+          </div>
+          <div class="studio-upload" data-studio-upload>
+            <label for="studio-photo">عکس ورودی</label>
+            <p id="studio-upload-guide" class="studio-upload-guide" role="status"></p>
+            <input id="studio-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required
+                   aria-describedby="studio-upload-guide studio-uploads{% if telegram_activity_alerts_enabled %} studio-upload-privacy{% endif %}">
+            <small id="studio-uploads">JPG، PNG یا WebP · حداکثر {{ upload_limit_mb|fa_digits }} مگابایت</small>
+            {% if telegram_activity_alerts_enabled %}
+            <small id="studio-upload-privacy">پس از ساخت موفق، عکس ورودی، نتیجه، سبک و شناسهٔ حساب بومیا به گروه خصوصی تیم در تلگرام ارسال می‌شوند. اگر حساب تلگرام پیوند خورده باشد، شناسهٔ آن هم ارسال می‌شود. <a href="{{ url_for('website.privacy') }}">حریم خصوصی</a></small>
+            {% endif %}
+          </div>
+          {% if balance >= image_cost %}
+            <button class="site-button studio-primary" type="submit">اعمال سبک و ساخت تصویر {{ icon('spark') }}</button>
+          {% elif sep_checkout_enabled %}
+            <a class="site-button studio-primary" href="{{ url_for('payments.credits') }}">خرید اعتبار {{ icon('arrow') }}</a>
+          {% else %}
+            <p role="status">برای ساخت تصویر به اعتبار بیشتری نیاز داری.</p>
+          {% endif %}
+          <p class="studio-balance">موجودی <strong>{{ balance|fa_digits }} اعتبار</strong><span>هزینهٔ ساخت موفق {{ image_cost|fa_digits }} اعتبار</span></p>
+        </form>
+      {% endif %}
+    </div>
+
+    <figure class="studio-showcase" aria-labelledby="studio-showcase-title" data-style-showcase>
+      <figcaption aria-live="polite">
+        <span data-showcase-caption{% if not showcase %} hidden{% endif %}>نمونهٔ قبل و بعد{% if selected_style %} · {{ selected_style.title }}{% endif %}</span>
+        <strong id="studio-showcase-title">{{ showcase.title if showcase else selected_style.title }}</strong>
+      </figcaption>
+      <div class="studio-pair" data-showcase-pair{% if not showcase %} hidden{% endif %}
+           data-frame="{{ showcase.frame if showcase else 'portrait' }}" data-fit="{{ 'contain' if showcase and showcase.uncropped else 'cover' }}">
+        <div>
+          <img {% if showcase %}src="{{ url_for('static', filename=showcase.before) }}"{% endif %}
+               alt="{{ showcase.source_alt if showcase else '' }}" width="304" height="508" decoding="async" data-example-image="before">
+          <span>عکس ورودی</span>
+        </div>
+        <div>
+          <img {% if showcase %}src="{{ url_for('static', filename=showcase.after) }}"{% endif %}
+               alt="{{ showcase.result_alt if showcase else '' }}" width="640" height="800" decoding="async" data-example-image="after">
+          <span>{{ 'نتیجهٔ نمونه' if comparison and not comparison.generated_in_studio else 'نتیجهٔ بومیا' }}</span>
+        </div>
+        {{ icon('arrow', 'studio-pair-arrow') }}
+      </div>
+      <p class="studio-showcase-empty" data-showcase-empty role="status"{% if showcase %} hidden{% endif %}>
+        {{ icon('picture') }} برای این سبک هنوز نمونهٔ قبل و بعد نداریم.
+      </p>
+    </figure>
+  </section>
+
+  {% if recent %}
+    <section class="studio-recent" aria-labelledby="recent-studio-title">
+      <header class="studio-results-heading">
+        <h2 id="recent-studio-title">تصویرهای اخیر</h2>
+        <a class="text-link" href="{{ url_for('customers.index', _anchor='recent-images') }}">دیدن تصاویر در حساب من {{ icon('arrow') }}</a>
+      </header>
+      <ul>{% for item in recent %}<li><a href="{{ url_for('studio.job', job_id=item.id) }}"><span>{{ item.style }}</span><small>{{ labels[item.state] }}</small></a></li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+
+  <section class="studio-samples" aria-labelledby="studio-samples-title">
+    <header>
+      <h2 id="studio-samples-title">سبک‌های پیشنهادی</h2>
+      <a class="text-link" href="{{ url_for('website.gallery', _anchor='before-after') }}">همهٔ نمونه‌ها {{ icon('arrow') }}</a>
+    </header>
+    <div class="studio-sample-grid">
+      {% for example in studio_samples %}
+        <a class="studio-sample" href="{{ url_for('website.start', example=example.url_slug) }}"{% if comparison == example %} aria-current="page"{% endif %}>
+          <img src="{{ url_for('static', filename=example.result_image) }}"
+               alt="" width="640" height="800" loading="lazy" decoding="async">
+          <div class="studio-sample-copy"><span>{{ example.style }} {{ icon('arrow') }}</span></div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% if public_landing %}
+    <section class="studio-samples studio-public-guide" aria-labelledby="studio-photo-guide">
+      <header><h2 id="studio-photo-guide">چطور با عکس خودم عکس هوش مصنوعی بسازم؟</h2></header>
+      <ol class="studio-guide-steps">
+        <li><strong>با شمارهٔ موبایل وارد شو</strong><span>کد پیامکی را وارد کن تا استودیوی وب باز شود.</span></li>
+        <li><strong>سبک و عکس ورودی را انتخاب کن</strong><span>یک عکس JPG، PNG یا WebP تا {{ public_upload_limit|fa_digits }} مگابایت بارگذاری کن.</span></li>
+        <li><strong>تصویر تازه را بساز و دانلود کن</strong><span>«اعمال سبک و ساخت تصویر» را بزن. نتیجه از صفحهٔ همان درخواست یا «تصویرهای من» قابل دانلود است.</span></li>
+      </ol>
+      <h3>چه عکسی برای ساخت تصویر با چهرهٔ خودم مناسب است؟</h3>
+      <p>عکسی با نور یکنواخت و چهرهٔ واضح انتخاب کن. برای پرترهٔ کاری، بهتر است سر و شانه‌ها در قاب باشند. در نمونه‌های آتلیه‌ای می‌توانی تغییر نور، لباس و پس‌زمینه را پیش از انتخاب سبک ببینی.</p>
+      <h3>برای تغییر عکس با هوش مصنوعی چه سبکی انتخاب کنم؟</h3>
+      <p>برای تبدیل عکس معمولی به عکس آتلیه‌ای، از پرترهٔ حرفه‌ای برای نور نرم و پس‌زمینهٔ ساده شروع کن. برای عکس خلاقانه‌تر، پرترهٔ مجله‌ای نور و ژست را تغییر می‌دهد. اگر می‌خواهی قاب یک عکس قدیمی حفظ شود و خط‌وخش کمتر دیده شود، سبک ترمیم را انتخاب کن. در هر سه حالت، نتیجه را با عکس ورودی مقایسه کن.</p>
+      <h3>برای عکس پروفایل، پرتره یا بنر چه قابی مناسب است؟</h3>
+      <p>قاب مربع ۱ به ۱ برای عکس پروفایل جا می‌دهد تا دور سر برای برش دایره‌ای فضای کافی بماند. قاب عمودی ۴ به ۵ برای پرتره، چهره و شانه‌ها را در اولویت می‌گذارد. برای بنری که پس‌زمینه هم اهمیت دارد، قاب افقی ۱۶ به ۹ فضای بیشتری برای محیط می‌دهد. پیش از انتخاب سبک، نسبت قاب را در نمونهٔ قبل و بعد بررسی کن.</p>
+      <ul class="studio-guide-links">
+        <li><a class="text-link" href="{{ url_for('website.gallery', category='پرتره') }}">نمونه‌های ساخت عکس آتلیه‌ای با هوش مصنوعی {{ icon('arrow') }}</a></li>
+        <li><a class="text-link" href="{{ url_for('website.gallery', category='عکس-تولد') }}">نمونه‌های ساخت عکس تولد با هوش مصنوعی {{ icon('arrow') }}</a></li>
+        <li><a class="text-link" href="{{ url_for('website.gallery', category='عکس-محصول') }}">نمونه‌های عکس محصول برای فروشگاه اینترنتی {{ icon('arrow') }}</a></li>
+        <li><a class="text-link" href="{{ url_for('website.gallery', category='ترمیم-عکس-قدیمی') }}">نمونه‌های قبل و بعد ترمیم عکس قدیمی {{ icon('arrow') }}</a></li>
+        {% for title, href in studio_guides %}<li><a class="text-link" href="{{ href }}">{{ title }} {{ icon('arrow') }}</a></li>{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>
+{% if style_groups %}{% include 'website/studio_picker.html' %}{% endif %}
+{% endblock %}

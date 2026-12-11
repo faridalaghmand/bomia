@@ -1,0 +1,122 @@
+{% from 'components.html' import icon %}
+{% macro featured_card(style) %}
+  <button class="studio-featured-card" type="button" data-featured-style="{{ style.id }}"
+          data-frame="{{ style.example.frame }}" aria-controls="studio-example-preview" aria-expanded="false">
+    <img src="{{ url_for('static', filename=style.example.after) }}" alt="{{ style.example.result_alt }}"
+         loading="lazy" decoding="async">
+    <span><strong>{{ style.title }}</strong><small>قبل و بعد</small></span>
+  </button>
+{% endmacro %}
+<dialog class="studio-picker" id="studio-style-picker" aria-labelledby="studio-picker-title">
+  <div class="studio-picker-header">
+    <h2 id="studio-picker-title" tabindex="-1">انتخاب سبک تصویر</h2>
+    <button class="studio-picker-close" type="button" aria-label="بستن" data-picker-close>×</button>
+  </div>
+
+  <div class="studio-picker-search">
+    <label for="studio-style-search" class="sr-only">جست‌وجوی سبک</label>
+    {{ icon('search') }}
+    <input id="studio-style-search" type="search" placeholder="جست‌وجوی سبک یا دسته" autocomplete="off">
+  </div>
+
+  <div class="studio-picker-body">
+    <section class="studio-featured" data-style-featured aria-labelledby="studio-featured-title" hidden>
+      <div class="studio-featured-heading">
+        <h3 id="studio-featured-title">نمونه‌های منتخب</h3>
+        <div class="studio-featured-controls" role="group" aria-label="مرور نمونه‌ها" data-featured-controls hidden>
+          <button type="button" aria-label="نمونهٔ قبلی" aria-controls="studio-featured-track" data-featured-step="-1">{{ icon('arrow') }}</button>
+          <button type="button" aria-label="نمونهٔ بعدی" aria-controls="studio-featured-track" data-featured-step="1">{{ icon('arrow') }}</button>
+        </div>
+      </div>
+      <div class="studio-featured-track" id="studio-featured-track" data-featured-track></div>
+      <template data-featured-group="">{% for style in featured_styles %}{{ featured_card(style) }}{% endfor %}</template>
+      {% for group_id, group in style_groups.items() %}
+        <template data-featured-group="{{ group_id }}">
+          {% for style in (group.styles|selectattr('example')|list)[:6] %}{{ featured_card(style) }}{% endfor %}
+        </template>
+      {% endfor %}
+    </section>
+
+    <section data-style-categories aria-labelledby="studio-categories-title">
+      <h3 id="studio-categories-title" tabindex="-1">دسته‌ها</h3>
+      <div class="studio-category-grid">
+        {% for group_id, group in style_groups.items() %}
+          <button type="button" class="studio-category" data-style-group="{{ group_id }}">
+            <span><strong>{{ group.label }}</strong><small>{{ group.styles|length|fa_digits }} سبک</small></span>
+            {{ icon('arrow') }}
+          </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="studio-style-results" data-style-results aria-labelledby="studio-results-title" hidden>
+      <div class="studio-results-heading">
+        <h3 id="studio-results-title" tabindex="-1"></h3>
+        <button class="studio-category-back" type="button" data-category-back>{{ icon('arrow') }} همهٔ دسته‌ها</button>
+      </div>
+      <p class="studio-style-empty" data-style-empty role="status" hidden>سبکی پیدا نشد. عبارت دیگری را جست‌وجو کن.</p>
+      <div class="studio-style-grid">
+        {% for group_id, group in style_groups.items() %}
+          {% for style in group.styles %}
+            {% set preview = style.example %}
+            <div class="studio-style-choice" hidden>
+              <button type="button" class="studio-style-option" data-style-option="{{ style.id }}" data-group="{{ group_id }}"
+                      data-search="{{ style.title }} {{ group.label }}" aria-pressed="{{ 'true' if selected_style and style.id == selected_style.id else 'false' }}">
+                {% if style.thumbnail %}
+                  <img src="{{ url_for('static', filename=style.thumbnail, v='birthday-framing-1') }}"
+                       alt="" width="56" height="56" loading="lazy" decoding="async">
+                {% else %}
+                  <span class="studio-style-thumbnail-placeholder" aria-hidden="true">{{ icon('picture') }}</span>
+                {% endif %}
+                <span><strong>{{ style.label }}</strong><small class="studio-style-category">{{ group.label }}</small></span>
+                {{ icon('check', 'studio-style-check') }}
+              </button>
+              {% if preview %}
+                <button type="button" class="studio-style-preview-link"
+                        aria-label="دیدن قبل و بعد، {{ style.title }}" aria-expanded="false" aria-controls="studio-example-preview"
+                        data-preview-for="{{ style.id }}" data-preview-title="{{ style.title }}" data-example-title="{{ preview.title }}"
+                        data-example-frame="{{ preview.frame }}" data-example-fit="{{ 'contain' if preview.uncropped else 'cover' }}"
+                        data-before-src="{{ url_for('static', filename=preview.before) }}"
+                        data-before-alt="{{ preview.source_alt }}"
+                        data-after-src="{{ url_for('static', filename=preview.after) }}"
+                        data-after-alt="{{ preview.result_alt }}">
+                  دیدن قبل و بعد
+                </button>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </section>
+      <section class="studio-example-preview" id="studio-example-preview" aria-labelledby="studio-preview-title"
+               data-view="after" hidden>
+        <div class="studio-preview-heading">
+          <div>
+            <span>نمونهٔ این سبک</span>
+            <h3 id="studio-preview-title" tabindex="-1"></h3>
+          </div>
+          <button class="studio-category-back" type="button" data-preview-close>بازگشت به سبک‌ها</button>
+        </div>
+        <div class="studio-preview-switch" role="group" aria-label="نمایش عکس قبل یا بعد">
+          <button type="button" data-preview-view="before" aria-pressed="false">قبل</button>
+          <button type="button" data-preview-view="after" aria-pressed="true">بعد</button>
+        </div>
+        <div class="studio-preview-photos" data-preview-photos data-state="loading">
+          <p class="studio-preview-status studio-preview-loading" role="status">در حال بارگذاری عکس‌ها…</p>
+          <p class="studio-preview-status studio-preview-error" role="status">عکس‌ها بارگذاری نشدند. دوباره تلاش کن.</p>
+          <figure data-preview-photo="before">
+            <img alt="" width="640" height="800" decoding="async" data-example-image="before">
+            <figcaption>عکس ورودی</figcaption>
+          </figure>
+          <figure data-preview-photo="after">
+            <img alt="" width="640" height="800" decoding="async" data-example-image="after">
+            <figcaption>نتیجهٔ بومیا</figcaption>
+          </figure>
+        </div>
+        <div class="studio-preview-actions">
+          <button type="button" class="site-button" data-preview-choose>انتخاب این سبک {{ icon('arrow') }}</button>
+          <button type="button" class="studio-category-back" data-preview-close>برگشت</button>
+        </div>
+      </section>
+  </div>
+</dialog>

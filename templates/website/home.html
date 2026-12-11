@@ -1,0 +1,169 @@
+{% extends 'website/base.html' %}
+{% block title %}بومیا | استودیوی آنلاین عکس با هوش مصنوعی{% endblock %}
+{% block description %}با عکس خودت در استودیوی فارسی بومیا پرترهٔ کاری، عکس تولد، تصویر هنری یا عکس محصول بساز. نمونه‌های قبل و بعد را ببین و نتیجه را در سایت دانلود کن.{% endblock %}
+{% block site_announcement %}{% endblock %}
+{% from 'website/components.html' import art_card, faq_list, poster_card with context %}
+{% from 'website/comparisons.html' import comparisons_panel with context %}
+{% set hero_slides = [
+  dict(theme='studio', image='hero-warm.jpg',
+       alt='چیدمان گرم یک استودیوی تصویر با قاب‌ها، عکس‌های نمونه و دوربین آنالوگ',
+       title='عکس خودت،', accent='در یک قاب تازه',
+       description='از عکس خودت با هوش مصنوعی پرترهٔ آتلیه‌ای، عکس تولد یا تصویر هنری بساز.',
+       action='ساخت عکس در بومیا', action_url=url_for('website.start')),
+  dict(theme='yalda', image='hero-yalda.webp',
+       alt='مادر و دختر کنار سفرهٔ یلدا با انار، هندوانه و چای در نور گرم خانه',
+       title='شب یلدا،', accent='در یک قاب گرم',
+       description='انار، چای و نور گرم یلدا را به عکس خودت بیاور.',
+       action='ساخت عکس یلدایی', action_url=url_for('website.start', example='عکس-یلدا-کنار-سفره-انار'),
+       comparison_label='نمونهٔ قبل و بعد یلدا',
+       before=('yalda-lamplight-before.webp', 'پرترهٔ سادهٔ مردی با لباس سرمه‌ای', 303, 508),
+       after=('yalda-lamplight-after.webp', 'همان مرد کنار سفرهٔ یلدا و ظرف انار', 640, 800)),
+  dict(theme='christmas', image='hero-christmas.webp',
+       alt='مادر و کودک در حال آویختن ستارهٔ طلایی به درخت کریسمس کنار پنجره',
+       title='کریسمس،', accent='در قاب زمستان',
+       description='از نورهای گرم و رنگ‌های زمستانی الهام بگیر و با عکس خودت یک قاب تازه برای خاطره‌های تعطیلات بساز.',
+       action='شروع ساخت عکس', action_url=url_for('website.start'),
+       comparison_label='نمونهٔ قبل و بعد کریسمس',
+       before=('mother-child-before.webp', 'مادر و دختر روی مبل خانه', 880, 880),
+       after=('christmas-star-after.webp', 'همان مادر و دختر کنار درخت کریسمس و ستارهٔ طلایی', 432, 432))
+] %}
+{% set first_slide = hero_slides[0] %}
+{% block preload %}<link rel="preload" as="image" href="{{ url_for('static',filename='images/website/hero-warm.jpg') }}">{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/blog.css',v='card-alignment-1') }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/home-hero.css',v=10) }}">
+<script src="{{ url_for('static',filename='js/home-hero.js',v=7) }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/home-support.css',v=3) }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/home-offer.css',v='yalda-1') }}">
+<script src="{{ url_for('static',filename='js/home-offer.js') }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static',filename='css/home-cinema.css',v=1) }}">
+<script src="{{ url_for('static',filename='js/home-cinema.js',v=1) }}" defer></script>
+{% include 'website/comparison_assets.html' %}
+{% endblock %}
+{% block closing %}
+<section class="site-container home-support" id="support" aria-labelledby="home-support-title">
+  <div class="home-support-media" aria-hidden="true">
+    <img src="{{ url_for('static',filename='images/website/home-support-telephone.webp') }}"
+         alt="" width="1280" height="640" loading="lazy" decoding="async">
+  </div>
+  <div class="home-support-copy">
+    <div class="home-support-intro">
+      <span class="home-support-icon" aria-hidden="true">{{ icon('comment') }}</span>
+      <div>
+        <h2 id="home-support-title">پشتیبانی بومیا</h2>
+        <p>هفت روز هفته، از ساعت ۹ تا ۲۲ پاسخگوی شما هستیم</p>
+      </div>
+    </div>
+    <div class="home-support-actions">
+      <a class="home-support-link" href="mailto:info@bomia.ir">{{ icon('mail') }} <bdi dir="ltr">info@bomia.ir</bdi></a>
+      <a class="home-support-link" href="tel:+989052206263">{{ icon('phone') }} <bdi dir="ltr">09052206263</bdi></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block content %}
+<section class="home-hero" data-hero-carousel data-active-theme="{{ first_slide.theme }}" aria-labelledby="hero-title" itemscope itemtype="https://schema.org/WebSite">
+  <meta itemprop="name" content="بومیا"><meta itemprop="alternateName" content="Bomia"><link itemprop="url" href="{{ canonical_url }}">
+  <div class="hero-visual">
+    {% for slide in hero_slides %}
+    <div class="hero-scene{% if loop.first %} is-active{% endif %}" data-hero-scene="{{ slide.theme }}"
+         data-title="{{ slide.title }}" data-accent="{{ slide.accent }}" data-description="{{ slide.description }}"
+         data-action="{{ slide.action }}" data-action-url="{{ slide.action_url }}"
+         aria-hidden="{{ 'false' if loop.first else 'true' }}">
+      <img class="hero-art" src="{{ url_for('static',filename='images/website/' ~ slide.image) }}" alt="{{ slide.alt }}"
+           width="1672" height="941" {% if loop.first %}fetchpriority="high"{% else %}decoding="async" fetchpriority="low"{% endif %}>
+      {% if slide.theme == 'studio' %}
+      <div class="hero-focus" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      {% elif slide.theme == 'yalda' %}
+      <div class="hero-season-effects" aria-hidden="true">
+        <div class="hero-season-art">
+          <div class="hero-yalda-lantern hero-effect-animated"></div>
+          <div class="hero-yalda-steam">
+            <span class="hero-effect-animated"></span>
+            <span class="hero-effect-animated"></span>
+            <span class="hero-effect-animated"></span>
+          </div>
+        </div>
+        <div class="hero-yalda-ornament">
+          <div class="hero-yalda-pomegranate hero-effect-animated">
+            {% for seed in range(7) %}<span class="hero-effect-animated"></span>{% endfor %}
+          </div>
+          <div class="hero-yalda-weave hero-effect-animated">
+            {% for motif in range(3) %}<span></span>{% endfor %}
+          </div>
+        </div>
+      </div>
+      {% elif slide.theme == 'christmas' %}
+      <div class="hero-season-effects" aria-hidden="true">
+        <div class="hero-season-art">
+          <div class="hero-christmas-star hero-effect-animated"></div>
+        </div>
+        <div class="hero-christmas-garland">
+          {% for bulb in range(4) %}<span class="hero-effect-animated"></span>{% endfor %}
+        </div>
+        <div class="hero-christmas-flurry">
+          {% for flake in range(5) %}<span class="hero-christmas-flake hero-effect-animated"><span></span></span>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <div class="hero-wash"></div>
+      {% if slide.before %}
+      <div class="hero-compare" role="group" aria-label="{{ slide.comparison_label }}">
+        {% for frame, label in [(slide.before, 'قبل'), (slide.after, 'بعد')] %}
+        {% if not loop.first %}{{ icon('arrow', 'hero-compare-arrow') }}{% endif %}
+        <figure class="hero-compare-print">
+          <img src="{{ url_for('static', filename='images/comparisons/' ~ frame[0]) }}"
+               alt="{{ frame[1] }}" width="{{ frame[2] }}" height="{{ frame[3] }}" decoding="sync" fetchpriority="low">
+          <figcaption>{{ label }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+    <button class="hero-motion-toggle" type="button" aria-label="توقف حرکت قاب" title="توقف حرکت قاب" data-hero-motion-toggle hidden></button>
+  </div>
+  <div class="site-container hero-inner">
+    <div class="hero-copy">
+      <div class="hero-slide-message">
+        <h1 id="hero-title"><span data-hero-title>{{ first_slide.title }}</span><br><em data-hero-accent>{{ first_slide.accent }}</em></h1>
+        <p data-hero-description>{{ first_slide.description }}</p>
+        <div class="hero-actions">
+          <a class="site-button" data-hero-action href="{{ first_slide.action_url }}"><span>{{ first_slide.action }}</span>{{ icon('arrow') }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="hero-caption" dir="ltr">YOUR MOMENTS. A LITTLE MORE IMAGINATION.</span>
+</section>
+{{ comparisons_panel(featured_comparisons, rotation=rotating_comparisons) }}
+<section class="site-container home-offer" id="offer" aria-labelledby="home-offer-title">
+  <div class="home-offer-copy">
+    <div class="home-offer-orbit" aria-hidden="true">{{ icon('spark') }}</div>
+    <button class="home-offer-motion-toggle" type="button" aria-label="توقف پویانمایی" data-offer-motion hidden></button>
+    <h2 id="home-offer-title"><span>تخفیف</span> <bdi dir="ltr">۷۰<span>٪</span></bdi></h2>
+    <p>با عکس خودتان، یک تصویر تازه بسازید.</p>
+    <a class="site-button home-offer-button" href="{{ url_for('website.start') }}">شروع کنید {{ icon('arrow') }}</a>
+  </div>
+  <div class="home-offer-media">
+    <img src="{{ url_for('static', filename='images/website/home-offer-yalda.webp') }}"
+         alt="مادر و دختری در شب یلدا کنار سفره‌ای با انار، هندوانه و چای" width="1402" height="1122"
+         loading="lazy" decoding="async">
+  </div>
+</section>
+{% include 'website/home_cinema.html' %}
+<div class="occasion-strip site-container" aria-label="دسته‌های پیشنهادی">{% for item in featured_occasions %}<a href="{{ url_for('website.occasion',slug=item.url_slug) }}"><span class="strip-number" dir="ltr">0{{ loop.index }}</span><div><strong>{{ item.short }}</strong><small dir="ltr">{{ item.english }}</small></div>{{ icon('arrow') }}</a>{% endfor %}</div>
+<section class="site-container inspiration-section" id="occasions"><div class="section-heading"><div><span class="eyebrow" dir="ltr">FIND YOUR NEXT LITTLE WONDER</span><h2>برای هر بهانه،<br class="mobile-only"> یک قاب تازه.</h2></div><a class="text-link" href="{{ url_for('website.gallery', _anchor='style-ideas') }}">همه ایده‌ها {{ icon('arrow') }}</a></div><div class="art-grid art-grid-four concept-grid">{% for item in photo_examples %}{{ art_card(item,compact=true) }}{% endfor %}</div><p class="gallery-footnote">کمی الهام برای شروع؛ این تصویرها نمونه‌اند، نه سفارش کاربران.</p></section>
+<section class="story-split">
+  <div class="story-copy">
+    <span class="eyebrow" dir="ltr">MORE THAN JUST A PICTURE</span>
+    <h2>از آن قاب‌هایی<br>که <em>حس دارند.</em></h2>
+    <p>از یک عکس معمولی، پرتره‌ای آتلیه‌ای، عکس تولد یا تصویر فروشگاهی بساز.</p>
+    <a class="text-link text-link-light" href="{{ url_for('website.about') }}">دربارهٔ بومیا {{ icon('arrow') }}</a>
+  </div>
+  <div class="story-image"><img src="{{ url_for('static',filename='images/website/family-warm.jpg') }}" alt="نمونه پرتره سه نسل از یک خانواده با نور گرم خانه" loading="lazy" width="418" height="627"><span dir="ltr">SMALL MOMENTS.<br>BEAUTIFUL POSSIBILITIES.</span></div>
+</section>
+<section class="site-container poster-showcase" id="posters"><div class="section-heading"><div><span class="eyebrow" dir="ltr">A DIFFERENT CANVAS FOR YOUR IDEAS</span><h2>فقط عکس نیست؛<br>گاهی یک طرح، یک داستان است.</h2></div><a class="text-link" href="{{ url_for('website.gallery',group='پوستر',_anchor='style-ideas') }}">ایده‌های طراحی {{ icon('arrow') }}</a></div><div class="poster-grid">{% for item in poster_examples %}{{ poster_card(item) }}{% endfor %}</div><p class="gallery-footnote">نمونه‌های طراحی برای الهام گرفتن؛ هیچ‌کدام آگهی، رویداد یا پیشنهاد فروش واقعی نیستند.</p></section>
+{% if latest_articles %}{% from 'blog/components.html' import card with context %}<section class="site-container article-related"><div class="journal-section-head"><div><span class="journal-kicker">FROM THE JOURNAL</span><h2>کمی بخوان، جور دیگری خیال کن.</h2></div><a href="{{ url_for('blog.index') }}">همه نوشته‌های مجله ←</a></div><div class="journal-grid">{% for article in latest_articles %}{{ card(article) }}{% endfor %}</div></section>{% endif %}
+<section class="site-container home-faq"><div><span class="eyebrow" dir="ltr">A FEW THINGS YOU MIGHT WONDER</span><h2>قبل از شروع،<br>شاید بپرسی…</h2><a class="text-link" href="{{ url_for('website.faq') }}">همه پرسش‌ها {{ icon('arrow') }}</a></div>{{ faq_list(faqs[:4]) }}</section>
+{% endblock %}

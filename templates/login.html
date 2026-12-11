@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}ورود مدیر | Bomia{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+<div class="page-wrap">
+  <header class="topbar">
+    {{ brand(true) }}
+    <span class="topbar-label">فضای مدیریت بومیا</span>
+    <span class="nav-pill">{{ icon('shield') }} ورود مدیر</span>
+  </header>
+  <main class="login-layout">
+    <section class="login-intro" aria-labelledby="intro-title">
+      <div class="eyebrow"><span></span> یک فضای ساده برای مدیریت ربات شما</div>
+      <h1 id="intro-title">همه‌چیز،<br><em>زیر نگاه شما.</em></h1>
+      <h2>از تلگرام تا مینی‌اپ، در یک قاب.</h2>
+      <p>به فضای مدیریت بومیا خوش آمدید.<br>با حساب مدیر وارد شوید و از همین‌جا شروع کنید.</p>
+      <div class="intro-features">
+        <span>{{ icon('telegram') }} ربات تلگرام</span>
+        <span>{{ icon('phone') }} مینی‌اپ</span>
+        <span>{{ icon('grid') }} پنل مدیریت</span>
+      </div>
+      <div class="intro-footnote"><i class="status-dot"></i> ساده، یکپارچه و آماده برای قدم بعدی</div>
+    </section>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="card-topline"><span class="soft-icon">{{ icon('lock') }}</span><span>دسترسی اختصاصی مدیر</span><span class="card-number" dir="ltr">ADMIN / 01</span></div>
+      <h2 id="login-title">به فضای خودتان وارد شوید.</h2>
+      <p class="muted">برای ورود، رمز عبور مدیریت را وارد کنید.</p>
+      {% if error %}<div class="form-error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" action="{{ url_for('login') }}" class="login-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="password">رمز عبور</label>
+        <div class="input-wrap">{{ icon('lock') }}<input type="password" id="password" name="password" autocomplete="current-password" placeholder="رمز عبور شما" required dir="ltr" autofocus><button type="button" class="password-toggle" aria-label="نمایش رمز عبور" aria-pressed="false">{{ icon('eye') }}</button></div>
+        <div class="form-options"><label class="checkbox-label"><input type="checkbox" name="remember"> مرا به خاطر بسپار</label><span>ورود با حساب مدیر</span></div>
+        <button type="submit" class="button button-primary login-submit"><span>ورود به پنل مدیریت</span>{{ icon('arrow') }}</button>
+      </form>
+      <div class="card-security">{{ icon('shield') }} این فضا فقط برای مدیر بومیا است.</div>
+      <div class="floating-note"><span class="note-check">{{ icon('check') }}</span><div><strong>یک ورود، یک فضای یکپارچه</strong><small>مدیریت از همین‌جا شروع می‌شود.</small></div></div>
+    </section>
+  </main>
+  <footer class="page-footer"><span></span><p>بومیا؛ یک قاب برای همه‌چیز.</p><span></span><b dir="ltr">BOMIA © {{ 2026 }}</b></footer>
+</div>
+{% endblock %}

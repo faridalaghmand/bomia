@@ -1,0 +1,40 @@
+{% extends 'website/community_base.html' %}
+{% from 'website/community_components.html' import like_button %}
+{% block content %}
+  <header class="community-heading">
+    <div><h1>گالری اعضا</h1><p>تصویرهایی که اعضای بومیا برای دیدن، پسندیدن و نظر دادن به اشتراک گذاشته‌اند.</p></div>
+    <a class="site-button" href="{{ url_for('customers.index', _anchor='recent-images') }}">اشتراک از تصویرهای من {{ icon('arrow') }}</a>
+  </header>
+  {% if posts %}
+    <div class="community-grid">
+      {% for post in posts %}
+        <article class="community-card" id="post-{{ post.id }}">
+          <a class="community-card-image" href="{{ url_for('community.detail', post_id=post.id) }}">
+            <img src="{{ url_for('community.image', post_id=post.id) }}" alt="تصویر ساخته‌شده با سبک {{ post.style }}"
+                 width="1024" height="1280" loading="lazy" decoding="async">
+          </a>
+          <div class="community-card-body">
+            <h2><a href="{{ url_for('community.detail', post_id=post.id) }}">{{ post.style }}</a></h2>
+            <div class="community-actions">
+              {{ like_button(post, page) }}
+              <a class="community-action" href="{{ url_for('community.detail', post_id=post.id, _anchor='comments') }}">
+                {{ icon('comment') }} {{ post.comments|fa_digits }} نظر
+              </a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if previous or next_page %}
+      <nav class="customer-image-pages" aria-label="صفحه‌بندی گالری">
+        {% if previous %}<a class="account-link" href="{{ url_for('community.index', page=previous if previous > 1 else None) }}">پست‌های تازه‌تر</a>{% endif %}
+        {% if next_page %}<a class="account-link" href="{{ url_for('community.index', page=next_page) }}">پست‌های قدیمی‌تر {{ icon('arrow') }}</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="account-empty community-empty">
+      <span class="account-icon">{{ icon('picture') }}</span>
+      <div><strong>گالری منتظر اولین تصویر است</strong><p>یکی از تصویرهای ساخته‌شده‌ات را انتخاب کن و به اشتراک بگذار.</p></div>
+    </div>
+  {% endif %}
+{% endblock %}

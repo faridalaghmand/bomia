@@ -1,0 +1,56 @@
+{% from 'components.html' import icon %}
+{% set scenes = [
+  dict(key='summit', example=cinema_examples['cinema-epic'], label='صحنه‌های حماسی',
+       caption='نور از میان ابرها می‌تابد و کوهستان تا دوردست در قاب دیده می‌شود.',
+       image='images/website/cinema-summit.webp', thumb='images/website/cinema-summit-thumb.webp',
+       alt='پرترهٔ مردی بر فراز کوهستان در نور غروب'),
+  dict(key='noir', example=cinema_examples['cinema-noir'], label='فضای جنایی',
+       caption='خیابان خیس و سایه‌های عمیق، حال‌وهوای یک فیلم جنایی را می‌سازند.'),
+  dict(key='desert', example=cinema_examples['cinema-science-fiction'], label='فانتزی و علمی‌تخیلی',
+       setting='جهان کویری', caption='شن‌زار، صخره‌ها و موجودی غول‌پیکر، دنیایی دور از زمین می‌سازند.',
+       image='images/website/cinema-desert.webp', thumb='images/website/cinema-desert-thumb.webp',
+       alt='زنی در چشم‌انداز علمی‌تخیلی با تپه‌های شنی و موجودی غول‌پیکر'),
+  dict(key='observatory', example=cinema_examples['cinema-science-fiction'], label='فانتزی و علمی‌تخیلی',
+       setting='رصدخانهٔ آینده', caption='شهر معلق و پنجره‌های بزرگ یک رصدخانه، فضای اطراف شخصیت را شکل می‌دهند.'),
+  dict(key='poster', example=cinema_examples['cinema-poster'], label='پوستر فیلم اختصاصی',
+       caption='قاب عمودی و نور نمایشی، چهره‌ات را در مرکز یک پوستر سینمایی قرار می‌دهند.')
+] %}
+<section class="site-container home-cinema" id="cinematic" aria-labelledby="cinema-title" data-home-cinema>
+  <div class="home-cinema-header">
+    <h2 id="cinema-title">قاب سینمایی با عکس خودت</h2>
+    <p>یک سبک انتخاب کن و با عکس خودت امتحانش کن.</p>
+  </div>
+  <div class="home-cinema-tabs" data-cinema-tabs>
+    {% for scene in scenes %}
+      <a class="home-cinema-tab" id="cinema-tab-{{ scene.key }}" data-cinema-tab="{{ scene.key }}"
+         href="{{ url_for('website.start', example=scene.example.url_slug) }}">
+        <img src="{{ url_for('static', filename=scene.thumb or scene.example.preview_image) }}"
+             alt="" width="128" height="72" loading="lazy" decoding="async">
+        <span>{{ scene.label }}{% if scene.setting %}<small>{{ scene.setting }}</small>{% endif %}</span>
+      </a>
+    {% endfor %}
+  </div>
+  {% for scene in scenes %}
+    {% set poster = scene.example.format == 'portrait' %}
+    <article class="home-cinema-panel" id="cinema-panel-{{ scene.key }}" data-cinema-panel="{{ scene.key }}"
+             {% if not loop.first %}hidden{% endif %}>
+      <div class="home-cinema-media{% if poster %} home-cinema-media-poster{% endif %}">
+        <img src="{{ url_for('static', filename=scene.image or scene.example.result_image) }}"
+             alt="{{ scene.alt or scene.example.result_alt }}" width="{{ 640 if poster else 960 }}"
+             height="{{ 800 if poster else 540 }}" loading="lazy" decoding="async">
+      </div>
+      <div class="home-cinema-copy">
+        <h3>{{ scene.label }}</h3>
+        <p>{{ scene.caption }}</p>
+        <div class="home-cinema-actions">
+          <a class="home-cinema-try" href="{{ url_for('website.start', example=scene.example.url_slug) }}">
+            {{ icon('spark') }} امتحان با عکس خودم
+          </a>
+          <a class="home-cinema-compare" href="{{ url_for('website.gallery_example', slug=scene.example.url_slug) }}">
+            نمونهٔ قبل و بعد {{ icon('arrow') }}
+          </a>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</section>

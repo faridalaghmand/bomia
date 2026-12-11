@@ -1,0 +1,71 @@
+{
+  "reference": "images/comparisons/portrait-editorial-before.webp",
+  "reference_alt": "عکس ورودی مرد با تی‌شرت سبز در برابر دیوار ساده",
+  "subject": "Use the supplied photo as the reference for the actual subject. Keep the number of people, recognizable facial landmarks, apparent age, skin tone, hair, visible build and coverage. Preserve meaningful details such as glasses and head coverings. Change the pose and lighting with the new setting, keep faces readable and allow room around important details. With a tight reference, work with the visible head and shoulders and avoid inventing a full-body silhouette. Return one original image without watermarks, borders, added lettering or a comparison collage.",
+  "framing": {
+    "4:5": "Compose a full-bleed 4:5 portrait with room around the subject. Keep significant details inside the central 90% of the frame.",
+    "16:9": "Compose a full-bleed 16:9 landscape. Show the setting across the width of the frame, including distinct foreground and background. Keep faces and significant details inside the central 80% of the frame. With a tight reference, expand to the sides for context. Do not add letterbox bars."
+  },
+  "styles": [
+    {
+      "id": 25, "group": "تصویرسازی هنری", "title": "نقاشی رنگ روغن", "asset": "art-oil", "frame": "4:5",
+      "caption": "پرترهٔ رنگ‌روغن روی بوم کتان", "alt": "مرد با کت زیتونی در پرترهٔ رنگ‌روغن با نور گرم و رد قلم‌مو",
+      "direction": "Paint a finished oil portrait on linen. Turn the shoulders into warm side light, dress the subject in a muted olive jacket, and let a dark umber studio wall occupy about a third of the frame. Use transparent warm underpainting, loaded brush strokes in the lit fabric and hair, a few impasto highlights, and softened edges away from the eyes. Keep visible skin texture painterly. For a reference without people, arrange its actual subject as an oil still life using the same values and palette."
+    },
+    {
+      "id": 26, "group": "تصویرسازی هنری", "title": "آبرنگ", "asset": "art-watercolor", "frame": "4:5",
+      "caption": "پرترهٔ آبرنگ با حاشیهٔ کاغذی", "alt": "مرد در پرترهٔ آبرنگ با لباس سبزآبی و شست‌وشوی رنگ روی کاغذ روشن",
+      "direction": "Paint transparent watercolor on cold-pressed cotton paper. Turn the shoulders toward soft window light and use a muted teal garment. Build the face with warm transparent washes and a few precise marks at the eyes and mouth. Reserve paper white for the highlights, allow wet edges and soft teal-gray or ochre blooms, and let the washes dissolve into open paper along the top and one side. Preserve paper grain even in the face. For a reference without people, paint its actual subject as a small watercolor still life."
+    },
+    {
+      "id": 27, "group": "تصویرسازی هنری", "title": "طراحی مداد و سیاه‌قلم", "asset": "art-charcoal", "frame": "4:5",
+      "caption": "طراحی گرافیت و زغال روی کاغذ", "alt": "طراحی سیاه‌وسفید مرد روی کاغذ با سایهٔ زغال و هاشور مداد",
+      "direction": "Make a finished graphite and charcoal study on warm drawing paper. Use a turned head, simple clothing and a generous blank margin on one side. Give the eyes and hairline precise graphite marks and build the shadows with cross-hatching and soft charcoal masses. Lift selected highlights with a kneaded eraser, letting the tooth of the paper show. The result should read as a hand-drawn tonal study. Draw the actual subject with the same technique when the reference contains no people."
+    },
+    {
+      "id": 28, "group": "تصویرسازی هنری", "title": "نقاشی دیجیتال", "asset": "art-digital", "frame": "4:5",
+      "caption": "نقاشی دیجیتال با سطوح رنگی", "alt": "تصویرسازی دیجیتال مرد با پوشش سرمه‌ای و سطوح هندسی هلویی و آبی",
+      "direction": "Create a contemporary digital editorial painting. Give the subject a relaxed shoulder turn, a simple slate jacket and a warm peach key with cool blue bounce. Paint the face and clothing with shaped color planes, clean intersections, a few precise digital brush marks and restrained soft transitions. Build two broad asymmetrical background planes around the figure and add a small citron accent. Use a smooth matte tablet-painted finish. Illustrate the actual subject with the same treatment if the reference contains no people."
+    },
+    {
+      "id": 29, "group": "تصویرسازی هنری", "title": "سبک امپرسیونیسم", "asset": "art-impressionist", "frame": "4:5",
+      "caption": "پرترهٔ امپرسیونیستی در نور باغ", "alt": "مرد در باغ با ضربه‌های کوتاه قلم‌مو و لکه‌های نور طلایی و سبز",
+      "direction": "Paint an Impressionist portrait in broken garden sunlight. Angle the shoulders toward the light and show enough of the garden at one side to establish the setting. Build the face from small adjacent strokes of warm peach, ochre and cool lavender. Apply broader strokes to leaves, clothing and reflected light, with a few precise marks at the eyes and mouth. Let brushwork follow the forms while staying visible throughout the painting. If the reference contains no people, paint its actual subject outdoors with the same light and broken-color technique."
+    },
+    {
+      "id": 30, "group": "تصویرسازی هنری", "title": "هنر آبستره", "asset": "art-abstract", "frame": "4:5",
+      "caption": "پرترهٔ آبستره با کاغذهای دست‌ساز", "alt": "چهرهٔ مرد با تکه‌های کاغذ مات عاجی، خاکستری و نارنجی",
+      "direction": "Make an abstract cut-paper portrait with a turned shoulder and an off-center head. Build the face from about six large torn-paper planes without photographic shading. Retain the dark hair silhouette, the expressive brow and a few decisive landmarks of the source. Use warm ivory, slate, soft terracotta and one persimmon accent. Make physical layer edges and matte paper grain clear. Hold a broad open area beside the figure with a few large angular cut-paper shapes. For a reference without people, simplify the actual subject into the same handmade forms."
+    },
+    {
+      "id": 31, "group": "قاب سینمایی", "title": "صحنه عاشقانه سینمایی", "asset": "cinema-romance", "frame": "16:9",
+      "caption": "صحنه‌ای عاشقانه کنار پنجرهٔ بارانی", "alt": "مرد کنار پنجرهٔ بارانی کافه با نامه‌ای در دست و نور کهربایی در غروب",
+      "direction": "Stage a quiet romantic film still beside a café window at twilight. Frame the subject on one third at eye level, with rain-streaked glass, an empty table and a breathing background of blue street reflections. Let soft amber light keep the face readable. If the reference shows one person, suggest anticipation with a folded letter or a thoughtful glance. If it shows more than one, show the existing subjects sharing a natural glance. For a scene without people, create the same quiet anticipation around its actual subject."
+    },
+    {
+      "id": 32, "group": "قاب سینمایی", "title": "قهرمان فیلم", "asset": "cinema-hero", "frame": "16:9",
+      "caption": "قهرمان فیلم در آستانهٔ یک ماجرا", "alt": "مرد با پالتوی تیره در گذر سنگی با درگاه روشن و مه آبی",
+      "direction": "Stage the lead of an original contemporary adventure film in a covered stone passage. Set a lit doorway opposite the subject as a destination and add a warm streetlamp through cool mist. Use a slightly low medium-wide camera, a simple charcoal coat, a purposeful shoulder turn and clear face light. Let the figure occupy about half the frame height while the architecture creates depth. Keep the scene free of weapons, insignia and franchise references. Use the same dramatic setting for a reference without people."
+    },
+    {
+      "id": 33, "group": "قاب سینمایی", "title": "پوستر فیلم اختصاصی", "asset": "cinema-poster", "frame": "4:5",
+      "caption": "پوستر فیلم با فضای خالی برای عنوان", "alt": "پوستر عمودی مرد با نور کهربایی، سایهٔ آبی و فضای خالی بالای قاب",
+      "direction": "Make original theatrical key art. Keep the upper quarter calm and empty for a title that can be added later. Arrange a strong portrait silhouette in the middle and lower frame, with warm amber key light, petrol-blue shadows and a single understated architectural motif behind the subject. Use subtle film grain and good figure separation. Preserve the number and likeness of reference subjects in one coherent layout. For a reference without people, make its actual subject the key art. Leave all lettering and credits blank."
+    },
+    {
+      "id": 34, "group": "قاب سینمایی", "title": "فانتزی و علمی‌تخیلی", "asset": "cinema-science-fiction", "frame": "16:9",
+      "caption": "رصدخانهٔ علمی‌تخیلی بالای ابرها", "alt": "مرد در رصدخانه‌ای آینده‌نگر با دهانهٔ گرد و ابرهای روشن در پس‌زمینه",
+      "direction": "Stage an original science-fantasy still in a circular observatory above a cloud bank. Put the subject off-center in the near midground in understated unbranded clothing. Show a translucent circular aperture, pale ceramic architecture, teal shade and restrained magenta dusk beyond the glass. Scale the person so the face remains legible and the shape of the observatory is visible across the frame. Keep effects in the environment. Give a reference without people the same scene treatment around its actual subject."
+    },
+    {
+      "id": 35, "group": "قاب سینمایی", "title": "فضای جنایی", "asset": "cinema-noir", "frame": "16:9",
+      "caption": "نمای نوآر در خیابانی بارانی", "alt": "مرد در خیابان بارانی با سایه‌های سبز و نور چراغ کهربایی",
+      "direction": "Create an atmospheric neo-noir still on a rainy street. Place the uninjured subject near an amber streetlamp, with deep green shop-window reflections, wet paving and a softly obscured foreground edge as if seen through glass. Keep the face readable in three-quarter view and reserve room for shadows and empty pavement across the frame. Build suspense through framing and light. Keep the scene free of violence, weapons, badges and crime-scene props. Apply the same atmosphere to the actual subject of a reference without people."
+    },
+    {
+      "id": 36, "group": "قاب سینمایی", "title": "صحنه‌های حماسی", "asset": "cinema-epic", "frame": "16:9",
+      "caption": "قاب حماسی در چشم‌انداز کوهستان", "alt": "مرد روی سکوی سنگی با کوه‌های دور و پرتو نور میان ابرها",
+      "direction": "Make a landscape-driven epic film still. Place the subject on a windswept stone overlook, small enough for a foreground ridge, distant mountain layers and a shaft of golden light through clouds to establish scale. Give the subject natural posture, practical clothing and just enough warm fill to preserve facial character. Use coherent wind, perspective and lighting. Keep the scene peaceful and let the weather and terrain carry the spectacle. For a reference without people, keep its actual subject readable against the same broad landscape."
+    }
+  ]
+}

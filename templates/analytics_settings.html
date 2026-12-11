@@ -1,0 +1,16 @@
+{% extends 'admin_base.html' %}
+{% block title %}آمار و اتصال گوگل | بومیا{% endblock %}
+{% block heading %}آمار و اتصال گوگل{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static',filename='css/analytics.css',v=1) }}">{% endblock %}
+{% block workspace %}
+<section class="welcome-banner"><div><span class="banner-eyebrow">شناخت بهتر مسیر کاربران</span><h2>از اولین بازدید تا ورود به ربات.</h2><p>Google Analytics آمار بازدید و تعامل سایت را نشان می‌دهد. گزارش کاربران ربات در بخش «کاربران» باقی می‌ماند.</p></div></section>
+{% if saved %}<div class="notice notice-success" role="status">تنظیمات ذخیره شد.</div>{% endif %}
+{% if error %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endif %}
+<section class="settings-panel analytics-panel"><div class="section-heading"><h2>Google Analytics 4</h2><span class="badge {{ 'badge-green' if settings.enabled and settings.ga4_id else 'badge-neutral' }}">{{ 'پیکربندی شده؛ جمع‌آوری پس از رضایت بازدیدکننده' if settings.enabled and settings.ga4_id else 'غیرفعال' }}</span></div>
+<form method="post" class="settings-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="ga4_id">Measurement ID</label><input id="ga4_id" name="ga4_id" value="{{ settings.ga4_id }}" placeholder="G-XXXXXXXXXX" dir="ltr" maxlength="22" autocomplete="off"><p class="field-hint">در Google Analytics ← Admin ← Data streams ← جریان وب سایت، این شناسه را پیدا کنید.</p>
+<label class="checkbox-label"><input type="checkbox" name="enabled" {% if settings.enabled %}checked{% endif %}> فعال‌سازی آمار بازدید سایت</label>
+<div class="section-heading"><h2>تأیید Google Search Console</h2></div><label for="verification">مقدار برچسب تأیید گوگل (اختیاری)</label><input id="verification" name="verification" value="{{ settings.verification }}" dir="ltr" maxlength="256" autocomplete="off"><p class="field-hint">در روش HTML tag، فقط مقدار content را وارد کنید. این گزینه جای ثبت و تأیید مالکیت در حساب گوگل را نمی‌گیرد.</p>
+<button class="button button-primary" type="submit">ذخیره تنظیمات {{ icon('check') }}</button></form></section>
+<section class="settings-panel analytics-panel"><div class="section-heading"><h2>چه چیزی اندازه‌گیری می‌شود؟</h2></div><p>بازدید صفحه، انتخاب ایده، استفاده از فیلتر گالری، تعداد نتیجه جست‌وجو و کلیک ورود به ربات. متن جست‌وجو، شماره تماس، نام کاربران و شناسه تلگرام در رویدادهای اختصاصی ارسال نمی‌شوند.</p><p>تگ گوگل فقط در صفحات عمومی و پس از انتخاب بازدیدکننده بارگذاری می‌شود. صفحات مدیریت و مینی‌اپ تگ آمار ندارند.</p><p><a class="button button-outline" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">گزارش‌های Google Analytics {{ icon('arrow') }}</a> <a class="button button-outline" href="{{ url_for('sitemap') }}" target="_blank" rel="noopener">نقشه سایت {{ icon('arrow') }}</a></p></section>
+{% endblock %}

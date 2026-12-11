@@ -1,0 +1,134 @@
+{% from 'components.html' import icon %}
+
+{% macro rotation_frame(asset, alt, phase) %}
+  {% set src = url_for('static', filename=asset) %}
+  <div class="comparison-frame" data-rotation-{{ phase }}>
+    <img class="comparison-frame-backdrop" src="{{ src }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="comparison-frame-photo" src="{{ src }}" alt="{{ alt }}" loading="lazy" decoding="async">
+  </div>
+{% endmacro %}
+
+{% macro comparison_card(example, lead=false, case_note=none, try_label=none, card_title=none, rotating=false) %}
+{% set details = url_for('website.gallery_example', slug=example.url_slug) %}
+{% set label = card_title or example.title %}
+<article class="comparison-card" data-format="{{ example.format }}"{% if lead %} data-lead{% endif %}{% if case_note %} data-comparison-case{% endif %}{% if rotating %} data-example="{{ example.slug }}" data-phase="after"{% endif %}>
+  <a class="comparison-card-link" href="{{ details }}" data-open-comparison aria-label="دیدن قبل و بعد، {{ label }}">
+    <div class="comparison-cover">
+      {% if rotating %}
+      {{ rotation_frame(example.preview_image, example.result_alt, 'after') }}
+      {{ rotation_frame(example.source_image, '', 'before') }}
+      <span class="comparison-phase" aria-hidden="true"><span data-phase-before>قبل</span><span data-phase-after>بعد</span></span>
+      {% else %}
+      <img src="{{ url_for('static', filename=example.preview_image) }}" alt="{{ example.result_alt }}" loading="lazy" decoding="async">
+      <span class="comparison-cover-hint">{{ icon('eye') }} قبل و بعد</span>
+      {% endif %}
+    </div>
+    <div class="comparison-card-copy">
+      <div><h3>{{ label }}</h3></div>
+      <span class="comparison-card-arrow" aria-hidden="true">{{ icon('arrow') }}</span>
+    </div>
+  </a>
+  {% if case_note %}
+  <div class="comparison-case-copy">
+    <p>{{ case_note }}</p>
+    <a class="comparison-try" href="{{ url_for('website.start', example=example.url_slug) }}" aria-label="{{ try_label }}، {{ example.title }}">{{ try_label }} {{ icon('arrow') }}</a>
+  </div>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{% macro comparisons_grid(examples, landing=none) %}
+<div class="comparison-grid">
+  {% for row in examples|batch(3) %}
+    {% set lead = row|selectattr('format', 'equalto', 'wide')|first if row|length == 3 else none %}
+    <div class="comparison-row" data-tiles="{{ row|length }}"{% if lead %} data-has-lead{% endif %}>
+      {% for example in row %}{{ comparison_card(example, lead == example, landing.notes.get(example.slug) if landing else none, landing.try_label if landing else none) }}{% endfor %}
+    </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro comparisons_panel(examples, filters=none, selected=none, title=none, description=none, landing=none, rotation=none) %}
+{% set heading = 'h1' if filters else 'h2' %}
+<section class="site-container comparisons {{ 'comparisons-gallery' if filters else 'comparisons-featured' }}" id="before-after" aria-labelledby="comparisons-title"{% if rotation %} data-comparison-rotation{% endif %}>
+  <header class="comparisons-heading">
+    <div>
+      <{{ heading }} id="comparisons-title">{{ title or ('گالری قبل و بعد بومیا' if filters else 'قبل و بعد با بومیا') }}</{{ heading }}>
+      <p>{{ description or 'عکس‌های ورودی و نتیجه‌های ساخته‌شده در بومیا را مقایسه کن.' }}</p>
+    </div>
+    {% if not filters %}
+    <div class="comparison-featured-actions">
+      <a class="comparison-try" href="{{ url_for('website.gallery', _anchor='before-after') }}">دیدن همهٔ {{ comparison_digits(all_comparisons_count) }} نمونه {{ icon('arrow') }}</a>
+      {% if rotation %}<button class="comparison-rotation-toggle" type="button" aria-controls="comparison-featured-grid" data-rotation-toggle hidden>توقف نمایش</button>{% endif %}
+    </div>
+    {% endif %}
+  </header>
+  {% if filters %}
+  <nav class="comparison-filters" aria-label="دسته‌های نمونه‌های قبل و بعد">
+    <a href="{{ url_for('website.gallery', _anchor='before-after') }}"{% if not selected %} aria-current="page"{% endif %}>همهٔ نمونه‌ها</a>
+    {% for slug, name in filters %}
+    <a href="{{ url_for('website.gallery', category=slug, _anchor='before-after') }}"{% if slug == selected %} aria-current="page"{% endif %}>{{ name }}</a>
+    {% endfor %}
+  </nav>
+  <p class="comparison-disclosure">{{ comparison_digits(examples|length) }} نمونه با عکس‌های ورودی ساختگی <span aria-hidden="true">·</span> نتیجه‌ها در بومیا ساخته شده‌اند.</p>
+  {{ comparisons_grid(examples, landing) }}
+  {% else %}
+  <div class="comparison-featured-grid" id="comparison-featured-grid">
+    {% for example in examples %}{{ comparison_card(example, card_title=example.style, rotating=rotation is not none) }}{% endfor %}
+  </div>
+  {% if rotation %}
+  <template data-rotation-catalog>
+    {% for example in rotation %}
+    <span data-example="{{ example.slug }}" data-format="{{ example.format }}" data-title="{{ example.style }}"
+          data-href="{{ url_for('website.gallery_example', slug=example.url_slug) }}"
+          data-before="{{ url_for('static', filename=example.source_image) }}"
+          data-after="{{ url_for('static', filename=example.preview_image) }}" data-alt="{{ example.result_alt }}"></span>
+    {% endfor %}
+  </template>
+  {% endif %}
+  {% endif %}
+  {% if landing %}{% include landing.guide %}{% endif %}
+  {{ comparison_dialog() }}
+</section>
+{% endmacro %}
+
+{% macro comparison_dialog() %}
+<dialog class="comparison-dialog" data-comparison-dialog aria-label="مقایسهٔ قبل و بعد">
+  <div class="comparison-dialog-bar">
+    <button type="button" class="comparison-close" data-comparison-close aria-label="بستن مقایسه" autofocus>×</button>
+    <a class="comparison-try" data-comparison-permalink href="{{ url_for('website.gallery') }}">صفحهٔ این نمونه {{ icon('arrow') }}</a>
+  </div>
+  <div class="comparison-dialog-content" data-comparison-content role="region" aria-label="عکس ورودی و نتیجه"></div>
+</dialog>
+{% endmacro %}
+
+{% macro comparison_photo(example, phase) %}
+{% set before = phase == 'before' %}
+{% set image_url = url_for('static', filename=example.source_image if before else example.result_image) %}
+<figure class="comparison-photo">
+  {% if not before %}<a class="comparison-full-image" href="{{ image_url }}" target="_blank" rel="noopener" aria-label="دیدن نتیجه در اندازهٔ کامل">{% endif %}
+  <img src="{{ image_url }}" alt="{{ example.source_alt if before else example.result_alt }}" decoding="async">
+  {% if not before %}
+    <span class="comparison-zoom" aria-hidden="true">{{ icon('search') }} اندازهٔ کامل</span>
+  </a>{% endif %}
+  <figcaption>{{ 'عکس ورودی' if before else 'نتیجهٔ بومیا' }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro comparison_detail(example, collection_url, collection_title) %}
+<article class="comparison-detail" data-comparison-detail>
+  <header class="comparison-detail-header">
+    <a class="comparison-detail-category" href="{{ url_for('website.gallery', category=collection_url, _anchor='before-after') }}">{{ collection_title }}</a>
+    <h1>{{ example.title }}</h1>
+    <p>{{ example.caption }}</p>
+  </header>
+  <div class="comparison-pair">
+    {{ comparison_photo(example, 'before') }}
+    {{ comparison_photo(example, 'after') }}
+  </div>
+  <footer class="comparison-detail-footer">
+    <a class="site-button site-button-primary" href="{{ url_for('website.start', example=example.url_slug) }}">{{ icon('spark') }} این سبک را با عکس خودم امتحان کنم</a>
+    <small>عکس ورودی ساختگی است و نتیجه در بومیا ساخته شده است.</small>
+  </footer>
+</article>
+{% endmacro %}

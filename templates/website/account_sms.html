@@ -1,0 +1,37 @@
+{% extends 'website/account_auth_base.html' %}
+{% from 'components.html' import icon %}
+{% block auth_form %}
+  {% set request_url = studio_return or url_for('customers.index', checkout=checkout|int) %}
+  {% if sms_challenge %}
+    <p class="sms-description">
+      {% if local_sms_code is defined %}
+        کد آزمایشی برای شماره <bdi dir="ltr">{{ digits(phone) }}</bdi> آماده است.
+      {% else %}
+        کد به شماره <bdi dir="ltr">{{ digits(phone) }}</bdi> فرستاده شد.
+      {% endif %}
+    </p>
+    {% if local_sms_code is defined %}
+      <p class="customer-demo-code">کد ورود در نسخهٔ محلی <strong dir="ltr">{{ local_sms_code }}</strong></p>
+    {% endif %}
+    <form class="sms-form" action="{{ url_for('customers.verify_sms', challenge=sms_challenge, checkout=checkout|int) }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="customer-code">کد {{ digits(6) }} رقمی</label>
+      <input id="customer-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+             dir="ltr" maxlength="6" pattern="[0-9۰-۹٠-٩]{6}" placeholder="۰۰۰۰۰۰" required
+             aria-describedby="sms-code-help{% if message %} sms-error{% endif %}"{% if message %} aria-invalid="true"{% endif %}>
+      {% if message %}<p class="sms-error" id="sms-error" role="alert">{{ message }}</p>{% endif %}
+      <p class="sms-code-help" id="sms-code-help">کد تا {{ digits(expiry_minutes) }} دقیقه معتبر است.</p>
+      {% if not linking %}
+        <label class="sms-remember">
+          <input type="checkbox" name="remember" value="1"{% if remember %} checked{% endif %} aria-describedby="sms-remember-help">
+          <span>مرا به خاطر بسپار <small id="sms-remember-help">تا {{ digits(remember_days) }} روز در این مرورگر وارد می‌مانید.</small></span>
+        </label>
+      {% endif %}
+      <button class="site-button sms-submit" type="submit">تأیید کد و ادامه {{ icon('arrow') }}</button>
+    </form>
+    <p class="sms-footer"><a href="{{ request_url }}">تغییر شماره یا درخواست کد تازه</a></p>
+  {% else %}
+    <p class="sms-description" role="status">{{ message }}</p>
+    <a class="site-button sms-submit" href="{{ request_url }}">درخواست کد تازه {{ icon('arrow') }}</a>
+  {% endif %}
+{% endblock %}

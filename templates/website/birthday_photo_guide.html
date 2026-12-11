@@ -1,0 +1,19 @@
+{% from 'components.html' import icon %}
+<section class="comparison-photo-guide" aria-labelledby="birthday-photo-guide-title">
+  <h2 id="birthday-photo-guide-title">چطور با عکس خودم عکس تولد بسازم؟</h2>
+  <dl>
+    <div>
+      <dt>یک عکس روشن از خودت انتخاب کن</dt>
+      <dd>یک عکس معمولی از گوشی هم کافی است. بهتر است چهره واضح باشد و سایهٔ تند، فیلتر سنگین یا تاری روی صورت نباشد.</dd>
+    </div>
+    <div>
+      <dt>سبک تولد را با توجه به کاربرد انتخاب کن</dt>
+      <dd>برای پرتره‌ای خلوت، سبک مینیمال را امتحان کن. اگر می‌خواهی چیدمان جشن دیده شود، باغ یا سبک شاد و پرانرژی را ببین.</dd>
+    </div>
+    <div>
+      <dt>عکس را در استودیوی بومیا بساز</dt>
+      <dd>روی «امتحان با عکس خودم» بزن، با کد پیامکی وارد شو و عکست را بفرست. سبک انتخاب‌شده آماده است و نتیجه را از همان صفحه یا «تصویرهای من» می‌توانی دانلود کنی.</dd>
+    </div>
+  </dl>
+  <a class="comparison-try" href="{{ url_for('website.start', example=landing.starting_example.url_slug) }}">ساخت عکس تولد آتلیه‌ای با عکس خودم {{ icon('arrow') }}</a>
+</section>

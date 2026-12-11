@@ -1,0 +1,65 @@
+{
+  "category": "مناسبت‌ها",
+  "styles": [
+    {
+      "title": "کریسمس",
+      "ratio": "4:5",
+      "direction": "Stage a warm Christmas portrait in a cozy living room at dusk. Place an evergreen tree with small amber lights and a few matte red ornaments off to one side. Use soft window fill on faces and warm practical light in the background. Leave enough room to show a branch, wrapped gifts, and part of the room. Keep the people and their relationship to one another as in the reference."
+    },
+    {
+      "title": "یلدا",
+      "ratio": "16:9",
+      "direction": "Stage a natural Iranian Yalda evening with a small low table, a split pomegranate, sliced watermelon, and a patterned textile. Use warm amber lamplight and a hint of cool winter window light. Frame the subjects and the nearby table together, keeping faces crisp and leaving the tabletop readable. Use a restrained ruby and walnut palette."
+    },
+    {
+      "title": "عید نوروز",
+      "ratio": "16:9",
+      "direction": "Create a spring-morning Nowruz portrait beside a recognizable Haft-Seen arrangement. Use a low table with sabzeh, red apples, a small vessel of sumac, a mirror angled away from people, and simple hyacinths. Give faces a softly lit three-quarter view and keep the arrangement visible beside them. Use pale green, ivory, and a natural spring window light."
+    },
+    {
+      "title": "روز طبیعت",
+      "ratio": "16:9",
+      "direction": "Stage a candid Iranian Sizdah Bedar outing in a leafy park or orchard. Frame the existing people near a picnic blanket and small basket, with open grass and soft trees in view. Use clear spring light filtered through leaves. Treat the landscape as part of the composition and keep the faces readable. For a pet or object, place that subject at the picnic location without adding people."
+    },
+    {
+      "title": "محرم",
+      "ratio": "4:5",
+      "direction": "Create a quiet and respectful Iranian Muharram remembrance portrait in a simple courtyard at dusk. Use modest dark textiles, soft lantern light, restrained color, and a plain black cloth. Keep the subjects’ clothing coverage and relationship to each other. Give the scene a reflective expression and uncluttered composition, without inventing religious text or ceremonial symbols."
+    },
+    {
+      "title": "روز حسابدار",
+      "ratio": "4:5",
+      "direction": "Stage a polished but approachable professional portrait for Accounting Day. Use a contemporary office, a clean desk with a compact calculator, papers with no readable entries, and a soft neutral window. Show hands naturally resting or holding a closed folder when the source permits. Keep the face and working environment readable, with calm blue-gray and warm wood."
+    },
+    {
+      "title": "روز کتاب و کتابخوانی",
+      "ratio": "4:5",
+      "direction": "Stage a candid reading portrait beside a bookshelf or library window. Keep one open book clearly visible with generic, unreadable page typography, and leave shelf detail soft behind the subject. Use an attentive expression, natural hand placement and a calm warm-paper palette. For a reference without people, photograph the same object in the reading scene."
+    },
+    {
+      "title": "روز مادر",
+      "ratio": "4:5",
+      "direction": "Create an intimate Mother's Day portrait in a softly lit home. Keep the people already in the photo and their apparent ages. If more than one person is present, let a small shared gesture or relaxed glance connect them. For a single person, suggest the occasion with a simple bouquet nearby. Keep the setting warm, understated, and believable."
+    },
+    {
+      "title": "روز پدر",
+      "ratio": "4:5",
+      "direction": "Create a natural Father's Day portrait beside a living-room window or on a quiet porch. Keep the people already in the photo. If there are multiple people, give them a relaxed shared pose or eye contact. For a solo subject, use a small wrapped gift or closed book as a subtle cue, leaving attention on the person's expression."
+    },
+    {
+      "title": "چهارشنبه سوزی",
+      "ratio": "16:9",
+      "direction": "Create an Iranian Chaharshanbe Suri evening portrait in a courtyard. Keep the subjects in the foreground at a comfortable distance, with a small outdoor fire well behind them as warm bokeh and deep blue evening light around the scene. The people stand or sit naturally. Compose the image as a calm family celebration with enough room for both faces and the setting."
+    },
+    {
+      "title": "روز کوروش",
+      "ratio": "16:9",
+      "direction": "Create a contemporary heritage portrait inspired by the quiet limestone landscape of Pasargadae. Set the current subject in the foreground, with a distant stepped stone monument and an open plateau at late afternoon. Use restrained earth colors and natural clothes that respect the source's coverage. Keep the scene recognizably modern and avoid inventing historical figures or inscriptions."
+    },
+    {
+      "title": "روز حافظ",
+      "ratio": "4:5",
+      "direction": "Create a literary portrait inspired by Hafez Day in a Shiraz garden at dusk. Use a closed poetry volume or subtly blurred open pages, a few cypress shapes, an arched stone detail, and warm evening light on faces. Leave enough of the garden visible to set the scene. Keep the moment intimate and avoid fabricated calligraphy."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{% from 'components.html' import icon %}
+<section class="account-top-up" id="add-credits" aria-labelledby="top-up-title">
+  <header class="account-top-up-heading">
+    <span class="account-top-up-icon">{{ icon('plus') }}</span>
+    <div>
+      <h2 id="top-up-title">افزودن اعتبار</h2>
+      {% if top_up_balance is defined %}<p>موجودی حساب {{ digits(top_up_balance) }} اعتبار</p>{% endif %}
+      <p>بسته‌ات را انتخاب کن و از طریق زرین‌پال پرداخت کن.</p>
+    </div>
+  </header>
+  <div class="account-top-up-offers">
+    {% for package, order_id in top_up_offers %}
+      <form method="post" action="{{ url_for('zarinpal.top_up') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="order" value="{{ order_id }}">
+        <button class="payment-package account-top-up-option" type="submit" name="package" value="{{ package.id }}">
+          <span>
+            <strong>{{ digits('{:,}'.format(package.amount_rials // 10)|replace(',', '٬')) }} تومان</strong>
+            <small>{{ digits(package.credits) }} اعتبار</small>
+          </span>
+          <span class="account-top-up-arrow">{{ icon('arrow') }}</span>
+        </button>
+      </form>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{% from 'components.html' import icon %}
+<figure class="journal-section-figure">
+  <a class="journal-image-open" href="{{ source }}" target="_blank" rel="noopener"
+     data-article-image-open aria-label="بزرگ‌نمایی تصویر «{{ image.alt|fa_digits }}»">
+    <img src="{{ source }}" alt="{{ image.alt|fa_digits }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async">
+    <span class="journal-image-hint" aria-hidden="true">{{ icon('search') }} بزرگ‌نمایی</span>
+  </a>
+  {% if image.caption %}<figcaption>{{ image.caption|fa_digits }}</figcaption>{% endif %}
+</figure>

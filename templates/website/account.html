@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ title }} | بومیا</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon-warm.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/website.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+</head>
+<body class="payment-page">
+  <main class="payment-panel customer-panel" aria-labelledby="customer-title">
+    <a class="payment-brand" href="{{ url_for('index') }}">بومیا</a>
+    <h1 id="customer-title">{{ title }}</h1>
+    {% if message %}<p role="status">{{ message }}</p>{% endif %}
+
+    {% if account and account.chat_id and not account.phone %}
+      <form class="customer-form" action="{{ url_for('customers.request_sms', checkout=checkout|int) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="customer-phone">شماره موبایل</label>
+        <input id="customer-phone" name="phone" type="tel" inputmode="tel" dir="ltr"
+               autocomplete="tel" placeholder="09…" required maxlength="24">
+        <button type="submit" class="site-button">تأیید شماره موبایل</button>
+      </form>
+    {% endif %}
+
+    {% if account %}
+      {% if phone %}<p>شماره تأییدشده <bdi>{{ phone }}</bdi></p>{% endif %}
+      {% if user %}
+        <p>تلگرام <bdi>{{ '@' ~ user.username if user.username else (user.first_name or 'متصل') }}</bdi></p>
+        <p><strong>{{ digits(user.credit_balance) }} اعتبار</strong></p>
+        {% if can_checkout %}<a class="site-button" href="{{ url_for('payments.credits') }}">خرید اعتبار</a>{% endif %}
+      {% elif account.chat_id %}
+        <p>برای دسترسی به اعتبار، در ربات بومیا /start را بفرستید.</p>
+      {% elif not top_up_offers %}
+        <p>حساب تلگرام خود را وصل کنید تا بتوانید اعتبار بگیرید و همان موجودی را در ربات ببینید.</p>
+      {% endif %}
+    {% endif %}
+
+    {% if confirm_phone %}
+      <p>برای اتصال شماره <bdi>{{ phone }}</bdi>، درخواست را در همان حساب تلگرام تأیید کنید.</p>
+    {% endif %}
+
+    {% if top_up_offers %}{% include 'website/account_top_up.html' %}{% endif %}
+
+    {% if (can_telegram and account and not account.chat_id) or confirm_phone %}
+      <form action="{{ url_for('customers.start_telegram', checkout=checkout|int) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="site-button site-button-outline">اتصال حساب تلگرام</button>
+      </form>
+    {% elif not can_telegram and account and not account.chat_id %}
+      <p>ورود از طریق تلگرام در حال حاضر در دسترس نیست.</p>
+    {% endif %}
+
+    {% if telegram_token %}
+      {% if candidate %}
+        <p>حساب تلگرام تأییدشده <bdi>{{ '@' ~ candidate.username if candidate.username else (candidate.first_name or 'بومیا') }}</bdi></p>
+        {% if phone %}<p>شماره موبایل <bdi>{{ phone }}</bdi></p>{% endif %}
+        <form action="{{ url_for('customers.telegram', token=telegram_token) }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="site-button">تأیید و ادامه</button>
+        </form>
+      {% else %}
+        <p>ربات بومیا را باز کنید و درخواست دارای این کد را تأیید کنید.</p>
+        <p class="customer-pairing-code"><bdi>{{ code }}</bdi></p>
+        <div class="payment-actions">
+          {% if bot_link %}<a class="site-button" href="{{ bot_link }}" rel="noreferrer">باز کردن ربات بومیا</a>{% endif %}
+          <a class="site-button site-button-outline" href="{{ url_for('customers.telegram', token=telegram_token) }}">بررسی تأیید تلگرام</a>
+        </div>
+      {% endif %}
+      <p><a href="{{ url_for('customers.index', checkout=checkout|int) }}">بازگشت</a></p>
+    {% endif %}
+
+    {% if retry %}<p><a href="{{ studio_return or url_for('customers.index', checkout=checkout|int) }}">بازگشت و تلاش دوباره</a></p>{% endif %}
+    {% if account %}
+      <form action="{{ url_for('customers.sign_out') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="site-button site-button-outline">خروج از حساب</button>
+      </form>
+    {% endif %}
+  </main>
+  {% if request.endpoint == 'customers.index' %}{% include 'website/mobile_nav.html' %}{% endif %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% extends 'website/base.html' %}
+{% from 'website/components.html' import art_card, poster_art with context %}
+{% block title %}{{ occasion.short }} | بومیا{% endblock %}
+{% block description %}{{ occasion.description }}{% endblock %}
+{% block content %}
+<div class="site-container breadcrumb"><a href="{{ url_for('index') }}">بومیا</a><span>/</span><a href="{{ url_for('website.gallery') }}">ویترین ایده‌ها</a><span>/</span><span>{{ occasion.short }}</span></div>
+<section class="site-container occasion-detail"><div class="occasion-copy"><span class="eyebrow" dir="ltr">{{ occasion.english }}</span><h1>{{ occasion.title }}</h1><p class="lead">{{ occasion.description }}</p><div class="style-tags">{% for style in occasion.styles %}<span>{{ style }}</span>{% endfor %}</div><div class="idea-note"><span class="eyebrow">یک ایده برای شروع خیال</span><p>{{ occasion.idea }}</p></div><a class="site-button" href="{{ url_for('website.start',occasion=occasion.url_slug) }}">با این ایده شروع کن {{ icon('arrow') }}</a><p class="small-note">تصویر مقابل یک نمونه نمایشی است؛ نتیجه هر درخواست می‌تواند متفاوت باشد.</p></div><figure class="occasion-photo {{ 'occasion-poster' if occasion.kind == 'poster' }}">{% if occasion.kind == 'poster' %}{{ poster_art(occasion) }}{% else %}<img src="{{ url_for('static',filename='images/website/' ~ occasion.image) }}" alt="نمونه {{ occasion.short }} ساخته‌شده با هوش مصنوعی" width="418" height="627">{% endif %}<figcaption>نمونه نمایشی بومیا <span dir="ltr">MADE WITH AI</span></figcaption></figure></section>
+<section class="site-container related-section"><div class="section-heading"><div><span class="eyebrow" dir="ltr">A FEW MORE POSSIBILITIES</span><h2>شاید این خیال‌ها هم شبیه تو باشند.</h2></div><a class="text-link" href="{{ url_for('website.gallery') }}">همه ایده‌ها {{ icon('arrow') }}</a></div><div class="art-grid art-grid-three">{% for item in related %}{{ art_card(item) }}{% endfor %}</div></section>
+{% endblock %}

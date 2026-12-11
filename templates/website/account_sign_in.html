@@ -1,0 +1,31 @@
+{% extends 'website/account_auth_base.html' %}
+{% from 'components.html' import icon %}
+{% block auth_form %}
+  <p class="sms-description">شماره موبایلت را وارد کن تا کد یک‌بارمصرف ورود را بگیری.</p>
+  <form class="sms-form sms-sign-in" action="{{ url_for('customers.request_sms', checkout=checkout|int) }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="customer-phone">شماره موبایل</label>
+    <input id="customer-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel"
+           placeholder="۰۹۱۲۳۴۵۶۷۸۹" value="{{ phone }}" maxlength="24" required
+           {% if invalid_phone %}aria-invalid="true" aria-describedby="sms-request-error"{% endif %}>
+    {% if message %}<p class="sms-error" id="sms-request-error" role="alert">{{ message }}</p>{% endif %}
+    <button class="site-button sms-submit" type="submit">ادامه با پیامک {{ icon('arrow') }}</button>
+  </form>
+  {% if can_telegram %}
+    <form class="sms-telegram" action="{{ url_for('customers.start_telegram', checkout=checkout|int) }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="site-button site-button-outline sms-submit" type="submit">{{ icon('telegram') }} ادامه با تلگرام</button>
+    </form>
+  {% endif %}
+  {% if studio_return %}
+    <p class="sms-footer"><a href="{{ studio_return }}">بازگشت به استودیو</a></p>
+  {% endif %}
+{% endblock %}
+
+{% block source_preview %}
+  <span class="sms-banner-source">
+    <img src="{{ url_for('static', filename='images/comparisons/birthday-lilac-before.webp') }}"
+         alt="پرترهٔ اولیهٔ همان فرد">
+    <span>قبل از بومیا</span>
+  </span>
+{% endblock %}

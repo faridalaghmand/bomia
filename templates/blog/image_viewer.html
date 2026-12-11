@@ -1,0 +1,13 @@
+{% from 'components.html' import icon %}
+<dialog class="journal-image-dialog" data-article-image-dialog aria-label="نمایش تصویر مقاله">
+  <div class="journal-image-toolbar">
+    <a data-article-image-original target="_blank" rel="noopener">باز کردن تصویر اصلی {{ icon('arrow') }}</a>
+    <form method="dialog">
+      <button type="submit" class="journal-image-close" aria-label="بستن تصویر" autofocus>×</button>
+    </form>
+  </div>
+  <figure>
+    <img data-article-image-full alt="">
+    <figcaption data-article-image-caption hidden></figcaption>
+  </figure>
+</dialog>

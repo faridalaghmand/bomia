@@ -1,0 +1,55 @@
+{% extends 'website/community_base.html' %}
+{% from 'website/community_components.html' import like_button %}
+{% block title %}{{ post.style }} · گالری اعضا{% endblock %}
+{% block content %}
+  <a class="account-link" href="{{ url_for('community.index') }}">بازگشت به گالری اعضا {{ icon('arrow') }}</a>
+  <div class="community-detail">
+    <section class="community-card" aria-labelledby="shared-image-title">
+      <a class="community-card-image" href="{{ url_for('community.image', post_id=post.id) }}">
+        <img src="{{ url_for('community.image', post_id=post.id) }}" alt="تصویر ساخته‌شده با سبک {{ post.style }}"
+             width="1024" height="1280" decoding="async">
+      </a>
+      <div class="community-card-body">
+        <h1 id="shared-image-title">{{ post.style }}</h1>
+        <div class="community-actions">
+          {{ like_button(post) }}
+          {% if post.mine %}<a class="account-link" href="{{ url_for('studio.job', job_id=post.job_id, _anchor='share-image') }}">مدیریت اشتراک</a>{% endif %}
+        </div>
+      </div>
+    </section>
+    <section class="community-card community-discussion" id="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">نظرها <span>{{ post.comments|fa_digits }}</span></h2>
+      {% for message in get_flashed_messages(category_filter=['community']) %}<p class="community-form-error" role="status">{{ message }}</p>{% endfor %}
+      <form class="community-compose" method="post" action="{{ url_for('community.comment', post_id=post.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="community-comment">نظر تو دربارهٔ این تصویر</label>
+        <textarea id="community-comment" name="comment" required maxlength="{{ comment_length }}" rows="3" dir="auto"></textarea>
+        <button class="site-button" type="submit">ارسال نظر</button>
+      </form>
+      {% if comments %}
+        <ul class="community-comments">
+          {% for comment in comments %}
+            <li>
+              <div class="community-comment-heading">
+                <strong>{{ 'تو' if comment.mine else 'صاحب تصویر' if comment.by_owner else 'عضو بومیا' }}</strong>
+                {% if comment.mine or post.mine %}
+                  <form method="post" action="{{ url_for('community.remove_comment', post_id=post.id, comment_id=comment.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="account-link" type="submit">حذف نظر</button>
+                  </form>
+                {% endif %}
+              </div>
+              <p dir="auto">{{ comment.body }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}<p class="community-no-comments">هنوز نظری نوشته نشده است.</p>{% endif %}
+      {% if previous or next_page %}
+        <nav class="customer-image-pages" aria-label="صفحه‌بندی نظرها">
+          {% if previous %}<a class="account-link" href="{{ url_for('community.detail', post_id=post.id, page=previous if previous > 1 else None, _anchor='comments') }}">نظرهای تازه‌تر</a>{% endif %}
+          {% if next_page %}<a class="account-link" href="{{ url_for('community.detail', post_id=post.id, page=next_page, _anchor='comments') }}">نظرهای قدیمی‌تر {{ icon('arrow') }}</a>{% endif %}
+        </nav>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

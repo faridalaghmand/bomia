@@ -1,0 +1,33 @@
+<fieldset class="parent-picker" data-parent-picker data-parent-groups="{{ parent_groups|tojson|forceescape }}">
+  <legend>دسته بالاتر</legend>
+  <input type="hidden" name="parent_id" value="{{ selected_choice.id if selected_choice else '' }}">
+  {% set root_id = selected_choice.parent_id if selected_choice and selected_choice.parent_id else selected_choice.id if selected_choice else none %}
+  {% set root = (parent_groups|selectattr('id','equalto',root_id)|list|first) if root_id else none %}
+  <div class="parent-cascade-step">
+    <label for="parent-level-1"><span>۱</span> دسته اصلی</label>
+    <select id="parent-level-1" name="parent_level_1" data-parent-root aria-describedby="parent-root-help">
+      <option value="">بدون دسته بالاتر — ایجاد دسته اصلی</option>
+      {% for group in parent_groups %}<option value="{{ group.id }}" {% if root_id==group.id %}selected{% endif %}>{{ group.emoji }} {{ group.title }}{{ ' (پنهان)' if not group.enabled else '' }}</option>{% endfor %}
+    </select>
+    <small class="field-help" id="parent-root-help">برای ساخت زیرمجموعه، ابتدا دسته اصلی را انتخاب کنید.</small>
+  </div>
+  <div class="parent-cascade-step">
+    <label for="parent-level-2"><span>۲</span> زیردسته</label>
+    <select id="parent-level-2" name="parent_level_2" data-parent-child aria-describedby="parent-child-help" {% if not root or not root.children %}disabled{% endif %}>
+      <option value="">{{ 'بدون زیردسته — زیرمجموعه مستقیم دسته اصلی' if root else 'ابتدا دسته اصلی را انتخاب کنید' }}</option>
+      {% if root %}{% for child in root.children %}<option value="{{ child.id }}" {% if selected_parent|string==child.id|string %}selected{% endif %}>{{ child.emoji }} {{ child.title }}{{ ' (پنهان)' if not child.enabled else '' }}</option>{% endfor %}{% endif %}
+    </select>
+    <small class="field-help" id="parent-child-help" data-parent-child-help>{{ 'فقط زیردسته‌های دسته اصلی انتخاب‌شده نمایش داده می‌شوند.' if root and root.children else 'این دسته زیردسته قابل انتخاب ندارد؛ گزینه مستقیماً زیر آن قرار می‌گیرد.' if root else 'با انتخاب دسته اصلی، زیردسته‌های همان دسته در این فهرست نمایش داده می‌شوند.' }}</small>
+  </div>
+  <div class="parent-selection">
+    <small>مسیر انتخاب‌شده</small>
+    <strong data-parent-selection aria-live="polite">{{ selected_choice.path_label if selected_choice else 'منوی اصلی' }}</strong>
+    <span data-parent-level>{{ 'این گزینه در سطح ۳ قرار می‌گیرد.' if selected_choice and selected_choice.parent_id else 'این گزینه در سطح ۲ قرار می‌گیرد.' if selected_choice else 'این گزینه در سطح ۱ قرار می‌گیرد.' }}</span>
+    <div class="category-selected-delete">
+      <span data-category-delete-target aria-live="polite">{{ selected_choice.title if selected_choice else 'دکمه‌ای انتخاب نشده است.' }}</span>
+      <button type="submit" form="category-delete-selected-form" class="category-delete-selected" data-category-delete-button {% if not selected_choice or child_counts[selected_choice.id] %}disabled{% endif %}>حذف دکمه انتخاب‌شده</button>
+    </div>
+    <small data-category-delete-help>{{ 'ابتدا زیرمجموعه‌ها را جابه‌جا یا حذف کنید.' if selected_choice and child_counts[selected_choice.id] else 'این گزینه با تأیید شما حذف می‌شود.' if selected_choice else 'برای حذف، یک دکمه را از فهرست یا پیش‌نمایش انتخاب کنید.' }}</small>
+  </div>
+  <small class="field-help">عنوان گزینه جدید را در فیلد پایین وارد کنید. برای گزینه سطح سوم، دسته اصلی و زیردسته را انتخاب کنید؛ حداکثر سه سطح مجاز است.</small>
+</fieldset>

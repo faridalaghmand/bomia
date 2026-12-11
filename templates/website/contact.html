@@ -1,0 +1,7 @@
+{% extends 'website/base.html' %}
+{% block title %}ارتباط با بومیا{% endblock %}
+{% block description %}راه‌های ارتباط با بومیا، دسترسی به راهنمای شروع و پرسش‌های متداول دربارهٔ ساخت عکس در سایت و ربات بومیا.{% endblock %}
+{% block content %}
+<header class="page-intro site-container"><span class="eyebrow" dir="ltr">LET'S FIND YOUR WAY</span><h1>یک مسیر کوتاه،<br><em>تا بومیا.</em></h1><p>برای ورود به ربات یا پیدا کردن پاسخ پرسش‌ها، از اینجا شروع کن.</p></header>
+<section class="site-container contact-options"><article><span class="contact-icon">{{ icon('telegram') }}</span><span class="eyebrow">ربات رسمی بومیا</span><h2>ادامه مسیر در تلگرام</h2><p>دسته‌ها را ببین و حال‌وهوای عکس بعدی‌ات را انتخاب کن.</p>{% if telegram_username %}<a class="site-button" href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer">باز کردن ربات {{ icon('arrow') }}</a><small dir="ltr">@{{ telegram_username }}</small>{% else %}<p>توکن ربات آزمایش محلی را در پنل همین کامپیوتر تنظیم کنید.</p>{% endif %}</article><article><span class="contact-icon">{{ icon('spark') }}</span><span class="eyebrow">پیش از اولین شروع</span><h2>پاسخ‌ها همین‌جاست.</h2><p>درباره مسیر شروع، وضعیت سرویس، هزینه‌ها و اطلاعات ثبت‌شده بخوان.</p><a class="site-button site-button-outline" href="{{ url_for('website.faq') }}">پرسش‌های متداول {{ icon('arrow') }}</a><small>پیام‌رسانی مستقیم با پشتیبان از سایت هنوز فعال نیست.</small></article></section>
+{% endblock %}

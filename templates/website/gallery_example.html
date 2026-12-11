@@ -1,0 +1,18 @@
+{% extends 'website/base.html' %}
+{% from 'website/comparisons.html' import comparison_detail, comparisons_grid, comparison_dialog with context %}
+{% block title %}{{ example.title }} | قبل و بعد در بومیا{% endblock %}
+{% block description %}{{ example.caption }} عکس ورودی و نتیجهٔ این سبک را در بومیا مقایسه کن.{% endblock %}
+{% block extra_head %}{% include 'website/comparison_assets.html' %}{% endblock %}
+{% block content %}
+<section class="site-container comparisons comparisons-detail-page">
+  <a class="comparison-try comparison-back" href="{{ url_for('website.gallery', category=collection_url, _anchor='before-after') }}">همهٔ نمونه‌های {{ collection_title }} {{ icon('arrow') }}</a>
+  {{ comparison_detail(example, collection_url, collection_title) }}
+  {% if related_comparisons %}
+  <section class="comparison-related" aria-labelledby="comparison-related-title">
+    <h2 id="comparison-related-title">نمونه‌های بیشتر از {{ collection_title }}</h2>
+    {{ comparisons_grid(related_comparisons) }}
+    {{ comparison_dialog() }}
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+<section class="welcome-editor-section" id="welcome-messages" aria-labelledby="welcome-title" data-welcome-editor data-welcome-example="{{ welcome_example|forceescape }}">
+  <div class="section-heading"><h2 id="welcome-title">اولین سلام ربات شما</h2><span>متنی که کاربر پس از /start می‌بیند</span></div>
+  <div class="welcome-editor-grid">
+    <section class="settings-panel message-editor">
+      <div class="panel-heading"><span class="soft-icon">{{ icon('picture') }}</span><div><h2>{{ 'ویرایش پیام خوش‌آمدگویی' if welcome_only else 'متن معرفی و خوش‌آمدگویی' }}</h2><p>با لحن خودتان به کاربران سلام کنید.</p></div></div>
+      <form method="post" action="{{ url_for('save_welcome_message') if welcome_only else url_for('save_bot_messages') }}" class="message-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if not welcome_only %}<label for="bot-description">متن معرفی قبل از Start <span dir="ltr" class="character-count" data-count-for="bot-description"></span></label>
+        <textarea id="bot-description" name="description" rows="7" data-message-field="description" data-limit="512" aria-describedby="description-help" placeholder="ربات شما چه کاری انجام می‌دهد؟">{{ messages.description }}</textarea>
+        <small class="field-help" id="description-help">مانند تصویر نمونه، در کادر «What can this bot do?» دیده می‌شود. خالی گذاشتن آن، متن فعلی تلگرام را حذف می‌کند.</small>{% endif %}
+        <label for="bot-welcome">پیام بعد از <bdi>/start</bdi> <span dir="ltr" class="character-count" data-count-for="bot-welcome"></span></label>
+        <textarea id="bot-welcome" name="welcome_message" rows="{{ 12 if welcome_only else 6 }}" data-message-field="welcome" data-limit="4096" aria-describedby="welcome-help" required>{{ messages.welcome_message }}</textarea>
+        <small class="field-help" id="welcome-help">پس از زدن Start همراه دکمه «ساخت تصویر» ارسال می‌شود؛ با زدن آن، دسته‌ها باز می‌شوند. تغییر متن برای پیام‌های بعدی، بدون توقف ربات اعمال می‌شود.</small>
+        <div class="message-editor-actions"><button type="submit" class="button button-primary">{{ 'ذخیره پیام خوش‌آمدگویی' if welcome_only else 'ذخیره پیام‌ها' }} {{ icon('check') }}</button><button type="button" class="button button-outline" data-message-example>متن نمونه</button></div>
+        {% if welcome_only %}<p class="message-draft-note">پیش‌نمایش هنگام نوشتن تغییر می‌کند. برای اعمال در ربات ذخیره کنید؛ نیازی به توقف ربات نیست.</p>{% elif not bot.configured %}<p class="message-draft-note">بدون توکن هم می‌توانید متن‌ها را ذخیره کنید؛ با اتصال ربات، متن معرفی در تلگرام اعمال می‌شود.</p>{% endif %}
+      </form>
+    </section>
+    <section class="message-preview-panel" aria-label="پیش‌نمایش پیام در تلگرام">
+      <div class="preview-toolbar"><span>{{ icon('eye') }} پیش‌نمایش تلگرام</span><small>نمایش تقریبی</small></div>
+      {% if not welcome_only %}<div class="preview-switch" role="group" aria-label="نوع پیش‌نمایش"><button type="button" aria-pressed="true" data-preview-mode="description">قبل از Start</button><button type="button" aria-pressed="false" data-preview-mode="welcome">بعد از /start</button></div>{% endif %}
+      <div class="telegram-preview">
+        <div class="telegram-preview-header"><span class="preview-avatar">{{ icon('picture') }}</span><div><strong>{{ bot.name or 'بومیا' }}</strong><small>bot</small></div></div>
+        <div class="telegram-preview-chat"><div class="preview-message"><strong class="preview-description-title" dir="ltr" data-description-title {% if welcome_only %}hidden{% endif %}>What can this bot do?</strong><div class="preview-message-text" dir="auto" data-message-preview>{{ messages.welcome_message if welcome_only else messages.description or 'متن معرفی ربات اینجا نمایش داده می‌شود.' }}</div><span class="preview-message-time" data-welcome-time hidden>12:00</span></div></div>
+        <div class="preview-followup" data-preview-followup hidden><div class="category-intro-text">{{ category_intro }}</div><div class="category-button-grid">{% for row in category_rows %}<div class="category-button-row {{ 'full' if row[0].full_width }}">{% for item in row %}<span>{{ item.emoji }} {{ item.title }}</span>{% endfor %}</div>{% endfor %}</div></div>
+        <div class="preview-start-button" data-preview-start>START</div><button type="button" class="preview-help-keyboard" data-preview-keyboard data-entry-label="{{ welcome_button }}" hidden>{{ welcome_button }}</button>
+      </div>
+      <p class="preview-note">کاربر ابتدا خوش‌آمدگویی و دکمه «ساخت تصویر» را می‌بیند؛ برای دیدن مرحله بعد، دکمه پیش‌نمایش را بزنید.</p><a class="text-link category-preview-link" href="{{ url_for('categories') }}">ویرایش دسته‌ها و چیدمان منو {{ icon('arrow') }}</a>
+    </section>
+  </div>
+</section>

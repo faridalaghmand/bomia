@@ -1,0 +1,13 @@
+{% from 'components.html' import icon %}
+<section class="comparison-photo-guide" aria-labelledby="restoration-photo-guide-title">
+  <h2 id="restoration-photo-guide-title">چطور عکس قدیمی را در بومیا ترمیم کنم؟</h2>
+  <dl>
+    <div><dt>از چاپ قدیمی یک نسخهٔ دیجیتال بگیر</dt><dd>عکس را صاف و در نور یکنواخت اسکن کن یا با گوشی از روبه‌رو عکس بگیر. لبه‌های چاپ را در قاب نگه دار و بازتاب شیشه را کم کن.</dd></div>
+    <div><dt>سبک ترمیم را انتخاب کن</dt><dd>در استودیو با کد پیامکی وارد شو، سبک «ترمیم عکس‌های قدیمی» را انتخاب کن و فایل JPG، PNG یا WebP را بفرست.</dd></div>
+    <div><dt>نتیجه را با عکس اصلی مقایسه کن</dt><dd>نتیجه را در اندازهٔ کامل باز کن. چهره‌ها، نوشته‌های روی عکس و بافت لباس را بررسی کن و هر دو فایل را نگه دار.</dd></div>
+  </dl>
+  <h3>کدام آسیب‌ها بهتر اصلاح می‌شوند؟</h3>
+  <p>کاهش لکه‌های سطحی و رنگ‌پریدگی معمولاً ساده‌تر است. مدل ممکن است برای بخش‌های پاره یا چهره‌های ناخوانا جزئیات تازه حدس بزند. برای عکس آرشیوی، خروجی را به‌عنوان نسخهٔ ترمیم‌شده نگه دار.</p>
+  <a class="comparison-try" href="{{ url_for('website.start', example=landing.starting_example.url_slug) }}">ترمیم عکس قدیمی در استودیو {{ icon('arrow') }}</a>
+  {% if guide_article_url %}<a class="comparison-try" href="{{ guide_article_url }}">راهنمای اسکن و مقایسهٔ عکس ترمیم‌شده {{ icon('arrow') }}</a>{% endif %}
+</section>

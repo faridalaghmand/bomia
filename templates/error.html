@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Bomia | خطا{% endblock %}
+{% block body_class %}mini-page{% endblock %}
+{% block content %}<main class="mini-shell">{{ brand() }}<div class="mini-art">{{ icon('picture') }}</div><h1>دوباره شروع کنیم.</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('index') }}">بازگشت به خانه {{ icon('arrow') }}</a></main>{% endblock %}

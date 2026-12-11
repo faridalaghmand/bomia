@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block content %}
+<div class="admin-shell">
+  <aside class="sidebar">
+    {{ brand() }}
+    <div class="workspace-label">ربات {{ active_bot_label }} <span>ADMIN</span></div>
+    <nav class="side-nav" aria-label="منوی مدیریت">
+      <a href="{{ url_for('blog.admin') }}" {% if (request.endpoint or '').startswith('blog.') %}class="active" aria-current="page"{% endif %}>{{ icon('picture') }} مجله و مقاله‌ها</a>
+      <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="active" aria-current="page"{% endif %}>{{ icon('grid') }} داشبورد {% if request.endpoint == 'dashboard' %}<i></i>{% endif %}</a>
+      <a href="{{ url_for('bot_settings') }}" {% if request.endpoint in ['bot_settings','save_bot_messages'] %}class="active" aria-current="page"{% endif %}>{{ icon('telegram') }} تنظیمات ربات {% if request.endpoint in ['bot_settings','save_bot_messages'] %}<i></i>{% endif %}</a>
+      <a href="{{ url_for('welcome_message') }}" {% if request.endpoint in ['welcome_message','save_welcome_message'] %}class="active" aria-current="page"{% endif %}>{{ icon('picture') }} پیام خوش‌آمدگویی {% if request.endpoint in ['welcome_message','save_welcome_message'] %}<i></i>{% endif %}</a>
+      {% set users_section = request.endpoint in ['users', 'user_credits', 'website_user_credits', 'user_images.index', 'user_images.customer_index', 'send_user_message', 'message_job', 'confirm_delete_user', 'confirm_delete_all', 'delete_user', 'delete_all_users'] %}
+      <a href="{{ url_for('users') }}" {% if users_section %}class="active" aria-current="page"{% endif %}>{{ icon('user') }} کاربران {% if users_section %}<i></i>{% endif %}</a>
+      <a href="{{ url_for('categories') }}" {% if request.endpoint in ['categories','save_category','delete_category','save_menu_intro'] %}class="active" aria-current="page"{% endif %}>{{ icon('grid') }} دسته‌بندی‌ها {% if request.endpoint in ['categories','save_category','delete_category','save_menu_intro'] %}<i></i>{% endif %}</a>
+      <a href="{{ url_for('safety.panel') }}" {% if request.endpoint == 'safety.panel' %}class="active" aria-current="page"{% endif %}>{{ icon('shield') }} ایمنی تصویر {% if request.endpoint == 'safety.panel' %}<i></i>{% endif %}</a>
+      {% if active_bot_profile == 'local' or config.WEBSITE_IMAGE_GENERATION %}
+      <a href="{{ url_for('generation.index') }}" {% if request.endpoint in ('generation.index', 'generation.detail') %}class="active" aria-current="page"{% endif %}>{{ icon('picture') }} درخواست‌های تصویر</a>
+      <a href="{{ url_for('generation.prompt_test') }}" {% if request.endpoint == 'generation.prompt_test' %}class="active" aria-current="page"{% endif %}>{{ icon('picture') }} آزمایش پرامپت</a>
+      {% endif %}
+    </nav>
+    <div class="future-menu"><span class="soft-icon">{{ icon('plus') }}</span><p>این‌جا جای قدم‌های بعدی است.</p><small>قابلیت‌های جدید به‌زودی اضافه می‌شوند.</small></div>
+    <div class="sidebar-bottom"><span class="avatar">{{ icon('user') }}</span><div><strong>مدیر بومیا</strong><small>دسترسی مدیریت</small></div></div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-header"><div><span class="eyebrow">فضای مدیریت</span><h1>{% block heading %}داشبورد{% endblock %}</h1></div><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="button button-outline logout-button">خروج از حساب {{ icon('logout') }}</button></form></header>
+    <main>{% block workspace %}{% endblock %}</main>
+    <footer class="admin-footer"><span>بومیا؛ یک قاب برای همه‌چیز.</span><span dir="ltr">BOMIA / ADMIN</span></footer>
+  </div>
+</div>
+{% endblock %}

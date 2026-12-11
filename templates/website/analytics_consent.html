@@ -1,0 +1,7 @@
+{% if tracking.enabled and tracking.ga4_id %}
+<section class="analytics-consent" data-analytics-consent role="region" aria-labelledby="analytics-consent-title" hidden>
+  <h2 id="analytics-consent-title" tabindex="-1">انتخاب با توست.</h2>
+  <p>با اجازه تو، از Google Analytics برای شناخت بازدید صفحه‌ها و کلیک‌ها استفاده می‌کنیم. این انتخاب اختیاری است و هر زمان می‌توانی آن را در <a href="{{ url_for('website.privacy', _anchor='analytics-preferences') }}">صفحهٔ حریم خصوصی</a> تغییر دهی.</p>
+  <div><button type="button" data-analytics-deny>بدون آمار بازدید</button><button type="button" data-analytics-accept>اجازه می‌دهم</button></div>
+</section>
+{% endif %}

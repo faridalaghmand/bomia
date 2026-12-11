@@ -1,0 +1,57 @@
+{% extends 'admin_base.html' %}
+{% block title %}دسته‌بندی‌ها | Bomia{% endblock %}
+{% block heading %}دسته‌بندی‌های ربات{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static',filename='css/categories.css',v=10) }}"><script src="{{ url_for('static',filename='js/category-parent.js',v=5) }}" defer></script><script src="{{ url_for('static',filename='js/category-menu-image.js',v=3) }}" defer></script><script src="{{ url_for('static',filename='js/category-delete.js',v=1) }}" defer></script>{% endblock %}
+{% block workspace %}
+<section class="bot-banner"><div><div class="eyebrow">منوی سه‌مرحله‌ای بومیا</div><h2>هر دکمه، یک مسیر تازه.</h2><p>دسته اصلی، زیردسته و سبک نهایی را همراه توضیح و تصویر دلخواه مدیریت کنید.</p></div><span class="soft-icon">{{ icon('grid') }}</span></section>
+{% for category,message in get_flashed_messages(with_categories=true) %}<div class="notice notice-{{ category }}" role="status">{{ message }}</div>{% endfor %}
+<nav class="category-breadcrumbs" aria-label="مسیر دسته‌بندی"><a href="{{ url_for('categories') }}">دسته‌های اصلی</a>{% for item in breadcrumbs %}<span>←</span><a href="{{ url_for('categories',parent=item.id) }}">{{ item.emoji }} {{ item.title }}</a>{% endfor %}<span class="category-level">سطح {{ category_depth }} از ۳</span></nav>
+<div class="category-admin-grid"><div>
+<section class="settings-panel" id="category-editor"><div class="panel-heading"><span class="soft-icon">{{ icon('plus') }}</span><div><h2>{{ 'ویرایش گزینه' if editing and editing.id else ('گزینه نهایی بسازید' if category_depth==3 else 'زیردسته بسازید' if current_parent else 'دسته تازه بسازید') }}</h2><p>تغییرات برای درخواست‌های بعدی ربات اعمال می‌شوند.</p></div></div>
+<form action="{{ url_for('save_category') }}" method="post" enctype="multipart/form-data" class="compose-form category-form" data-category-form>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ editing.id if editing else '' }}"><input type="hidden" name="return_parent" value="{{ current_parent.id if current_parent else '' }}">
+{% include 'category_parent_picker.html' %}
+<label for="category-title">عنوان دکمه</label><input id="category-title" name="title" value="{{ editing.title if editing else '' }}" maxlength="48" placeholder="مثلاً نور نرم روز" required>
+<div class="category-form-pair"><div><label for="category-emoji">نماد یا ایموجی</label><input id="category-emoji" name="emoji" value="{{ editing.emoji if editing else '' }}" maxlength="16" placeholder="🎨"></div><div><label for="category-order">ترتیب نمایش</label><input id="category-order" name="sort_order" type="number" min="-9999" max="9999" value="{{ editing.sort_order if editing else 100 }}" required><small class="field-help">عدد کمتر، زودتر نمایش داده می‌شود؛ عدد منفی هم مجاز است.</small></div></div>
+<label for="category-response">توضیحات دسته</label><textarea id="category-response" name="response_text" rows="5" maxlength="3500" placeholder="کاربر پس از زدن این دکمه چه متنی ببیند؟">{{ editing.response_text if editing else '' }}</textarea><small class="field-help">هنگام ورود به این مرحله، عنوان و توضیحات همراه زیرمجموعه‌ها نمایش داده می‌شوند.</small>
+{% set final_option = selected_choice and (not editing or (not child_counts.get(editing.id) and not editing.shortcut_target_id)) %}
+{% if editing and editing.shortcut_target_id %}
+<a class="text-link" href="{{ url_for('categories', edit=editing.shortcut_target_id) }}#category-editor">میان‌بر به سبک اصلی و پرامپت آن</a>
+{% endif %}
+<div data-category-prompt-slot>
+<div data-generation-prompt {% if not final_option %}hidden{% endif %}>
+  <label for="generation-prompt">دستور ساخت تصویر</label>
+  <textarea id="generation-prompt" name="generation_prompt" rows="12" dir="auto"
+    placeholder="مثلاً نور نرم پنجره، پس‌زمینه ساده، حفظ چهره و لباس عکس اصلی" {% if not final_option %}disabled{% endif %}>{{ editing.generation_prompt or '' if editing else '' }}</textarea>
+  <small class="field-help">این دستور برای تصویر ارسالی کاربر در همین سبک استفاده می‌شود. اگر خالی بماند، این گزینه عکس نمی‌گیرد.</small>
+</div>
+</div>
+{% if editing and editing.id and final_option and (active_bot_profile == 'local' or config.WEBSITE_IMAGE_GENERATION) %}
+<a class="text-link" href="{{ url_for('generation.prompt_test', style=editing.id) }}">آزمایش پرامپت این سبک</a>
+{% endif %}
+<label for="category-upload">تصویر همین گزینه جدید یا در حال ویرایش (اختیاری)</label><input id="category-upload" type="file" name="image" accept="image/jpeg,image/png,image/webp"><small class="field-help">این تصویر متعلق به گزینه همین فرم است. برای کلاژ منوی انتخاب‌شده، از کادر «تصویر بالای دکمه‌های این منو» کنار پیش‌نمایش استفاده کنید. JPG، PNG یا WebP تا ۵ مگابایت.</small>
+<img class="category-upload-preview" data-upload-preview {% if editing and editing.image_file %}src="{{ url_for('category_image',filename=editing.image_file) }}"{% else %}hidden{% endif %} alt="پیش‌نمایش تصویر این مرحله">
+{% if editing and (editing.image_file or editing.image_url) %}<label class="checkbox-label"><input type="checkbox" name="remove_image"> حذف تصویر این مرحله</label>{% endif %}
+<label for="category-image">یا نشانی مستقیم تصویر</label><input id="category-image" type="url" name="image_url" dir="ltr" maxlength="2048" value="{{ editing.image_url if editing else '' }}" placeholder="https://example.com/preview.jpg"><small class="field-help">به‌جای بارگذاری می‌توانید نشانی مستقیم HTTPS بدهید. پیش‌نمایش نشانی خارجی فقط در تلگرام نمایش داده می‌شود.</small>
+<div class="category-options"><label class="checkbox-label"><input type="checkbox" name="enabled" {% if not editing or editing.enabled %}checked{% endif %}> نمایش در ربات</label><label class="checkbox-label"><input type="checkbox" name="full_width" {% if editing and editing.full_width %}checked{% endif %}> دکمه تمام‌عرض</label></div><small class="field-help">پنهان کردن دسته بالاتر، تمام مسیر زیر آن را در ربات غیرفعال می‌کند.</small>
+<button class="button button-primary" type="submit">{{ 'ذخیره تغییرات' if editing and editing.id else 'افزودن گزینه' }} {{ icon('check') }}</button>{% if editing %}<a class="text-link cancel-category" href="{{ url_for('categories',parent=current_parent.id if current_parent else None) }}">انصراف از ویرایش</a>{% endif %}
+</form></section>
+<form id="category-delete-selected-form" method="post" action="{{ url_for('delete_category',category_id=selected_choice.id if selected_choice else 0) }}" data-category-delete-form data-delete-url="{{ url_for('delete_category',category_id=0) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"></form>
+{% if not current_parent %}<section class="settings-panel category-intro-panel"><h2>متن بالای منوی اصلی</h2><form action="{{ url_for('save_menu_intro') }}" method="post" class="compose-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="menu-intro">توضیح انتخاب دسته‌ها</label><textarea id="menu-intro" name="intro" rows="4" maxlength="1500" required>{{ category_intro }}</textarea><button type="submit" class="button button-outline">ذخیره متن منو</button></form></section>{% endif %}
+</div>
+<section class="message-preview-panel category-live-preview" data-category-catalog="{{ category_catalog|tojson|forceescape }}" data-current-parent="{{ current_parent.id if current_parent else '' }}" data-root-intro="{{ root_intro|forceescape }}" data-welcome="{{ welcome_preview|forceescape }}" data-image-template="{{ url_for('category_image',filename='__file__') }}"><div class="preview-toolbar"><span>{{ icon('phone') }} پیش‌نمایش منوی ربات</span><small data-category-count>{{ category_rows|sum(start=[])|length }} دکمه فعال</small></div>
+{% include 'category_menu_image.html' %}
+<div class="telegram-preview"><div class="telegram-preview-header"><span class="preview-avatar">{{ icon('picture') }}</span><div><strong>بومیا</strong><small>bot</small></div></div><div class="category-preview-chat"><img class="category-menu-photo" data-category-photo hidden alt="تصویر بالای دکمه‌های این مرحله"><div class="preview-message-text category-intro-text" data-category-intro>{{ category_intro }}</div><div class="category-button-grid" data-category-grid>{% for row in category_rows %}<div class="category-button-row {{ 'full' if row[0].full_width }}">{% for item in row %}<button type="button" data-category-id="{{ item.id }}" data-category-preview="{{ category_response(item) }}">{{ item.emoji }} {{ item.title }}</button>{% endfor %}</div>{% endfor %}</div></div></div><div class="category-preview-response" data-category-response hidden></div>
+<form class="category-saved-prompt compose-form" data-style-prompt-form
+  data-prompts="{{ saved_prompts|tojson|forceescape }}"
+  data-save-template="{{ url_for('save_category_prompt',category_id=0) }}" method="post"
+  aria-labelledby="style-prompt-title" hidden>
+  <h3 id="style-prompt-title" data-style-prompt-title></h3>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div data-style-prompt-slot></div>
+  <button type="submit" class="button button-primary" data-style-prompt-save>ذخیره پرامپت</button>
+  <p class="field-help" data-style-prompt-status role="status"></p>
+</form>
+<p class="preview-note" data-category-preview-status aria-live="polite">برای دیدن سطح بعد، دکمه‌ها را بزنید. تغییرات پیش از ذخیره هم در پیش‌نمایش دیده می‌شوند.</p></section></div>
+<section class="settings-panel user-directory"><div class="section-heading"><h2>{{ 'گزینه‌های ' ~ current_parent.title if current_parent else 'دسته‌های اصلی' }}</h2><span>{{ categories|length }} گزینه در این سطح</span></div><div class="table-scroll"><table class="users-table"><thead><tr><th>ترتیب</th><th>دسته</th><th>چیدمان</th><th>وضعیت</th><th>مدیریت</th></tr></thead><tbody>{% for item in categories %}<tr><td>{{ item.sort_order }}</td><td>{{ item.emoji }} {{ item.title }}</td><td>{{ 'تمام‌عرض' if item.full_width else 'دوستونه' }}</td><td><span class="badge {{ 'badge-green' if item.enabled else 'badge-neutral' }}">{{ 'فعال' if item.enabled else 'پنهان' }}</span></td><td><div class="category-row-actions">{% if category_depth<3 %}<a class="text-link" href="{{ url_for('categories',parent=item.id) }}">زیرمجموعه‌ها ({{ child_counts[item.id] }})</a>{% endif %}<a class="text-link" href="{{ url_for('categories',edit=item.id) }}#category-editor">ویرایش</a><form method="post" action="{{ url_for('delete_category',category_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="category-delete" {% if child_counts[item.id] %}disabled title="ابتدا زیرمجموعه‌ها را جابه‌جا یا حذف کنید"{% endif %}>حذف</button></form></div></td></tr>{% else %}<tr><td colspan="5">هنوز گزینه‌ای در این سطح نیست؛ اولین مورد را از فرم بالا بسازید.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

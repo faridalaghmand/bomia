@@ -1,0 +1,53 @@
+{% from 'components.html' import icon %}
+{% from 'website/components.html' import wordmark, start_link with context %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffbed">
+  <title>{% block title %}بومیا | یک عکس، هزار جور خیال{% endblock %}</title>
+  <meta name="description" content="{% block description %}ویترین ایده‌های تصویری بومیا؛ از پرتره و تولد تا قاب‌های دونفره، دنیای کودکانه و تصویر محصول. حال‌وهوای عکس بعدی‌ات را پیدا کن.{% endblock %}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta name="robots" content="{{ 'noindex,follow' if page_noindex else 'index,follow,max-image-preview:large' }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="بومیا">
+  <meta property="og:title" content="{{ self.title()|striptags }}"><meta property="og:description" content="{{ self.description()|striptags }}"><meta property="og:url" content="{{ canonical_url }}"><meta property="og:image" content="{{ share_image }}">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ self.title()|striptags }}"><meta name="twitter:description" content="{{ self.description()|striptags }}"><meta name="twitter:image" content="{{ share_image }}">
+  {% if tracking.verification %}<meta name="google-site-verification" content="{{ tracking.verification }}">{% endif %}
+  <link rel="icon" href="{{ url_for('static',filename='favicon-warm.svg',v='lavender-orange-1') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ url_for('static',filename='fonts/peyda-vf.woff2') }}" as="font" type="font/woff2" crossorigin>
+  {% block preload %}{% endblock %}
+  {% block extra_head %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/website.css',v='home-story-1') }}"><script src="{{ url_for('static',filename='js/website.js',v='home-faq-1') }}" defer></script>
+  {% if tracking.enabled and tracking.ga4_id %}<link rel="stylesheet" href="{{ url_for('static',filename='css/analytics.css',v=2) }}"><script src="{{ url_for('static',filename='js/analytics.js',v=2) }}" data-measurement-id="{{ tracking.ga4_id }}" data-page-location="{{ canonical_url }}" defer></script>{% endif %}
+</head>
+<body>
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+{% block site_header %}
+{% block site_announcement %}
+<div class="announcement"><span>یک عکس، هزار جور خیال.</span><span dir="ltr">A LITTLE IMAGINATION. A WHOLE NEW PICTURE.</span></div>
+{% endblock %}
+<header class="site-header"><div class="header-inner">
+  {{ wordmark() }}
+  <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle><span></span><span></span></button>
+  <nav id="site-navigation" class="main-nav" aria-label="منوی اصلی">
+    <a href="{{ url_for('website.gallery') }}" {% if request.endpoint in ['website.gallery','website.gallery_example','website.occasion'] %}aria-current="page"{% endif %}>گالری نمونه‌ها</a>
+    <a href="{{ url_for('blog.index') }}" {% if (request.endpoint or '').startswith('blog.') %}aria-current="page"{% endif %}>مجله بومیا</a>
+    <a href="{{ url_for('website.how_it_works') }}" {% if request.endpoint == 'website.how_it_works' %}aria-current="page"{% endif %}>چطور کار می‌کند؟</a>
+    <a href="{{ url_for('website.about') }}" {% if request.endpoint == 'website.about' %}aria-current="page"{% endif %}>درباره بومیا</a>
+    <a href="{{ url_for('website.faq') }}" {% if request.endpoint == 'website.faq' %}aria-current="page"{% endif %}>پرسش‌های شما</a>
+    {% if sep_checkout_enabled %}<a href="{{ url_for('payments.credits') }}">خرید اعتبار</a>{% endif %}
+    {% if customer_sign_in_enabled %}<a href="{{ url_for('customers.index') }}">حساب من</a>{% endif %}
+  </nav>
+  <a class="header-cta" href="{{ url_for('website.start') }}"><span>شروع با بومیا</span>{{ icon('spark') }}</a>
+</div></header>
+{% endblock %}
+<main id="main">{% block content %}{% endblock %}</main>
+{% block closing %}
+<section class="closing-cta site-container"><span class="closing-spark" aria-hidden="true">✳</span><div><span class="eyebrow">قاب بعدی، از خیال تو شروع می‌شود</span><h2>خب، تو چه عکسی توی ذهنته؟</h2></div>{{ start_link('بریم سراغ ایده‌ات') }}</section>
+{% endblock %}
+<footer class="site-footer">
+<div class="site-container footer-grid"><div class="footer-brand">{{ wordmark() }}<p>برای خیال‌هایی که دوست داریم<br>یک روز، تصویر شوند.</p></div><div><h2>دنیای بومیا</h2><a href="{{ url_for('blog.index') }}">مجله بومیا</a><a href="{{ url_for('website.gallery') }}">گالری نمونه‌ها</a><a href="{{ url_for('website.how_it_works') }}">مسیر شروع</a><a href="{{ url_for('website.about') }}">داستان بومیا</a></div><div><h2>کنار شماییم</h2><a href="{{ url_for('website.faq') }}">پرسش‌های متداول</a><a href="{{ url_for('website.contact') }}">ارتباط با بومیا</a><a href="{{ url_for('website.privacy') }}">حریم خصوصی</a></div><div class="footer-telegram"><h2>یک قدم تا دنیای تازه</h2><p>بومیا در تلگرام هم در دسترس است.</p>{% if telegram_username %}<a class="telegram-link" href="{{ telegram_url }}" target="_blank" rel="noopener noreferrer">{{ icon('telegram') }}<span dir="ltr">@{{ telegram_username }}</span>{{ icon('arrow') }}</a>{% else %}<p>ربات آزمایش محلی هنوز متصل نشده است.</p>{% endif %}</div></div>
+{% include 'website/footer_highlights.html' %}
+</footer>
+{% include 'website/analytics_consent.html' %}
+{% include 'website/mobile_nav.html' %}
+</body></html>

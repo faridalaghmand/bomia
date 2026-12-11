@@ -1,0 +1,19 @@
+{% from 'components.html' import icon %}
+{% set endpoint = request.endpoint or '' %}
+{% set tabs = [
+  ('index', 'home', 'خانه', false),
+  ('website.gallery', 'picture', 'ویترین', endpoint in ['website.gallery_example', 'website.occasion'] or endpoint.startswith('community.')),
+  ('website.start', 'spark', 'ساخت تصویر', endpoint == 'studio.job'),
+] %}
+{% if customer_sign_in_enabled %}
+  {% set tabs = tabs + [('customers.index', 'user', 'حساب من', false)] %}
+{% endif %}
+<nav class="mobile-nav" aria-label="دسترسی سریع">
+  {% for target, glyph, label, subsection in tabs %}
+    <a class="mobile-nav-link{% if glyph == 'spark' %} mobile-nav-create{% endif %}"
+       href="{{ url_for(target) }}"{% if endpoint == target %} aria-current="page"{% elif subsection %} aria-current="location"{% endif %}>
+      <span class="mobile-nav-icon">{{ icon(glyph) }}</span>
+      <span>{{ label }}</span>
+    </a>
+  {% endfor %}
+</nav>

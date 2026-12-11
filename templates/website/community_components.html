@@ -1,0 +1,14 @@
+{% from 'components.html' import icon %}
+{% macro like_button(post, page=None) %}
+  <form method="post" action="{{ url_for('community.like', post_id=post.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if page %}
+      <input type="hidden" name="from_feed" value="1">
+      <input type="hidden" name="page" value="{{ page }}">
+    {% endif %}
+    <button class="community-action community-like" type="submit" name="liked" value="{{ 0 if post.liked else 1 }}"
+            aria-pressed="{{ 'true' if post.liked else 'false' }}" aria-label="پسندیدن، {{ post.likes|fa_digits }} پسند">
+      {{ icon('heart') }} <span>{{ post.likes|fa_digits }} پسند</span>
+    </button>
+  </form>
+{% endmacro %}

@@ -1,0 +1,155 @@
+{% from 'components.html' import icon %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>حساب بومیا | بومیا</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon-warm.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/website.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+  {% include 'website/account_header_assets.html' %}
+</head>
+<body class="account-page">
+  <a class="skip-link" href="#account-main">رفتن به محتوای اصلی</a>
+  {% include 'website/account_header.html' %}
+  <main class="account-wrap" id="account-main">
+    <div class="account-overview">
+      <section class="account-hero" aria-labelledby="account-title">
+        <div class="account-hero-copy">
+          <span class="account-kicker">استودیوی من</span>
+          <h1 id="account-title">عکس بعدی‌ات را <em>بساز</em></h1>
+          <p>یک سبک انتخاب کن، عکست را بفرست و نتیجه را همین‌جا در حساب خودت بگیر.</p>
+          <a class="site-button" href="{{ url_for('website.start') }}">ساخت تصویر تازه {{ icon('spark') }}</a>
+        </div>
+        <a class="account-hero-art" href="{{ url_for('website.start', example=hero_example.url_slug) }}"
+           aria-label="امتحان سبک {{ hero_example.style }}">
+          <img src="{{ url_for('static', filename='images/comparisons/' ~ hero_example.slug ~ '-before.webp') }}"
+               alt="{{ hero_example.source_alt }}" width="304" height="508" decoding="async">
+          <img src="{{ url_for('static', filename='images/comparisons/' ~ hero_example.slug ~ '-after.webp') }}"
+               alt="{{ hero_example.result_alt }}" width="640" height="800" decoding="async">
+          <span>{{ icon('arrow') }}</span>
+        </a>
+      </section>
+      <aside class="account-wallet" aria-labelledby="account-wallet-title">
+        <span class="account-icon">{{ icon('spark') }}</span>
+        <h2 id="account-wallet-title">موجودی حساب</h2>
+        <strong>{{ digits(studio_balance) }} اعتبار</strong>
+        <p>هر ساخت موفق {{ digits(image_cost) }} اعتبار</p>
+        {% if top_up_offers %}<a class="account-link" href="#add-credits">افزودن اعتبار {{ icon('plus') }}</a>
+        {% elif can_checkout %}<a class="account-link" href="{{ url_for('payments.credits') }}">خرید اعتبار {{ icon('arrow') }}</a>{% endif %}
+      </aside>
+    </div>
+
+    {% if top_up_offers %}{% include 'website/account_top_up.html' %}{% endif %}
+
+    <section class="customer-history" id="recent-images" aria-labelledby="customer-history-title">
+      <header class="account-section-heading">
+        <h2 id="customer-history-title">تصویرهای من</h2>
+        <a class="account-link" href="{{ url_for('community.index') }}">دیدن گالری اعضا {{ icon('arrow') }}</a>
+      </header>
+      {% if recent_images %}
+        <ul class="customer-image-grid">
+          {% for item in recent_images %}
+            {% set ready = item.state == 'ready' %}
+            <li class="customer-image-card">
+              <a class="customer-image-detail" href="{{ url_for('studio.job', job_id=item.id) }}">
+                <span class="customer-image-media" aria-hidden="true">
+                  {% if ready %}
+                    <img src="{{ url_for('studio.image', job_id=item.id) }}" alt="" width="1024" height="1280"
+                         loading="lazy" decoding="async">
+                  {% else %}
+                    <span class="account-icon">{{ icon('picture') }}</span>
+                  {% endif %}
+                </span>
+                <span class="customer-image-caption"><strong>{{ item.style }}</strong><small>{{ image_labels[item.state] }}</small></span>
+              </a>
+              <div class="customer-image-actions">
+                {% if ready %}
+                  <a href="{{ url_for('studio.image', job_id=item.id, download=1) }}"
+                     aria-label="دانلود تصویر با سبک {{ item.style }}">دانلود تصویر</a>
+                  <a href="{{ url_for('studio.job', job_id=item.id, _anchor='share-image') }}">
+                    {{ 'مدیریت اشتراک' if item.id in shared_images else 'اشتراک‌گذاری' }}
+                  </a>
+                {% else %}
+                  <a href="{{ url_for('studio.job', job_id=item.id) }}"
+                     aria-label="جزئیات درخواست تصویر با سبک {{ item.style }}">جزئیات درخواست</a>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if previous_image_page or next_image_page %}
+          <nav class="customer-image-pages" aria-label="صفحه‌بندی تصویرها">
+            {% if previous_image_page %}
+              <a class="account-link" href="{{ url_for('customers.index', images_page=previous_image_page if previous_image_page > 1 else None, _anchor='recent-images') }}">تصویرهای تازه‌تر</a>
+            {% endif %}
+            {% if next_image_page %}
+              <a class="account-link" href="{{ url_for('customers.index', images_page=next_image_page, _anchor='recent-images') }}">تصویرهای قدیمی‌تر {{ icon('arrow') }}</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="account-empty">
+          <span class="account-icon">{{ icon('picture') }}</span>
+          <div><strong>هنوز تصویری نساخته‌ای</strong><p>وضعیت درخواست‌ها و تصویرهایی که می‌سازی، اینجا نمایش داده می‌شوند.</p></div>
+          <a class="account-link" href="{{ url_for('website.start') }}">ساخت اولین تصویر {{ icon('arrow') }}</a>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="account-ideas" id="style-ideas" aria-labelledby="account-ideas-title">
+      <header class="account-section-heading">
+        <div><h2 id="account-ideas-title">ایده‌ها و ترندها</h2><p>یک ایده برای عکس بعدی‌ات انتخاب کن.</p></div>
+        <a class="account-link" href="{{ url_for('website.gallery', _anchor='before-after') }}">همهٔ ایده‌ها {{ icon('arrow') }}</a>
+      </header>
+      <div class="account-idea-grid">
+        {% for example in featured_styles %}
+          <a class="account-idea" href="{{ url_for('website.start', example=example.url_slug) }}">
+            <img src="{{ url_for('static', filename=example.result_image) }}"
+                 alt="{{ example.result_alt }}" width="640" height="800" loading="lazy" decoding="async">
+            <span class="account-idea-caption"><span><strong>{{ example.style }}</strong><small>{{ example.title }}</small></span>{{ icon('arrow') }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="account-settings" id="account-settings" aria-labelledby="account-settings-title">
+      <header class="account-section-heading"><h2 id="account-settings-title">تنظیمات حساب</h2></header>
+      {% if phone %}
+        <div class="account-setting"><span>{{ icon('phone') }} شمارهٔ تأییدشده</span><bdi>{{ phone }}</bdi></div>
+      {% elif account.chat_id %}
+        <form class="customer-form account-setting" action="{{ url_for('customers.request_sms') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="customer-phone">شماره موبایل</label>
+          <input id="customer-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="09…" required maxlength="24">
+          <button class="site-button site-button-outline" type="submit">تأیید شماره موبایل</button>
+        </form>
+      {% endif %}
+      {% if account.chat_id %}
+        <div class="account-setting"><span>{{ icon('telegram') }} حساب تلگرام</span><bdi>{{ '@' ~ user.username if user and user.username else 'متصل' }}</bdi></div>
+      {% elif can_telegram %}
+        <form class="account-setting" action="{{ url_for('customers.start_telegram') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <span>{{ icon('telegram') }} حساب تلگرام</span>
+          <button class="account-link" type="submit">اتصال به تلگرام {{ icon('arrow') }}</button>
+        </form>
+      {% endif %}
+      <div class="account-setting">
+        <span>{{ icon('user') }} حساب من</span>
+        <form action="{{ url_for('customers.sign_out') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="account-link" type="submit">خروج از حساب {{ icon('logout') }}</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="account-footer account-wrap">
+    <a href="{{ url_for('website.how_it_works') }}">راهنمای ساخت تصویر</a>
+    <a href="{{ url_for('website.faq') }}">پرسش‌های متداول</a>
+    <a href="{{ url_for('website.contact') }}">ارتباط با بومیا</a>
+  </footer>
+  {% include 'website/mobile_nav.html' %}
+</body>
+</html>

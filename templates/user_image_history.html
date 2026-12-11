@@ -1,0 +1,47 @@
+{% extends 'admin_base.html' %}
+{% block title %}تصاویر ساخته‌شده کاربر | Bomia{% endblock %}
+{% block heading %}تصاویر ساخته‌شده کاربر{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/safety.css', v='user-image-history-1') }}">
+{% endblock %}
+{% block workspace %}
+<section class="bot-banner">
+  <div>
+    <a class="text-link" href="{{ url_for('users') }}">بازگشت به کاربران ←</a>
+    {% if user.chat_id %}
+      <h2>{{ (user.first_name ~ ' ' ~ user.last_name).strip() or 'بدون نام' }}</h2>
+      <p>شناسه تلگرام <bdi>{{ user.chat_id }}</bdi>{% if user.username %} · <bdi>@{{ user.username }}</bdi>{% endif %}</p>
+    {% else %}
+      <h2>کاربر وب‌سایت</h2>
+      <p>{% if user.phone %}<bdi>{{ user.phone|fa_digits }}</bdi> · {% endif %}شناسه حساب <bdi>{{ user.id|fa_digits }}</bdi></p>
+    {% endif %}
+  </div>
+  <span class="soft-icon">{{ icon('picture') }}</span>
+</section>
+
+<section class="settings-panel user-directory" aria-labelledby="user-image-history-title">
+  <div class="section-heading"><h2 id="user-image-history-title">بایگانی تصاویر ساخته‌شده</h2></div>
+  {% if images %}
+    <div class="user-image-grid">
+      {% for item in images %}
+        {% set src = url_for(image_endpoint, source=item.source, job_id=item.id, **route_args) %}
+        <figure class="request-photo user-image-card">
+          <a href="{{ src }}" target="_blank" rel="noopener" aria-label="باز کردن نتیجهٔ سبک {{ item.style }}">
+            <img src="{{ src }}" alt="تصویر ساخته‌شده با سبک {{ item.style }}" loading="lazy" decoding="async">
+          </a>
+          <figcaption>{{ item.style }}</figcaption>
+          <p class="field-help">{{ 'تلگرام' if item.source == 'telegram' else 'وب‌سایت' }} · {{ item.created_at|local_date }}</p>
+        </figure>
+      {% endfor %}
+    </div>
+    {% if previous or next_page %}
+      <nav class="pagination" aria-label="صفحه‌بندی تصاویر">
+        {% if previous %}<a href="{{ url_for(request.endpoint, page=previous, **route_args) }}">صفحه قبل</a>{% endif %}
+        {% if next_page %}<a href="{{ url_for(request.endpoint, page=next_page, **route_args) }}">صفحه بعد</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <p class="empty-history">تصویر ساخته‌شده‌ای برای این کاربر در دسترس نیست.</p>
+  {% endif %}
+</section>
+{% endblock %}

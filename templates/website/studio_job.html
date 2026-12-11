@@ -1,0 +1,101 @@
+{% from 'components.html' import icon %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ label }} | بومیا</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon-warm.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/website.css') }}">
+  {% include 'website/account_header_assets.html' %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/studio-job.css', v='job-history-1') }}">
+  {% if pending or job.state == 'ready' %}
+    <script src="{{ url_for('static', filename='js/studio.js', v='image-viewer-1') }}" defer></script>
+  {% endif %}
+</head>
+<body class="account-page studio-job-page">
+  <a class="skip-link" href="#studio-job-main">رفتن به محتوای اصلی</a>
+  {% include 'website/account_header.html' %}
+  <main class="account-wrap" id="studio-job-main">
+    <div class="studio-job-top">
+      <div class="studio-job-live" data-studio-live="{{ url_for('studio.job', job_id=job.id, fragment='status') }}">
+        {% include 'website/studio_job_status.html' %}
+        <p class="sr-only" role="status" data-studio-announcement></p>
+      </div>
+
+      <aside class="studio-job-banner" aria-labelledby="job-feature-title"{% if job.state == 'ready' %} hidden{% endif %}>
+        <div class="studio-job-banner-copy">
+          <h2 id="job-feature-title">{{ featured.title }}</h2>
+          <p>{{ featured.caption }}</p>
+          <a href="{{ url_for('website.start', example=featured.url_slug) }}">امتحان این سبک {{ icon('arrow') }}</a>
+        </div>
+        <img src="{{ url_for('static', filename='images/comparisons/' ~ featured.slug ~ '-after.webp') }}"
+             alt="{{ featured.result_alt }}" width="640" height="800" decoding="async">
+      </aside>
+    </div>
+    {% if previous_results %}
+    <section class="studio-discovery-panel studio-job-history" aria-labelledby="studio-job-history-title">
+      <header class="account-section-heading">
+        <h2 id="studio-job-history-title">تصویرهای قبلی من</h2>
+        <a class="account-link" href="{{ url_for('customers.index', _anchor='recent-images') }}">همهٔ تصویرهای من {{ icon('arrow') }}</a>
+      </header>
+      <div class="studio-discovery-grid studio-job-history-grid">
+        {% for previous in previous_results %}
+          <a class="studio-discovery-card" href="{{ url_for('studio.job', job_id=previous.id) }}">
+            <img src="{{ url_for('studio.image', job_id=previous.id, thumbnail=1) }}" alt="" width="360" height="450"
+                 loading="lazy" decoding="async">
+            <span>{{ previous.style }} {{ icon('arrow') }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    <div class="studio-job-discovery">
+      <section class="studio-discovery-panel" aria-labelledby="studio-job-ideas-title">
+        <header class="account-section-heading">
+          <h2 id="studio-job-ideas-title">ایده‌ها و ترندها</h2>
+          <a class="account-link" href="{{ url_for('website.gallery', _anchor='before-after') }}">همهٔ ایده‌ها {{ icon('arrow') }}</a>
+        </header>
+        <div class="studio-discovery-grid">
+          {% for example in ideas %}
+            <a class="studio-discovery-card" href="{{ url_for('website.start', example=example.url_slug) }}">
+              <img src="{{ url_for('static', filename=example.result_image) }}"
+                   alt="" width="640" height="800" decoding="async" loading="lazy">
+              <span>{{ example.style }} {{ icon('arrow') }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="studio-discovery-panel" aria-labelledby="studio-job-community-title">
+        <header class="account-section-heading">
+          <h2 id="studio-job-community-title">از گالری اعضا</h2>
+          <a class="account-link" href="{{ url_for('community.index') }}">دیدن گالری {{ icon('arrow') }}</a>
+        </header>
+        {% if member_posts %}
+          <div class="studio-discovery-grid">
+            {% for post in member_posts %}
+              <a class="studio-discovery-card" href="{{ url_for('community.detail', post_id=post.id) }}">
+                <img src="{{ url_for('community.image', post_id=post.id) }}" alt="" width="1024" height="1280"
+                     decoding="async" loading="lazy">
+                <span>{{ post.style }} {{ icon('arrow') }}</span>
+                <small>{{ icon('heart') }} {{ post.likes|fa_digits }} پسند · {{ post.comments|fa_digits }} نظر</small>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="studio-discovery-empty">
+            <span class="account-icon">{{ icon('picture') }}</span>
+            <div>
+              <h3>گالری منتظر اولین تصویر است</h3>
+              <a class="account-link" href="{{ url_for('customers.index', _anchor='recent-images') }}">اشتراک از تصویرهای من {{ icon('arrow') }}</a>
+            </div>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+  {% include 'website/mobile_nav.html' %}
+</body>
+</html>

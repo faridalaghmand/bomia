@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}آزمایشگاه ایمنی تصویر | حجم درخواست{% endblock %}
+{% block body_class %}mini-page{% endblock %}
+{% block content %}
+<main class="mini-shell">
+  {{ brand() }}
+  <div class="mini-art">{{ icon('shield') }}</div>
+  <h1>درخواست در مرحله دریافت رد شد</h1>
+  <p>درخواست از محدودیت دریافت فرم عبور کرد و هیچ ماژولی اجرا نشد. تصویری تا ۵ مگابایت انتخاب کنید و دوباره آزمایش کنید.</p>
+  <p><code dir="ltr">request_limit · HTTP 413</code></p>
+  <a class="button button-primary" href="{{ url_for('safety.panel', _anchor='safety-lab') }}">بازگشت به آزمایشگاه {{ icon('arrow') }}</a>
+</main>
+{% endblock %}

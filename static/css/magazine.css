@@ -1,0 +1,155 @@
+.magazine {
+  --magazine-ink: #311c3d;
+  --magazine-muted: #685768;
+  --magazine-line: #e4d8e6;
+  --magazine-paper: #fffaf3;
+  padding-bottom: clamp(52px, 7vw, 104px);
+  color: var(--magazine-ink);
+  background: linear-gradient(164deg, #f0e8f3 0, #fffaf3 470px, #fffaf3 100%);
+}
+
+.magazine-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding-block: clamp(36px, 6vw, 82px) 28px;
+}
+
+.magazine-header h1 {
+  margin: 0 0 9px;
+  font-size: clamp(36px, 6vw, 76px);
+  line-height: 1.22;
+  letter-spacing: -.045em;
+}
+
+.magazine-header p { margin: 0; color: var(--magazine-muted); font-size: clamp(15px, 2vw, 19px); }
+.magazine-home { display: inline-block; margin-bottom: 10px; color: #704185; }
+
+.magazine-search {
+  display: flex;
+  align-items: center;
+  flex: 0 1 385px;
+  width: 100%;
+  padding: 5px;
+  background: #fffcf7;
+  border: 1px solid #d9c9db;
+  border-radius: 14px;
+}
+
+.magazine-search input {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 7px 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.magazine-search button {
+  border: 0;
+  border-radius: 9px;
+  background: #50275e;
+  color: white;
+  font: inherit;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+.magazine :is(a, button, input):focus-visible { outline: 2px solid #754489; outline-offset: 3px; }
+.magazine-navigation { border-block: 1px solid var(--magazine-line); background: #fffbf66b; }
+.magazine-topics { display: flex; flex-wrap: wrap; gap: 7px 10px; padding-block: 11px; }
+.magazine-topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 5px 14px; border-radius: 8px; font-size: 14px; font-weight: 650; }
+.magazine-topics a:hover { background: #eee3ef; }
+.magazine-topics a[aria-current] { color: #fffaf6; background: #50275e; }
+
+.magazine-spotlight { margin-block: 39px 50px; }
+.magazine-spotlight > h2, .magazine-library > header h2 { margin: 0; font-size: clamp(23px, 3vw, 32px); line-height: 1.55; }
+.magazine-spotlight-grid { display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr); align-items: stretch; gap: 18px; margin-top: 14px; }
+
+.magazine-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  background: #40244a;
+  color: #fffbf5;
+  border-radius: 19px;
+}
+
+.magazine-lead-image { display: block; position: relative; min-height: 280px; background: #332139; }
+.magazine-lead-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.magazine-lead-copy { align-self: center; padding: clamp(18px, 2.5vw, 34px); }
+.magazine-lead-copy h3 { margin: 6px 0 8px; font-size: clamp(23px, 2.45vw, 35px); line-height: 1.45; }
+.magazine-lead-copy > p { margin: 0; font-size: 14px; line-height: 1.85; color: #f2e2ee; }
+.magazine .magazine-meta { margin: 0; font-size: 12px; font-weight: 700; }
+.magazine-lead .magazine-meta { color: #f3cba9; }
+.magazine-read { display: inline-flex; align-items: center; gap: 14px; margin-top: 16px; color: #ffe0bb; font-weight: 700; }
+.magazine-lead :is(a, button):focus-visible { outline-color: #ffe0bb; }
+
+.magazine-picks { display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.magazine-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) 1fr;
+  align-items: center;
+  gap: 13px;
+  padding: 10px;
+  background: #fffcf8;
+  border: 1px solid var(--magazine-line);
+  border-radius: 15px;
+}
+
+.magazine-pick img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 9px; background: #f0e7ec; }
+.magazine-pick h3 { margin: 4px 0; font-size: clamp(16px, 1.65vw, 21px); line-height: 1.55; }
+.magazine-pick .magazine-meta { color: #744f7a; }
+.magazine-pick a:hover, .magazine-library .journal-card h3 a:hover { color: #74418a; }
+
+.magazine-library { margin-top: 39px; }
+.magazine-library > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--magazine-line); }
+.magazine-library > header p { margin: 0; color: var(--magazine-muted); font-size: 14px; overflow-wrap: anywhere; }
+.magazine-library .journal-card h3 { margin: 8px 0; font-size: clamp(17px, 2vw, 22px); line-height: 1.65; }
+
+.magazine .journal-pagination { align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+.journal-page-numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.journal-page-numbers li { display: flex; }
+.journal-pagination :is(a, [aria-current="page"]) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--magazine-line);
+  border-radius: 9px;
+  background: var(--magazine-paper);
+  color: var(--magazine-ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+.journal-pagination a:hover { background: #f0e4f2; }
+.journal-pagination [aria-current="page"] { background: #50275e; border-color: #50275e; color: #fff; }
+.journal-page-numbers .journal-page-gap { align-items: center; padding-inline: 3px; color: var(--magazine-muted); }
+
+.journal-article .article-cover-portrait img, .journal-prose .journal-section-figure img {
+  max-height: 640px;
+  object-fit: contain;
+}
+
+@media (max-width: 950px) {
+  .magazine-spotlight-grid { grid-template-columns: 1fr; }
+  .magazine-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .magazine-header { flex-direction: column; align-items: stretch; gap: 22px; }
+  .magazine-search { flex: auto; }
+  .magazine-topics { gap: 4px; }
+  .magazine-topics a { font-size: 13px; padding-inline: 9px; }
+  .magazine-spotlight { margin-block: 27px 34px; }
+  .magazine-lead { grid-template-columns: 1fr; }
+  .magazine-lead-image { min-height: 0; aspect-ratio: 16 / 10; }
+  .magazine-picks { grid-template-columns: 1fr; gap: 8px; }
+  .magazine-pick { grid-template-columns: 80px 1fr; }
+  .magazine-library .journal-grid { grid-template-columns: 1fr; }
+}

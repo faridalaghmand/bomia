@@ -1,0 +1,71 @@
+{% from 'components.html' import icon %}
+<section class="studio-job-status" data-studio-state="{{ job.state }}" aria-labelledby="studio-job-title">
+  {% if job.state == 'ready' %}
+    {% set image_url = url_for('studio.image', job_id=job.id) %}
+    {% set image_alt = 'تصویر ساخته‌شده با سبک ' ~ job.style %}
+    <div class="studio-ready-layout"{% if result_size and result_size[0] > result_size[1] %} data-result-frame="wide"{% endif %}>
+      <a class="studio-ready-preview" href="{{ image_url }}" data-studio-preview
+         aria-haspopup="dialog" aria-label="بزرگ‌نمایی {{ image_alt }}">
+        <img class="studio-ready-image" src="{{ image_url }}" alt="{{ image_alt }}"
+             {% if result_size %}width="{{ result_size[0] }}" height="{{ result_size[1] }}"{% endif %} decoding="async">
+        <span aria-hidden="true">{{ icon('search') }} بزرگ‌نمایی</span>
+      </a>
+      <div class="studio-ready-content">
+        <div class="studio-job-heading">
+          <span class="studio-job-symbol">{{ icon('check') }}</span>
+          <div><h1 id="studio-job-title" tabindex="-1">{{ label }}</h1><p>{{ job.style }}</p></div>
+        </div>
+        <p>این تصویر در <a class="account-link" href="{{ url_for('customers.index', _anchor='recent-images') }}">بخش تصویرهای من</a> ذخیره شد.</p>
+        <a class="site-button" href="{{ url_for('studio.image', job_id=job.id, download=1) }}">دانلود تصویر</a>
+        <section class="studio-share" id="share-image" aria-labelledby="share-image-title">
+          <h2 id="share-image-title">اشتراک‌گذاری در گالری اعضا</h2>
+          {% for message in get_flashed_messages(category_filter=['sharing']) %}<p role="status">{{ message }}</p>{% endfor %}
+          {% if shared %}
+            <p>اعضای واردشده می‌توانند تصویر را ببینند، بپسندند و نظر بدهند.</p>
+          {% else %}
+            <p>تصویر فعلاً خصوصی است. با انتشار، اعضای واردشده می‌توانند نتیجه را ببینند، بپسندند و نظر بدهند.</p>
+          {% endif %}
+          <div class="studio-job-actions">
+            <form action="{{ url_for('community.share', job_id=job.id) }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="site-button site-button-outline" name="action" value="{{ 'unshare' if shared else 'share' }}" type="submit">
+                {{ 'برداشتن از گالری اعضا' if shared else 'انتشار در گالری اعضا' }}
+              </button>
+            </form>
+            {% if shared %}<a class="account-link" href="{{ url_for('community.detail', post_id=shared) }}">دیدن پست و نظرها</a>{% endif %}
+          </div>
+        </section>
+        <a class="account-link" href="{{ url_for('website.start') }}">ساخت تصویر تازه {{ icon('arrow') }}</a>
+      </div>
+    </div>
+    <dialog class="studio-image-dialog" data-studio-image-dialog aria-label="نمایش کامل تصویر">
+      <form method="dialog">
+        <button type="submit" autofocus><span aria-hidden="true">×</span> بستن</button>
+      </form>
+      <img src="{{ image_url }}" alt="{{ image_alt }}" loading="lazy" decoding="async">
+    </dialog>
+  {% else %}
+    <div class="studio-job-heading">
+      <span class="studio-job-symbol">{{ icon('spark' if pending else 'picture') }}</span>
+      <div><h1 id="studio-job-title" tabindex="-1">{{ label }}</h1><p>{{ job.style }}</p></div>
+    </div>
+    {% if pending %}
+      <ol class="studio-job-steps" aria-label="مراحل ساخت تصویر">
+        {% for state, step in (('queued', 'در صف ساخت'), ('generating', 'ساخت تصویر'), ('ready', 'آمادهٔ دانلود')) %}
+          <li{% if state == job.state %} aria-current="step"{% elif job.state == 'generating' and state == 'queued' %} class="complete"{% endif %}>{{ step }}</li>
+        {% endfor %}
+      </ol>
+      <p class="studio-job-message">وقتی تصویر آماده شود، همین‌جا و در «تصویرهای من» نمایش داده می‌شود.</p>
+      <div class="studio-job-actions">
+        <a class="site-button site-button-outline" href="{{ url_for('customers.index', _anchor='recent-images') }}">تصویرهای من</a>
+        <a class="account-link" href="{{ url_for('studio.job', job_id=job.id) }}" data-studio-check>بررسی وضعیت</a>
+      </div>
+    {% else %}
+      <p class="studio-job-message" role="status">{{ job.error }} اعتباری کم نشد.</p>
+      <div class="studio-job-actions">
+        <a class="site-button" href="{{ url_for('website.start') }}">تلاش دوباره</a>
+        <a class="account-link" href="{{ url_for('customers.index', _anchor='recent-images') }}">تصویرهای من</a>
+      </div>
+    {% endif %}
+  {% endif %}
+</section>

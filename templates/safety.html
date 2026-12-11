@@ -1,0 +1,118 @@
+{% extends 'admin_base.html' %}
+{% block title %}ایمنی تصویر | Bomia{% endblock %}
+{% block heading %}خط بررسی ورودی تصویر{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static',filename='css/safety.css',v='3') }}"><script src="{{ url_for('static',filename='js/safety.js',v='3') }}" defer></script>{% endblock %}
+{% block workspace %}
+<section class="bot-banner safety-banner"><div><h2>بررسی‌های پیش از تولید</h2><p>ماژول‌ها را انتخاب کنید و نتیجه هر مرحله را در آزمایشگاه ببینید.</p></div><span class="soft-icon">{{ icon('shield') }}</span></section>
+{% for category,message in get_flashed_messages(with_categories=true) %}<p class="notice notice-{{ category }}" role="status">{{ message }}</p>{% endfor %}
+{% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" enctype="multipart/form-data" action="{{ url_for('safety.panel') }}" class="safety-form" data-safety-form>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="profile" value="{{ settings.profile }}"><input type="hidden" name="revision" value="{{ settings.revision }}">
+<div class="safety-grid">
+<section class="settings-panel safety-selection"><div class="panel-heading"><span class="soft-icon">{{ icon('grid') }}</span><div><h2>ماژول‌های خط بررسی</h2><p>ویژه {{ active_bot_label }} · نسخه تنظیمات {{ settings.revision|fa_digits }}</p></div></div>
+<div class="safety-flow" aria-label="ترتیب اجرای ماژول‌ها">
+  {% for module in modules %}
+  <span data-flow="{{ module.id }}" {% if module.id not in selected %}class="is-disabled"{% endif %}>{{ module.number }} · {{ module.short }}</span>
+  {% endfor %}
+</div>
+<div class="safety-modules">{% for module in modules %}<label class="safety-module{% if module.id not in selected %} is-disabled{% endif %}" data-module-card="{{ module.id }}"><input type="checkbox" name="modules" value="{{ module.id }}" {% if module.id in selected %}checked{% endif %}><span class="safety-module-number">{{ module.number }}</span><span class="safety-module-copy"><strong>{{ module.title }}</strong><small>{{ module.description }}</small><span class="safety-module-state" data-module-state>{{ 'در مسیر بررسی' if module.id in selected else 'خارج از مسیر' }}</span></span></label>{% endfor %}</div>
+<p class="field-help safety-selection-note" data-selection-note>برای اعمال انتخاب‌ها، تنظیمات را ذخیره کنید. آزمایش با انتخاب‌های فعلی همین فرم انجام می‌شود.</p>
+{% if active_bot_profile == 'local' or config.WEBSITE_IMAGE_GENERATION %}<p class="field-help">ربات عکس ورودی و نتیجه را خودکار بررسی می‌کند. اعتبارسنجی فایل و اجرای جداگانهٔ ساخت تصویر همیشه فعال‌اند. اسکن برهنگی با انتخاب این ماژول انجام می‌شود. گزینه‌های بازبینی انسانی برای آزمایشگاه و درخواست‌های قبلی هستند.</p>{% endif %}
+<button class="button button-primary" name="action" value="save" type="submit" formnovalidate>{{ icon('check') }} ذخیره انتخاب ماژول‌ها</button>
+</section>
+<section class="settings-panel safety-test" id="safety-lab">
+<div class="panel-heading"><span class="soft-icon">{{ icon('play') }}</span><div><h2>آزمایشگاه ایمنی تصویر</h2></div></div>
+<label for="safety-image">تصویر آزمایشی</label>
+<input id="safety-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+<small class="field-help">JPG، PNG یا WebP · تا ۵ مگابایت · تا ۱۲ میلیون پیکسل</small>
+<fieldset class="safety-review-fields" data-review-fields>
+  <legend>بازبینی مدیر برای همین تصویر</legend>
+  <p class="field-help">برای مواردی که هنوز بررسی نکرده‌اید، گزینه «هنوز بررسی نشده» را انتخاب کنید.</p>
+  {% for module in modules if module.id in reviews %}
+  <div data-review-field="{{ module.id }}" {% if module.id not in selected %}hidden{% endif %}>
+    <label for="review-{{ module.id }}">{{ module.title }}</label>
+    <select id="review-{{ module.id }}" name="review_{{ module.id }}" {% if module.id not in selected %}disabled{% endif %}>
+      <option value="">هنوز بررسی نشده</option>
+      {% for code, description in reviews[module.id] %}
+      <option value="{{ code }}">{{ description }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endfor %}
+</fieldset>
+<div class="safety-test-actions">
+  <button class="button button-outline" name="action" value="test" type="submit">{{ icon('play') }} آزمایش تصویر</button>
+  <small>تصویر آزمایشی ذخیره نمی‌شود.</small>
+</div>
+</section></div>
+</form>
+{% if result %}<section class="settings-panel safety-results" id="safety-result" data-safety-result tabindex="-1" aria-labelledby="safety-result-title">
+<div class="safety-result-heading">
+  <h2 id="safety-result-title">{{ labels[result.status] }}</h2>
+  <span class="safety-status safety-status-{{ result.status|lower }}" dir="ltr">{{ result.status }}</span>
+</div>
+{% if stopped %}
+  <div class="safety-stop{% if result.status == 'REVIEW' %} safety-stop-review{% endif %}" data-stopped-module="{{ stopped.module }}">
+    <strong>{{ module_titles.get(stopped.module, 'خط بررسی') }}{% if stopped.details.stopped_check %} ← {{ check_titles[stopped.details.stopped_check] }}{% endif %}</strong>
+    <p>{{ stopped.message }}</p>
+    <code dir="ltr">{{ stopped.code }}</code>
+  </div>
+{% endif %}
+<ol class="safety-layer-results" aria-label="نتیجه هر ماژول">
+  {% for layer in result.layers %}
+  <li data-layer="{{ layer.module }}" data-status="{{ layer.status }}">
+    <div>
+      <strong>{{ module_titles.get(layer.module, 'خط بررسی') }}</strong>
+      <span class="safety-status safety-status-{{ layer.status|lower }}">{{ step_labels[layer.status] }}</span>
+    </div>
+    <p>{{ layer.message }}</p>
+    <small><code dir="ltr">{{ layer.code }}</code> · {{ layer.elapsed_ms|fa_digits }} میلی‌ثانیه</small>
+    {% if layer.module == 'upload_security' and (layer.status == 'ALLOW' or layer.details.stopped_check) %}
+    <ul class="safety-checks" aria-label="جزئیات امنیت بارگذاری">
+      {% for check_id, title in upload_checks %}
+        {% if check_id == layer.details.stopped_check %}
+          {% set status = layer.status %}
+        {% elif layer.status == 'ALLOW' or check_id in layer.details.get('completed_checks', []) %}
+          {% set status = 'ALLOW' %}
+        {% else %}
+          {% set status = 'SKIP' %}
+        {% endif %}
+        <li data-check="{{ check_id }}" data-status="{{ status }}">
+          <span>{{ title }}</span>
+          <span class="safety-status safety-status-{{ status|lower }}">{{ step_labels[status] }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% if preview_image %}<div class="safety-cleaned"><img src="data:image/webp;base64,{{ preview_image }}" alt="نسخه بازسازی‌شده تصویر آزمایش" width="{{ result.image_info.width }}" height="{{ result.image_info.height }}"><div><h3>نسخه پاک‌سازی‌شده</h3><p>{{ result.image_info.width|fa_digits }} × {{ result.image_info.height|fa_digits }} پیکسل · WebP</p><p>اطلاعات منبع و موقعیت مکانی حذف شده‌اند. این پیش‌نمایش فقط در پاسخ همین آزمایش قرار دارد.</p></div></div>{% endif %}
+</section>{% endif %}
+<section class="settings-panel safety-history"><div class="panel-heading"><span class="soft-icon">{{ icon('eye') }}</span><div><h2>آخرین آزمایش‌ها</h2><p>فقط وضعیت و کد نتیجه نگه‌داری می‌شود، حداکثر ۲۰۰ آزمایش در هر محیط.</p></div></div>
+<div class="safety-counts">{% for status in ['ALLOW','BLOCK','REVIEW','ERROR','SKIP'] %}<div><span>{{ labels[status] }}</span><strong>{{ counts.get(status,0)|fa_digits }}</strong></div>{% endfor %}</div>
+{% if history %}
+<div class="safety-history-table">
+  <table>
+    <thead><tr><th scope="col">زمان به وقت تهران</th><th scope="col">نتیجه</th><th scope="col">محل توقف</th><th scope="col">شناسه آزمایش</th></tr></thead>
+    <tbody>
+    {% for row in history %}
+      <tr>
+        <td>{{ row.created_at|safety_time }}</td>
+        <td><span class="safety-status safety-status-{{ row.status|lower }}">{{ labels[row.status] }}</span></td>
+        <td>
+          {% if row.stopped %}
+            {{ module_titles.get(row.stopped.module, 'خط بررسی') }}
+            {% if row.stopped.details.stopped_check %} · {{ check_titles.get(row.stopped.details.stopped_check, '') }}{% endif %}
+            <code dir="ltr">{{ row.stopped.code }}</code>
+          {% else %}—{% endif %}
+        </td>
+        <td>{{ row.id|fa_digits }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}<p class="safety-empty">هنوز آزمایشی در این محیط ثبت نشده است.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% from 'components.html' import icon %}
+{% macro wordmark(light=false) -%}
+<a class="wordmark {{ 'wordmark-light' if light }}" href="{{ url_for('index') }}" aria-label="بومیا، صفحه اصلی"><span>بومیا<span class="brand-dot">.</span></span><small dir="ltr">BOMIA / AI IMAGE STUDIO</small></a>
+{%- endmacro %}
+{% macro art_card(item, eager=false, compact=false, hidden=false) -%}
+<article class="art-card {{ 'art-card-compact' if compact }}" data-art-card data-occasion="{{ item.slug }}" data-group="{{ item.group }}" data-search="{{ item.title }} {{ item.short }} {{ item.description }} {{ item.styles|join(' ') }}"{% if hidden %} hidden{% endif %}>
+  <a class="art-card-image {{ 'art-card-poster' if item.kind == 'poster' }}" href="{{ url_for('website.occasion',slug=item.url_slug) }}" aria-label="دیدن {{ item.short }}">{% if item.kind == 'poster' %}{{ poster_art(item) }}{% else %}<img src="{{ url_for('static',filename='images/website/' ~ item.image) }}" alt="نمونه تصویر هوش مصنوعی؛ {{ item.short }}" width="768" height="768" loading="{{ 'eager' if eager else 'lazy' }}"><span class="image-tag">{{ item.tag }}</span>{% endif %}<span class="image-arrow">{{ icon('arrow') }}</span></a>
+  {% if not compact %}<div class="art-card-meta"><span>{{ item.short }}</span><small dir="ltr">{{ item.english }}</small></div>{% endif %}
+  <h3><a href="{{ url_for('website.occasion',slug=item.url_slug) }}">{{ item.title }}</a></h3>
+  {% if not compact %}<a class="card-link" href="{{ url_for('website.occasion',slug=item.url_slug) }}">این حال‌وهوا رو ببین {{ icon('arrow') }}</a>{% endif %}
+</article>
+{%- endmacro %}
+{% macro poster_art(item) -%}
+<div class="poster-art poster-art-{{ item.poster_style }}">
+{% if item.poster_style == 'graphic' %}<div class="poster-geometry" aria-hidden="true"><span class="geometry-disc"></span><span class="geometry-pill"></span><span class="geometry-ribbon"></span><span class="geometry-dot"></span></div>{% else %}<img src="{{ url_for('static',filename='images/website/' ~ item.image) }}" alt="پس‌زمینه نمونه {{ item.short }}" loading="lazy">{% endif %}
+<span class="poster-type">{{ item.tag }}</span><div class="poster-writing"><span class="poster-kicker" dir="ltr">BOMIA / DESIGN CONCEPT</span><h3>{{ item.title }}</h3><p>{{ item.styles|join(' · ') }}</p><span class="poster-action">جزئیات این ایده {{ icon('arrow') }}</span></div>
+</div>
+{%- endmacro %}
+{% macro poster_card(item) -%}
+<a class="poster-card poster-card-{{ item.poster_style }}" href="{{ url_for('website.occasion',slug=item.url_slug) }}" aria-label="{{ item.short }}؛ {{ item.title }}">{{ poster_art(item) }}</a>
+{%- endmacro %}
+{% macro start_link(label='شروع با بومیا', secondary=false) -%}
+<a class="site-button {{ 'site-button-outline' if secondary }}" href="{{ url_for('website.start') }}">{{ label }} {{ icon('arrow') }}</a>
+{%- endmacro %}
+{% macro faq_list(items) -%}
+<div class="faq-list">{% for question,answer in items %}<details class="faq-item"><summary><span>{{ question }}</span><span class="faq-toggle" aria-hidden="true">+</span></summary><div class="faq-answer"><p>{{ answer }}</p></div></details>{% endfor %}</div>
+{%- endmacro %}

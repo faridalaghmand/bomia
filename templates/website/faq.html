@@ -1,0 +1,8 @@
+{% extends 'website/base.html' %}
+{% from 'website/components.html' import faq_list with context %}
+{% block title %}پرسش‌های متداول | بومیا{% endblock %}
+{% block description %}پاسخ پرسش‌های رایج بومیا دربارهٔ ورود، انتخاب عکس ورودی، اعتبار ساخت تصویر، نمونه‌های قبل و بعد و نحوهٔ استفاده از عکس‌های شما.{% endblock %}
+{% block content %}
+<header class="page-intro site-container"><span class="eyebrow" dir="ltr">GOOD QUESTIONS. CLEAR ANSWERS.</span><h1>قبل از اولین قاب،<br><em>بپرس.</em></h1><p>چند پاسخ کوتاه برای اینکه با خیال روشن‌تری شروع کنی.</p></header>
+<section class="site-container faq-page" data-faq-search><div class="faq-sidebar"><span class="eyebrow">دنبال چه پاسخی هستی؟</span><label for="faq-search">جست‌وجو در پرسش‌ها</label><input id="faq-search" type="search" placeholder="مثلاً هزینه یا شروع…"><p>اگر تازه با بومیا آشنا شده‌ای، راهنمای شروع هم کمکت می‌کند.</p><a class="text-link" href="{{ url_for('website.how_it_works') }}">چطور شروع کنم؟ {{ icon('arrow') }}</a></div><div>{{ faq_list(faqs) }}<p class="faq-empty" data-faq-empty role="status" hidden>پرسشی با این واژه پیدا نشد. واژه دیگری را امتحان کن.</p></div></section>
+{% endblock %}

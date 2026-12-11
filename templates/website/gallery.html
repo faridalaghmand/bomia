@@ -1,0 +1,29 @@
+{% extends 'website/base.html' %}
+{% from 'website/components.html' import art_card with context %}
+{% from 'website/comparisons.html' import comparisons_panel with context %}
+{% block title %}{{ comparison_title if collection_landing else ('نمونه‌های قبل و بعد ' ~ comparison_title if comparison_title else 'نمونه عکس با هوش مصنوعی، گالری قبل و بعد') }} | بومیا{% endblock %}
+{% block description %}{{ comparison_description or '۶۰ نمونه عکس قبل و بعد ساخته‌شده در بومیا، از پرترهٔ آتلیه‌ای و عکس تولد تا عکاسی محصول، تصویرسازی، قاب سینمایی و ترمیم عکس قدیمی.' }}{% endblock %}
+{% block extra_head %}{% include 'website/comparison_assets.html' %}{% endblock %}
+{% block content %}
+{{ comparisons_panel(comparisons, comparison_filters, comparison_group, comparison_title, comparison_description, collection_landing) }}
+<section class="site-container gallery-section" id="style-ideas" aria-labelledby="style-ideas-title" data-gallery data-initial-group="{{ selected_group }}">
+  <h2 id="style-ideas-title">ایده‌ها و سبک‌ها</h2>
+  <div class="gallery-tools">
+    <form action="{{ url_for('website.gallery',category=comparison_group,_anchor='style-ideas') }}" method="get" class="filter-tabs" aria-label="فیلتر ایده‌ها">
+      {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+      {% for group,label in [('all','همه ایده‌ها'),('مناسبت‌ها','مناسبت‌ها'),('آدم‌ها','آدم‌ها و خاطره‌ها'),('محصول','برای کسب‌وکار'),('نوستالژی','نوستالژی'),('پوستر','پوستر و طراحی')] %}
+      <button type="submit" name="group" value="{{ group }}" data-filter="{{ group }}" aria-pressed="{{ 'true' if group == selected_group else 'false' }}" {% if group == selected_group %}class="selected"{% endif %}>{{ label }}</button>
+      {% endfor %}
+    </form>
+    <form action="{{ url_for('website.gallery',category=comparison_group,_anchor='style-ideas') }}" method="get" class="gallery-search">
+      <input type="hidden" name="group" value="{{ selected_group }}">
+      <label class="sr-only" for="gallery-search">جست‌وجوی ایده‌ها</label>
+      <input id="gallery-search" name="q" type="search" value="{{ query }}" placeholder="چه قابی توی ذهنته؟" autocomplete="off">
+      <button type="submit" aria-label="جست‌وجو">{{ icon('search') }}</button>
+    </form>
+  </div>
+  <div class="gallery-results-info"><span data-results-count aria-live="polite">{{ visible_ideas|length|fa_digits }} ایده برای الهام گرفتن</span><small>همه تصویرها، نمونه‌های نمایشی هوش مصنوعی‌اند.</small></div>
+  <div class="art-grid art-grid-three">{% for item in occasions %}{{ art_card(item,loop.index <= 3,hidden=item.slug not in visible_ideas) }}{% endfor %}</div>
+  <div class="empty-gallery" data-empty-gallery{% if visible_ideas %} hidden{% endif %}><h2>ایده‌ای با این جست‌وجو پیدا نشد</h2><p>واژهٔ دیگری را جست‌وجو کن یا همهٔ ایده‌ها را ببین.</p><a href="{{ url_for('website.gallery',category=comparison_group,_anchor='style-ideas') }}" class="site-button site-button-outline" data-reset-gallery>دیدن همه ایده‌ها {{ icon('arrow') }}</a></div>
+</section>
+{% endblock %}

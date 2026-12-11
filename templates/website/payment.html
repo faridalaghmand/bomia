@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ title }} | بومیا</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon-warm.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/website.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+  {% if connect or gateway_token or auto_handoff or auto_return_to_bot or auto_refresh_payment %}<script src="{{ url_for('static', filename='js/payment.js', v=3) }}" defer></script>{% endif %}
+</head>
+<body class="payment-page">
+  <main class="payment-panel" aria-labelledby="payment-title"{% if auto_refresh_payment %} data-payment-refresh{% endif %}>
+    <a class="payment-brand" href="{{ url_for('index') }}">بومیا</a>
+    <h1 id="payment-title">{{ title }}</h1>
+    {% if message %}<p>{{ message }}</p>{% endif %}
+    {% if connect %}
+      <p>{% if connect_action %}این پیوند برای خرید اعتبار همان حساب تلگرام است. نیازی به ورود پیامکی نیست.{% else %}با تأیید این پیوند، خریدهای این مرورگر به حساب تلگرامی وصل می‌شود که پیوند را دریافت کرده است.{% endif %}</p>
+      <form action="{{ connect_action or url_for('payments.redeem') }}" method="post" data-connect-form hidden>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="link">
+        <button class="site-button" type="submit">تأیید اتصال حساب</button>
+      </form>
+      <p data-missing-link>برای اتصال، پیوند یک‌بارمصرفی را که ربات فرستاده باز کنید.</p>
+    {% endif %}
+    {% if packages %}
+      {% if account %}<p>حساب دریافت اعتبار <bdi>{{ account }}</bdi></p>{% endif %}
+      <p>اعتبار پس از تأیید پرداخت به حساب بومیا اضافه می‌شود.</p>
+      <form class="payment-packages" action="{{ package_checkout or url_for('payments.checkout') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="order" value="{{ order_id }}">
+        {% for package in packages %}
+          <button class="payment-package" type="submit" name="package" value="{{ package.id }}">
+            <span><strong>{{ package.name }}</strong><small>{{ digits(package.credits) }} اعتبار</small></span>
+            <span>{% if amount_in_tomans %}{{ digits('{:,}'.format(package.amount_rials // 10)|replace(',', '٬')) }} تومان{% else %}{{ digits('{:,}'.format(package.amount_rials)) }} ریال{% endif %}</span>
+          </button>
+        {% endfor %}
+      </form>
+    {% endif %}
+    {% if gateway_token %}
+      <p>اطلاعات کارت را در صفحه پرداخت سپ وارد کنید.</p>
+      <form action="{{ gateway_url }}" method="post" data-gateway-form>
+        <input type="hidden" name="Token" value="{{ gateway_token }}">
+        <button class="site-button" type="submit">رفتن به درگاه سپ</button>
+      </form>
+    {% endif %}
+    {% if receipt %}<p class="payment-receipt">کد سفارش <bdi>{{ receipt }}</bdi></p>{% endif %}
+    {% if payment_reference %}<p class="payment-receipt">شمارهٔ پیگیری زرین‌پال <bdi>{{ digits(payment_reference) }}</bdi></p>{% endif %}
+    <div class="payment-actions">
+      {% if studio_link %}<a class="site-button" href="{{ url_for('website.start') }}">بازگشت به ساخت تصویر</a>{% endif %}
+      {% if bot_link %}<a class="site-button{% if connect %} site-button-outline{% endif %}" href="{{ bot_link }}" rel="noreferrer"{% if auto_return_to_bot %} data-telegram-return{% endif %}>{{ 'بازگشت به ربات بومیا' if open_bot else 'اتصال از طریق تلگرام' }}</a>{% endif %}
+      {% if retry_payment %}<a class="site-button site-button-outline" href="{{ retry_payment }}">انتخاب دوباره بسته</a>{% endif %}
+      {% if checkout_link %}<a class="site-button" href="{{ url_for('payments.credits') }}">بازگشت به خرید اعتبار</a>{% endif %}
+      {% if refresh_link %}<a class="site-button site-button-outline" href="{{ refresh_link }}">بررسی دوباره وضعیت</a>{% endif %}
+      {% if support_link %}<a href="{{ url_for('website.contact') }}">ارتباط با پشتیبانی</a>{% endif %}
+      {% if continue_payment %}<a class="site-button" href="{{ continue_payment }}" referrerpolicy="strict-origin"{% if auto_handoff %} data-gateway-link{% endif %}>ادامه در زرین‌پال</a>{% endif %}
+      {% if account_link %}<a class="site-button" href="{{ url_for('customers.index') }}#add-credits">بازگشت به حساب بومیا</a>{% endif %}
+      {% if sign_in_link %}<a class="site-button" href="{{ url_for('customers.sign_in') }}">ورود به حساب بومیا</a>{% endif %}
+    </div>
+  </main>
+</body>
+</html>

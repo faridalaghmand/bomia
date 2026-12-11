@@ -1,0 +1,71 @@
+{% extends 'admin_base.html' %}
+{% block title %}آزمایش پرامپت | Bomia{% endblock %}
+{% block heading %}آزمایش پرامپت{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/safety.css', v=4) }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/prompt_test.css', v=1) }}">
+<script src="{{ url_for('static', filename='js/prompt_test.js', v='display-copy-1') }}" defer></script>
+{% endblock %}
+{% block workspace %}
+{% set statuses = {'queued': 'آزمایش در صف ساخت است…', 'generating': 'در حال ساخت تصویر…', 'ready': 'نتیجه آماده است.', 'failed': 'آزمایش کامل نشد.'} %}
+{% set busy = test and test.state in ('queued', 'generating') %}
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<p class="notice notice-{{ category }}" role="status">{{ message }}</p>
+{% endfor %}
+{% if error %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endif %}
+{% if not available %}<p class="notice notice-error" role="status">سرویس ساخت پیش‌نمایش در دسترس نیست. وضعیت راه‌اندازی و ورود سرویس را بررسی کنید.</p>{% endif %}
+<div class="prompt-test-layout" data-prompt-test data-view="{{ view|tojson|forceescape }}"
+     data-styles="{{ styles|tojson|forceescape }}" data-available="{{ 'yes' if available else 'no' }}">
+  <section class="settings-panel">
+    <div class="section-heading"><h2>عکس و پرامپت</h2></div>
+    <form method="post" enctype="multipart/form-data" class="compose-form prompt-test-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="source_id" value="{{ test.id if test else '' }}">
+      <input type="hidden" name="previous_prompt" value="{{ draft.previous_prompt }}">
+      <label for="prompt-test-style">سبک</label>
+      <select id="prompt-test-style" name="category_id">
+        <option value="">پرامپت آزاد</option>
+        {% for id, style in styles.items() %}
+        <option value="{{ id }}" {% if draft.category_id == id %}selected{% endif %}>{{ style.label }}</option>
+        {% endfor %}
+      </select>
+      <label for="prompt-test-text">پرامپت ساخت تصویر</label>
+      <textarea id="prompt-test-text" name="prompt" dir="auto" rows="9" required
+                placeholder="مثلاً: همین سوژه را با نور طبیعی پنجره در یک قاب آتلیه‌ای نشان بده.">{{ draft.prompt }}</textarea>
+      <button type="button" class="text-link prompt-test-reload" data-load-saved {% if not draft.category_id %}hidden{% endif %}>بارگذاری پرامپت ذخیره‌شده</button>
+      <label for="prompt-test-image">{{ 'جایگزینی عکس آزمایش (اختیاری)' if test else 'عکس آزمایش' }}</label>
+      <input id="prompt-test-image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+      <small class="field-help">JPG، PNG یا WebP تا ۵ مگابایت. برای اجرای دوباره می‌توانید از همان عکس استفاده کنید.</small>
+      <div class="prompt-test-actions">
+        <button type="submit" name="action" value="generate" class="button button-primary" data-generate
+                {% if busy or not available %}disabled{% endif %}>{{ icon('picture') }} ساخت پیش‌نمایش</button>
+        <button type="submit" name="action" value="save" class="button button-outline" data-save-prompt
+                {% if not draft.category_id %}hidden{% endif %}>{{ icon('check') }} ذخیره برای این سبک</button>
+      </div>
+      <small class="field-help">ساخت پیش‌نمایش، پرامپت ذخیره‌شدهٔ ربات را تغییر نمی‌دهد.</small>
+    </form>
+  </section>
+  <section class="settings-panel prompt-test-results" aria-labelledby="prompt-preview-heading">
+    <div class="section-heading"><h2 id="prompt-preview-heading">پیش‌نمایش آزمایش</h2></div>
+    <p class="prompt-test-status" role="status" data-test-status>{{ (test.error or statuses[test.state]) if test else 'عکس و پرامپت را برای شروع انتخاب کنید.' }}</p>
+    <div class="request-photo-grid">
+      <figure class="request-photo">
+        <figcaption>عکس آزمایش</figcaption>
+        <a data-test-input href="{{ view.input_url if view else '' }}" target="_blank" rel="noopener" {% if not view %}hidden{% endif %}>
+          <img {% if view %}src="{{ view.input_url }}"{% endif %} alt="عکس آزمایش">
+        </a>
+        <p class="request-photo-empty" data-input-empty {% if view %}hidden{% endif %}>عکس انتخاب کنید</p>
+      </figure>
+      <figure class="request-photo">
+        <figcaption>تصویر ساخته‌شده</figcaption>
+        <a data-test-output href="{{ view.output_url if view and view.output_url else '' }}" target="_blank" rel="noopener"
+           {% if not view or not view.output_url %}hidden{% endif %}>
+          <img {% if view and view.output_url %}src="{{ view.output_url }}"{% endif %} alt="نتیجه آزمایش پرامپت">
+        </a>
+        <p class="request-photo-empty" data-output-empty {% if view and view.output_url %}hidden{% endif %}>نتیجه پس از ساخت اینجا نمایش داده می‌شود</p>
+      </figure>
+    </div>
+    {% if test %}<details class="prompt-test-used"><summary>پرامپت این آزمایش</summary><p dir="auto">{{ test.prompt }}</p></details>{% endif %}
+  </section>
+</div>
+{% endblock %}

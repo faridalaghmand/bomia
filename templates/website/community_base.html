@@ -1,0 +1,22 @@
+{% from 'components.html' import icon %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{% block title %}گالری اعضا{% endblock %} | بومیا</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon-warm.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/website.css') }}">
+  {% include 'website/account_header_assets.html' %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/community.css') }}">
+</head>
+<body class="account-page">
+  <a class="skip-link" href="#community-main">رفتن به محتوای اصلی</a>
+  {% include 'website/account_header.html' %}
+  <main class="account-wrap community-main" id="community-main">
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'website/mobile_nav.html' %}
+</body>
+</html>

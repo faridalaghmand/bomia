@@ -1,0 +1,62 @@
+{% extends 'admin_base.html' %}
+{% block title %}تنظیمات ربات | Bomia{% endblock %}
+{% block heading %}تنظیمات ربات{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static',filename='css/bot_profiles.css',v=1) }}">{% endblock %}
+{% block workspace %}
+<section class="bot-banner"><div><div class="eyebrow">اتصال به تلگرام</div><h2>فرمان ربات، دست شماست.</h2><p>نام و توکن ربات را تنظیم کنید؛ هر وقت خواستید، آن را روشن یا متوقف کنید.</p></div><span class="soft-icon">{{ icon('telegram') }}</span></section>
+{% for category, message in get_flashed_messages(with_categories=true) %}<div class="notice notice-{{ category }}" role="status">{{ icon('check' if category == 'success' else 'shield') }}<span>{{ message }}</span></div>{% endfor %}
+<section class="bot-profiles" aria-label="پروفایل‌های ربات">
+  <a class="bot-profile-card selected" href="#current-bot" aria-current="true"><span class="soft-icon">{{ icon('play') }}</span><div><strong>ربات {{ active_bot_label }}</strong><small>محیط فعلی · اجرا و مدیریت کاربران در این نسخه</small></div></a>
+  <a class="bot-profile-card" href="#other-bot"><span class="soft-icon">{{ icon('telegram') }}</span><div><strong>ربات {{ inactive_label }}</strong><small>{{ '@' ~ inactive_bot.username if inactive_bot.username else 'توکن جداگانه قابل تنظیم است' }}</small></div></a>
+</section>
+<p class="profile-help">دو ربات متفاوت در BotFather بسازید. توکن آزمایش را در پنل کامپیوتر و توکن وب‌سایت را در پنل bomia.ir وارد کنید. تنظیمات این دو نصب خودکار همگام نمی‌شوند.</p>
+<h2 class="profile-heading" id="current-bot">ربات {{ active_bot_label }} <span>قابل اجرا در این محیط</span></h2>
+<div class="bot-settings-grid" data-bot-status="{{ url_for('bot_status') }}">
+  <section class="settings-panel" aria-labelledby="settings-title">
+    <div class="panel-heading"><span class="soft-icon">{{ icon('lock') }}</span><div><h2 id="settings-title">مشخصات ربات</h2><p>توکن را از BotFather دریافت کنید.</p></div><span class="panel-counter">01</span></div>
+    <div class="running-note" data-running-note {% if not bot.active %}hidden{% endif %}>برای تغییر نام یا توکن، ابتدا ربات را متوقف کنید.</div>
+    <form method="post" action="{{ url_for('save_bot_settings') }}" class="bot-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="profile" value="{{ active_bot_profile }}">
+      <fieldset data-settings-fields {% if bot.active %}disabled{% endif %}>
+        <label for="bot-name">نام نمایشی ربات</label>
+        <div class="input-wrap">{{ icon('telegram') }}<input id="bot-name" name="name" value="{{ bot.name }}" maxlength="64" placeholder="مثلاً بومیا" required autocomplete="off"></div>
+        <small class="field-help">این نام در تلگرام هم به‌روزرسانی می‌شود؛ نام کاربری تغییر نمی‌کند.</small>
+        <label for="bot-token">توکن ربات <span class="saved-token" data-token-saved {% if not bot.configured %}hidden{% endif %}>{{ icon('check') }} ذخیره شده</span></label>
+        <div class="input-wrap token-input">{{ icon('lock') }}<input id="bot-token" name="token" type="password" dir="ltr" autocomplete="new-password" spellcheck="false" maxlength="225" placeholder="{{ 'برای حفظ توکن فعلی، خالی بگذارید' if bot.configured else '123456789:AA…' }}" {% if not bot.configured %}required{% endif %}><button type="button" class="password-toggle" data-field-label="توکن" aria-label="نمایش توکن" aria-pressed="false">{{ icon('eye') }}</button></div>
+        <small class="field-help">توکن ذخیره‌شده نمایش داده نمی‌شود. برای تعویض، توکن جدید را وارد کنید.</small>
+        <button type="submit" class="button button-primary save-bot-button">ذخیره و بررسی اتصال {{ icon('arrow') }}</button>
+      </fieldset>
+    </form>
+    <div class="settings-security">{{ icon('shield') }} توکن به‌صورت رمزگذاری‌شده ذخیره می‌شود.</div>
+  </section>
+  <section class="settings-panel bot-control" aria-labelledby="control-title">
+    <div class="panel-heading"><span class="soft-icon">{{ icon('spark') }}</span><div><h2 id="control-title">کنترل ربات</h2><p>وضعیت اجرا و اتصال به تلگرام</p></div><span class="panel-counter">02</span></div>
+    <div class="bot-live-state" data-state="{{ bot.state }}"><span class="live-indicator"></span><strong data-status-label>{{ bot.label }}</strong><small data-status-caption>{% if bot.configured %}{{ bot.name }}{% else %}اولین قدم، ذخیره مشخصات ربات است.{% endif %}</small></div>
+    <dl class="bot-details"><div><dt>نام کاربری</dt><dd dir="ltr" data-bot-username>{{ '@' ~ bot.username if bot.username else '—' }}</dd></div><div><dt>شناسه ربات</dt><dd dir="ltr" data-bot-id>{{ bot.bot_id or '—' }}</dd></div><div><dt>آخرین اتصال موفق</dt><dd data-last-success>{% if bot.last_success %}<time datetime="{{ bot.last_success }}">{{ bot.last_success }}</time>{% else %}هنوز متصل نشده{% endif %}</dd></div></dl>
+    <div class="bot-runtime-error" role="status" data-runtime-error {% if not bot.last_error %}hidden{% endif %}>{{ bot.last_error }}</div>
+    <div class="bot-actions">
+      <form method="post" action="{{ url_for('start_bot') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="button button-primary" data-start-bot {% if not bot.configured or bot.active %}disabled{% endif %}>{{ icon('play') }} راه‌اندازی ربات</button></form>
+      <form method="post" action="{{ url_for('stop_bot') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="button button-outline" data-stop-bot {% if not bot.active or bot.state == 'stopping' %}disabled{% endif %}>{{ icon('stop') }} توقف ربات</button></form>
+    </div>
+    <p class="status-refresh" data-status-refresh>وضعیت هر ۳ ثانیه تازه می‌شود.</p>
+  </section>
+</div>
+{% include 'welcome_editor.html' %}
+<section class="settings-panel other-bot-panel" id="other-bot" aria-labelledby="other-bot-title">
+  <div class="panel-heading"><span class="soft-icon">{{ icon('telegram') }}</span><div><h2 id="other-bot-title">ربات {{ inactive_label }}</h2><p>مشخصات مستقل؛ از این محیط راه‌اندازی نمی‌شود.</p></div></div>
+  <p class="profile-help">این بخش فقط مشخصات ذخیره‌شده در همین نصب را تغییر می‌دهد. برای اجرای ربات {{ inactive_label }}، پنل {{ 'کامپیوتر خودتان' if inactive_profile == 'local' else 'bomia.ir' }} را باز کنید. کاربران، پیام‌ها و دسته‌بندی‌های بالا متعلق به ربات {{ active_bot_label }} هستند.</p>
+  {% if inactive_bot.active %}<p class="running-note">این پروفایل در فرایند دیگری فعال است. برای تغییر مشخصات، آن فرایند را متوقف کنید.</p>{% endif %}
+  <form method="post" action="{{ url_for('save_bot_settings') }}" class="bot-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="profile" value="{{ inactive_profile }}">
+    <fieldset {% if inactive_bot.active %}disabled{% endif %}>
+      <label for="other-bot-name">نام نمایشی ربات {{ inactive_label }}</label><div class="input-wrap">{{ icon('telegram') }}<input id="other-bot-name" name="name" value="{{ inactive_bot.name }}" maxlength="64" placeholder="بومیا — {{ inactive_label }}" required autocomplete="off"></div>
+      <label for="other-bot-token">توکن ربات {{ inactive_label }} {% if inactive_bot.configured %}<span class="saved-token">ذخیره شده</span>{% endif %}</label>
+      <div class="input-wrap token-input">{{ icon('lock') }}<input id="other-bot-token" name="token" type="password" dir="ltr" autocomplete="new-password" spellcheck="false" maxlength="225" placeholder="{{ 'برای حفظ توکن فعلی، خالی بگذارید' if inactive_bot.configured else '123456789:AA…' }}" {% if not inactive_bot.configured %}required{% endif %}><button type="button" class="password-toggle" data-field-label="توکن" aria-label="نمایش توکن ربات دیگر" aria-pressed="false">{{ icon('eye') }}</button></div>
+      <small class="field-help">{{ '@' ~ inactive_bot.username if inactive_bot.username else 'هنوز رباتی متصل نشده است.' }} · توکن ذخیره‌شده نمایش داده نمی‌شود.</small>
+      <button type="submit" class="button button-outline save-bot-button">ذخیره مشخصات ربات {{ inactive_label }} {{ icon('check') }}</button>
+    </fieldset>
+  </form>
+</section>
+<section class="next-step bot-instructions"><span class="soft-icon">{{ icon('telegram') }}</span><div><h3>بعد از راه‌اندازی، در تلگرام امتحان کنید.</h3><p>به ربات پیام <bdi>/start</bdi> بدهید تا پیام خوش‌آمدگویی خودتان را ببینید. ربات تا زمانی فعال است که این برنامه اجرا باشد.</p></div></section>
+{% endblock %}

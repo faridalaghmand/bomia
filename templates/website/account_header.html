@@ -1,0 +1,22 @@
+{% from 'components.html' import icon %}
+{% from 'website/components.html' import wordmark %}
+{% set on_dashboard = request.endpoint == 'customers.index' %}
+<header class="account-header account-wrap">
+  {{ wordmark() }}
+  <nav aria-label="بخش‌های حساب">
+    <a href="{{ '#recent-images' if on_dashboard else url_for('customers.index', _anchor='recent-images') }}">تصویرهای من</a>
+    <a href="{{ url_for('community.index') }}"{% if request.endpoint == 'community.index' %} aria-current="page"{% endif %}>گالری اعضا</a>
+    <a href="{{ url_for('website.start') }}"{% if request.endpoint == 'website.start' %} aria-current="page"{% endif %}>ساخت تصویر</a>
+    <a href="{{ '#style-ideas' if on_dashboard else url_for('customers.index', _anchor='style-ideas') }}">ایده‌ها و ترندها</a>
+    <a href="{{ '#account-settings' if on_dashboard else url_for('customers.index', _anchor='account-settings') }}">تنظیمات</a>
+  </nav>
+  <details class="account-profile">
+    <summary class="account-profile-trigger">
+      {{ icon('user') }}<span class="sr-only">منوی حساب کاربری</span>
+    </summary>
+    <form class="account-profile-dropdown" action="{{ url_for('customers.sign_out') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">{{ icon('logout') }} خروج</button>
+    </form>
+  </details>
+</header>

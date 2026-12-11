@@ -1,0 +1,35 @@
+{% from 'components.html' import icon %}
+{% from 'website/components.html' import wordmark %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ title }} | بومیا</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon-warm.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/website.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account-sms.css', v='sign-in-1') }}">
+</head>
+<body class="sms-page">
+  <main class="sms-layout" aria-labelledby="sms-title">
+    <section class="sms-panel">
+      <header class="sms-brand">{{ wordmark() }}</header>
+      <div class="sms-content">
+        <div class="sms-symbol">{{ icon('phone') }}</div>
+        <h1 id="sms-title">{{ title }}</h1>
+        {% block auth_form %}{% endblock %}
+      </div>
+    </section>
+    <figure class="sms-banner">
+      <img src="{{ url_for('static', filename='images/comparisons/birthday-lilac-after.webp') }}"
+           width="640" height="800" alt="">
+      {% block source_preview %}{% endblock %}
+      <figcaption>
+        <span class="sms-banner-label">{{ icon('spark') }} نمونه‌ای از استودیو بومیا</span>
+        <p>یک عکس، هزار جور خیال.</p>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>

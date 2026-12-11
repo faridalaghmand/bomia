@@ -1,0 +1,225 @@
+.home-cinema {
+  --cinema-paper: #fff7eb;
+  --cinema-muted: #e2cdd8;
+  --cinema-accent: #ffd1a3;
+  margin-block: clamp(42px, 6vw, 88px);
+  padding: clamp(17px, 3.2vw, 46px);
+  border: 1px solid #573541;
+  border-radius: clamp(21px, 3vw, 36px);
+  color: var(--cinema-paper);
+  background: radial-gradient(ellipse at 85% 0%, #492738, transparent 62%), #201925;
+  box-shadow: 0 18px 46px #2c172921;
+}
+
+.home-cinema-header {
+  margin-block-end: clamp(16px, 2.5vw, 30px);
+}
+
+.home-cinema-header h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.7vw, 3.3rem);
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.home-cinema-header p,
+.home-cinema-copy p {
+  margin: 9px 0 0;
+  color: var(--cinema-muted);
+  font-size: clamp(.85rem, 1.25vw, 1.04rem);
+  line-height: 1.9;
+}
+
+.home-cinema-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-end: 14px;
+}
+
+.home-cinema-tab {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  min-width: 0;
+  min-height: 58px;
+  padding: 6px;
+  border: 1px solid #735267;
+  border-radius: 12px;
+  color: var(--cinema-paper);
+  background: #ffffff09;
+  text-decoration: none;
+  font-size: clamp(.72rem, 1.06vw, .98rem);
+  font-weight: 650;
+  line-height: 1.5;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.home-cinema-tab img {
+  flex: 0 0 auto;
+  width: clamp(38px, 5vw, 76px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #211925;
+}
+
+.home-cinema-tab small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--cinema-muted);
+  font-size: .88em;
+  font-weight: 450;
+}
+
+.home-cinema-tab:hover {
+  background: #ffffff18;
+  border-color: #d3a9b5;
+}
+
+.home-cinema-tab[aria-selected="true"] {
+  border-color: var(--cinema-accent);
+  background: #ffcd9d1c;
+  box-shadow: inset 0 0 0 1px #ffd1a35c;
+}
+
+.home-cinema a:focus-visible,
+.home-cinema-panel:focus-visible {
+  outline: 2px solid var(--cinema-accent);
+  outline-offset: 3px;
+}
+
+.home-cinema-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 2.2fr);
+  grid-template-areas: "copy media";
+  overflow: hidden;
+  border: 1px solid #735267;
+  border-radius: clamp(13px, 1.9vw, 23px);
+  background: #1d1521;
+}
+
+.home-cinema-panel[hidden] {
+  display: none;
+}
+
+.home-cinema-media {
+  grid-area: media;
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  background: #171319;
+}
+
+.home-cinema-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.home-cinema-media-poster {
+  background: radial-gradient(ellipse at 55% 40%, #38535a, #252830 52%, #171319 85%);
+}
+
+.home-cinema-media-poster img {
+  inset: 3% 0;
+  height: 94%;
+  filter: drop-shadow(0 5px 16px #0e0b0da6);
+}
+
+.home-cinema-copy {
+  grid-area: copy;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 38px);
+}
+
+.home-cinema-copy h3 {
+  margin: 0;
+  color: var(--cinema-paper);
+  font-size: clamp(1.26rem, 2.4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.home-cinema-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 15px;
+  margin-block-start: 17px;
+}
+
+.home-cinema-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: .83rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.home-cinema-actions .icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.home-cinema-try {
+  padding-inline: 14px;
+  border-radius: 24px;
+  background: var(--cinema-accent);
+  color: #381b2b;
+  text-decoration: none;
+}
+
+.home-cinema-try:hover {
+  background: #ffe4c7;
+}
+
+.home-cinema-compare {
+  color: var(--cinema-accent);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  .home-cinema-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "media" "copy";
+  }
+
+  .home-cinema-copy {
+    min-height: 156px;
+  }
+}
+
+@media (max-width: 630px) {
+  .home-cinema-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-cinema-tab:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .home-cinema-tab img {
+    width: clamp(36px, 11vw, 54px);
+  }
+
+  .home-cinema-header h2 {
+    font-size: clamp(1.42rem, 6.3vw, 1.9rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-cinema-tab {
+    transition: none;
+  }
+}

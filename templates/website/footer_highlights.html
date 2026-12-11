@@ -1,0 +1,20 @@
+{% from 'components.html' import icon %}
+{% from 'website/enamad.html' import enamad_seal %}
+<nav class="site-container footer-highlights" aria-label="خدمات بومیا">
+  {{ enamad_seal('footer-highlight footer-highlight-seal') }}
+  <a class="footer-highlight" href="{{ url_for('website.start') }}">
+    <span class="footer-highlight-icon">{{ icon('spark') }}</span>
+    <span><strong>ساخت آنلاین تصویر</strong><small>با عکس خودت، بدون پرامپت</small></span>
+    {{ icon('arrow', 'footer-highlight-arrow') }}
+  </a>
+  <a class="footer-highlight" href="{{ url_for('website.how_it_works') }}">
+    <span class="footer-highlight-icon">{{ icon('clock') }}</span>
+    <span><strong>تحویل سریع</strong><small>ساعات کاری: ۹ تا ۲۲</small></span>
+    {{ icon('arrow', 'footer-highlight-arrow') }}
+  </a>
+  <a class="footer-highlight" href="{{ url_for('website.contact') }}">
+    <span class="footer-highlight-icon">{{ icon('phone') }}</span>
+    <span><strong>پشتیبانی فارسی</strong><small>پاسخ‌گویی تماس: <bdi dir="ltr">۹:۳۰</bdi> تا <bdi dir="ltr">۲۱:۳۰</bdi></small></span>
+    {{ icon('arrow', 'footer-highlight-arrow') }}
+  </a>
+</nav>

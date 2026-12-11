@@ -1,0 +1,91 @@
+{% extends 'website/base.html' %}
+{% from 'blog/components.html' import card with context %}
+{% macro page_url(number) -%}
+  {{ url_for(request.endpoint, slug=topic.slug if topic else None, page=number if number > 1 else None, q=query or None) }}
+{%- endmacro %}
+{% block title %}{{ (topic.title ~ ' | مجله بومیا') if topic else 'مجله بومیا | راهنمای عکاسی و ساخت تصویر' }}{{ (' | صفحه ' ~ (page|fa_digits)) if page>1 else '' }}{% endblock %}
+{% block description %}{{ topic.description if topic and topic.description else 'راهنمای عملی عکاسی با گوشی، پرامپت تصویر، ایده عکس تولد و یلدا، عکس خانوادگی و عکاسی محصول در مجله بومیا.' }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/blog.css', v='card-alignment-1') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/magazine.css', v='numbered-pages-1') }}">
+<link rel="alternate" type="application/rss+xml" href="{{ url_for('blog.feed') }}" title="مجله بومیا">
+<script type="application/ld+json" nonce="{{ structured_nonce }}">{{ structured|tojson }}</script>
+{% endblock %}
+{% block content %}
+<div class="magazine">
+  <header class="site-container magazine-header">
+    <div>
+      {% if topic %}<a class="magazine-home" href="{{ url_for('blog.index') }}">← مجله بومیا</a>{% endif %}
+      <h1>{{ topic.title if topic else 'مجله بومیا' }}</h1>
+      <p>{{ topic.description if topic else 'ایده و راهنمای عملی برای عکاسی، ساخت تصویر و ثبت خاطره‌ها.' }}</p>
+    </div>
+    <form action="{{ url_for('blog.category',slug=topic.slug) if topic else url_for('blog.index') }}" method="get" class="magazine-search" role="search">
+      <label class="sr-only" for="journal-q">جست‌وجو در مجله</label>
+      <input id="journal-q" name="q" type="search" value="{{ query }}" placeholder="مثلاً نور پنجره یا عکس یلدا" maxlength="100">
+      <button type="submit">جست‌وجو</button>
+    </form>
+  </header>
+  <div class="magazine-navigation">
+    <nav class="site-container magazine-topics" aria-label="موضوع مقاله‌ها">
+      <a href="{{ url_for('blog.index') }}" {% if not topic and not query %}aria-current="page"{% endif %}>همه مقاله‌ها</a>
+      {% for item in topics if item.total %}
+        <a href="{{ url_for('blog.category',slug=item.slug) }}" {% if topic and topic.id==item.id %}aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  {% if spotlight %}
+  <section class="site-container magazine-spotlight" aria-labelledby="magazine-featured">
+    <h2 id="magazine-featured">پیشنهاد تحریریه</h2>
+    <div class="magazine-spotlight-grid">
+      {% set lead = spotlight[0] %}
+      {% set size = blog_image_size(lead, 'preview') %}
+      <article class="magazine-lead">
+        <a class="magazine-lead-image" tabindex="-1" aria-hidden="true" href="{{ url_for('blog.article',slug=lead.slug) }}"><img src="{{ blog_preview(lead) }}" alt="" width="{{ size[0] }}" height="{{ size[1] }}" fetchpriority="high"></a>
+        <div class="magazine-lead-copy">
+          <p class="magazine-meta">{{ lead.category_title }} · {{ blog_reading(lead.body)|fa_digits }} دقیقه مطالعه</p>
+          <h3><a href="{{ url_for('blog.article',slug=lead.slug) }}">{{ lead.title|fa_digits }}</a></h3>
+          <p>{{ lead.excerpt|fa_digits }}</p>
+          <a class="magazine-read" tabindex="-1" aria-hidden="true" href="{{ url_for('blog.article',slug=lead.slug) }}">خواندن مقاله <span>←</span></a>
+        </div>
+      </article>
+      {% if spotlight|length > 1 %}<div class="magazine-picks">
+        {% for item in spotlight[1:] %}
+        {% set size = blog_image_size(item, 'preview') %}
+        <article class="magazine-pick">
+          <img src="{{ blog_preview(item) }}" alt="" width="{{ size[0] }}" height="{{ size[1] }}" decoding="async">
+          <div><p class="magazine-meta">{{ item.category_title }}</p><h3><a href="{{ url_for('blog.article',slug=item.slug) }}">{{ item.title|fa_digits }}</a></h3></div>
+        </article>
+        {% endfor %}
+      </div>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+  {% if catalog or not spotlight %}<section class="site-container journal-library magazine-library" aria-labelledby="magazine-library-title" id="stories">
+    <header>
+      <h2 id="magazine-library-title">{{ 'نتیجهٔ جست‌وجو' if query else ('مقاله‌های این موضوع' if topic else ('نوشته‌های بیشتر' if spotlight else 'همه مقاله‌ها')) }}</h2>
+      <p>{{ count|fa_digits }} مقاله{% if query %} برای «{{ query }}»{% endif %}</p>
+    </header>
+    <div class="journal-grid">
+    {% for post in catalog %}{{ card(post, heading='h3') }}
+    {% else %}<div class="journal-empty"><p>{{ 'با این عبارت مقاله‌ای پیدا نشد.' if query else 'هنوز مقاله‌ای در این موضوع منتشر نشده است.' }}</p><a href="{{ url_for('blog.category', slug=topic.slug) if topic else url_for('blog.index') }}">{{ 'پاک‌کردن جست‌وجو' if query else 'همه مقاله‌ها' }} ←</a></div>
+    {% endfor %}
+    </div>
+    {% if pages>1 %}
+    <nav class="journal-pagination" aria-label="صفحه‌های مجله">
+      {% if page > 1 %}<a class="journal-page-direction" rel="prev" href="{{ page_url(page - 1) }}" aria-label="صفحهٔ قبل"><span aria-hidden="true">→</span> قبلی</a>{% endif %}
+      <ul class="journal-page-numbers">
+        {% for number in page_numbers %}
+          {% if not loop.first and number > loop.previtem + 1 %}<li class="journal-page-gap" aria-hidden="true">…</li>{% endif %}
+          <li>{% if number == page %}
+            <span aria-current="page" aria-label="صفحهٔ {{ number|fa_digits }}">{{ number|fa_digits }}</span>
+          {% else %}
+            <a href="{{ page_url(number) }}" aria-label="صفحهٔ {{ number|fa_digits }}">{{ number|fa_digits }}</a>
+          {% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% if page < pages %}<a class="journal-page-direction" rel="next" href="{{ page_url(page + 1) }}" aria-label="صفحهٔ بعد">بعدی <span aria-hidden="true">←</span></a>{% endif %}
+    </nav>
+    {% endif %}
+  </section>{% endif %}
+</div>
+{% endblock %}
